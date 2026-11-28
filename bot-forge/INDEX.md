@@ -21,6 +21,7 @@
 | `ARCHITECTURE.md` | Конвейер производства ботов: 10 слоёв документа (L00–L10), гейты слоёв, правило целостности «одно утверждение — один слой» |
 | `BOT-DOC.md` | Живой образец документа бота (B-01 Mora, промежуточный канон — реальный бриф ещё не приложен автором) |
 | `GUIDES-PERSONA.md` | Персона-гайды (тон, голос) |
+| `RESEARCH-ALIVENESS.md` | Разбор «почему слишком умные и не живые» + корневой закон B-08 «простой рот» (R1-R7) — вердикт автора 2026-11-28 |
 | `RESEARCH.md` | Ресёрч Yodayo: категории, формула карточки, площадка |
 | `LEGACY-NOTES.md` | Наследие BotBible v1.0 (ленивая версия) |
 | `bots/B-NN-slug/` | Экземпляры ботов: `BOT-DOC.md` + `editor/` + `special/` + `motion/` + `renders/` |
@@ -39,7 +40,7 @@
 | B-05 | Agnes | 🩸You didn't stay dead. They didn't stay whole. | prototype |
 | B-06 | Ophelia | 🎂Nobody came to her birthday (you did) | prototype |
 | B-07 | Sylvaine | ⚔️Three dead parties, zero curses (you walked in anyway) | prototype |
-| B-08 | Sable | 🐺Broke your door, ate your fridge, staying. (feed her first) | prototype |
+| B-08 | Sable | 🐺Broke your door, ate your fridge, staying. (feed her first) | prototype **v1.3** — пилот закона «простой рот» (текстовый слой пересобран, ждёт живого прогона) |
 
 (B-02 не существует — номер пропущен при синке, не занимать без слова автора.)
 
