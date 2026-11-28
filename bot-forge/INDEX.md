@@ -27,6 +27,7 @@
 | `bots/B-NN-slug/` | Экземпляры ботов: `BOT-DOC.md` + `editor/` + `special/` + `motion/` + `renders/` |
 | `templates/` | `BOT-DOC.template.md` + `IE.template.md` — каркасы нового бота |
 | `tools/tokens.mjs` | Копировалка-счётчик: `bun bot-forge/tools/tokens.mjs <bot-doc.md>` — бюджеты токенов публикуемых полей (cl100k_base, как на карточке Yodayo), кириллица в EN-полях подсвечивается RU-бейджем, em dash, формат «речь» *действие* |
+| `tools/forge-copy.mjs` | Копировалка карточки: `bun bot-forge/tools/forge-copy.mjs <bot-doc.md>` — ВСЕ публикуемые поля карточки Yodayo одним движением (порядок формы: name/nickname/description/creator notes/persona/scenario/first_mes/альтернейты/ED), каждый блок copy-ready с токенами + законы языка (кириллица/dash/звёздочки) и бюджеты; `--field <имя>` — одно поле raw, `--json`, `--out <file>`. Engine (L03) в карту не входит — внутренний документ (закон R1–R7). |
 | `tools/render-preview.ts` | Копировалка-превью: рендер пробного кадра через z-ai-web-dev-sdk (`bun bot-forge/tools/render-preview.ts "<prompt>" <size> <out.png>`) |
 | `_archive/` | Архив форжа |
 
