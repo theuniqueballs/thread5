@@ -232,12 +232,12 @@ function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: Fo
   const inFlight = useRef(false);
 
   const load = useCallback(async () => {
-    if (botDocs.has(slug) || inFlight.current) return;
+    if (inFlight.current) return;
     inFlight.current = true;
     setPending(true);
     setError(null);
     try {
-      const res = await fetch(`/api/t5/forge/${encodeURIComponent(slug)}`);
+      const res = await fetch(`/api/t5/forge/${encodeURIComponent(slug)}`, { cache: 'no-store' });
       const data = (await res.json()) as {
         doc?: string;
         card?: ForgeCardView;
