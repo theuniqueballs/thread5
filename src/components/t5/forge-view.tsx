@@ -208,10 +208,10 @@ function parseIeSections(md: string): IeSection[] {
   const out: IeSection[] = [];
   for (const chunk of md.split(/^### /m)) {
     if (!chunk.trim()) continue;
-    const nl = chunk.indexOf('\\n');
+    const nl = chunk.indexOf('\n');
     const title = chunk.slice(0, nl).trim();
     if (!/^(ST|BG|PP)-/.test(title)) continue;
-    const fence = /```[a-z]*\\n([\\s\\S]*?)```/.exec(chunk);
+    const fence = /```[a-z]*\n([\s\S]*?)```/.exec(chunk);
     if (!fence) continue;
     out.push({ title, prompt: fence[1].trim() });
   }
