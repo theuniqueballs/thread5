@@ -11,7 +11,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
-import { T5Markdown } from '@/components/t5/bits';
+import { CopyButton, T5Markdown } from '@/components/t5/bits';
 import type { ForgeBot, ForgeOrder } from '@/lib/t5/types';
 
 type ArchivedOrder = ForgeOrder & { bot: string };
@@ -166,8 +166,24 @@ function DocSkeleton() {
 /* кэш доков ботов на уровне модуля — переживает уход со вкладки (как доки памяти) */
 const botDocs = new Map<string, string>();
 
+/* карточка Yodayo: публикуемые поля из BOT-DOC (парсер — /api/t5/forge/[slug]) */
+interface CardField {
+  key: string;
+  label: string;
+  text: string;
+  tok: number;
+  chars: number;
+  warns: string[];
+}
+interface ForgeCardView {
+  fields: CardField[];
+  fails: number;
+}
+const botCards = new Map<string, ForgeCardView>();
+
 function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: ForgeBot[]; onOpenSpecial: (s: string) => void; onBack: () => void }) {
   const [doc, setDoc] = useState<string | null>(() => botDocs.get(slug) ?? null);
+  const [card, setCard] = useState<ForgeCardView | null>(() => botCards.get(slug) ?? null);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(!botDocs.has(slug));
   const inFlight = useRef(false);
@@ -179,10 +195,14 @@ function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: Fo
     setError(null);
     try {
       const res = await fetch(`/api/t5/forge/${encodeURIComponent(slug)}`);
-      const data = (await res.json()) as { doc?: string; error?: string };
+      const data = (await res.json()) as { doc?: string; card?: ForgeCardView; error?: string };
       if (!res.ok || typeof data.doc !== 'string') throw new Error(data.error ?? 'BOT-DOC не найден');
       botDocs.set(slug, data.doc);
       setDoc(data.doc);
+      if (data.card) {
+        botCards.set(slug, data.card);
+        setCard(data.card);
+      }
     } catch (err) {
       setError(String(err instanceof Error ? err.message : err));
     } finally {
@@ -256,6 +276,62 @@ function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: Fo
         )}
         {b && <div className="relative mt-4"><TrackRow b={b} /></div>}
       </div>
+
+      {card && (
+        <div className="t5-panel rounded-xl p-6 sm:p-8">
+          <div className="mb-3 flex flex-wrap items-center gap-2.5">
+            <p className="t5-label" style={{ color: 'var(--t5-forge)' }}>
+              Карточка Yodayo — копи по полям
+            </p>
+            <span className="font-mono text-[11px] text-zinc-500">
+              порядок формы создания бота · engine (L03) — внутренний, не публикуется
+            </span>
+            <span
+              className={cn(
+                'ml-auto rounded-md border px-2 py-0.5 font-mono text-[10px]',
+                card.fails === 0
+                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                  : 'border-amber-500/40 bg-amber-500/10 text-amber-300',
+              )}
+            >
+              {card.fails === 0 ? 'ALL GATES OK' : `законов нарушено: ${card.fails}`}
+            </span>
+          </div>
+          <div className="space-y-2">
+            {card.fields.map((f) => (
+              <div key={f.key} className="rounded-lg border border-white/[0.07] bg-white/[0.02]">
+                <div className="flex flex-wrap items-center gap-2 border-b border-white/[0.05] px-2.5 py-1.5">
+                  <span className="text-[11px] font-semibold text-zinc-300">{f.label}</span>
+                  {f.text ? (
+                    <span className="font-mono text-[10px] text-zinc-500">{f.tok} tok / {f.chars} chars</span>
+                  ) : (
+                    <span className="font-mono text-[10px] text-zinc-600">missing</span>
+                  )}
+                  {f.text ? (
+                    <span className="ml-auto">
+                      <CopyButton text={f.text} label="копи" className="!px-2 !py-0.5 text-[10px]" />
+                    </span>
+                  ) : null}
+                </div>
+                {f.warns.length > 0 ? (
+                  <div className="flex flex-wrap gap-1 px-2.5 pt-1.5">
+                    {f.warns.map((wn) => (
+                      <span key={wn} className="rounded border border-amber-500/30 bg-amber-500/[0.06] px-1.5 py-0.5 text-[10px] text-amber-300">
+                        {wn}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+                {f.text ? (
+                  <p className="t5-scroll max-h-24 overflow-y-auto px-2.5 py-2 font-mono text-[11px] leading-relaxed text-zinc-400">
+                    {f.text}
+                  </p>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="t5-panel t5-scroll max-h-none overflow-y-auto rounded-xl p-6 sm:p-8">
         {pending && <DocSkeleton />}

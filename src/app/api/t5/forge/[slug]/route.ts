@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { findForgeBot, readBotDoc } from '@/lib/t5/forge';
+import { parseForgeCard } from '@/lib/t5/forge-card';
 
 const CACHE_CONTROL = 'public, max-age=5, stale-while-revalidate=30';
 
@@ -14,5 +15,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   if (doc === null) {
     return NextResponse.json({ error: 'BOT-DOC не читается', slug }, { status: 500 });
   }
-  return NextResponse.json({ bot, doc }, { headers: { 'Cache-Control': CACHE_CONTROL } });
+  const card = parseForgeCard(doc);
+  return NextResponse.json({ bot, doc, card }, { headers: { 'Cache-Control': CACHE_CONTROL } });
 }
