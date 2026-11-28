@@ -7,7 +7,7 @@
  * Ростер и мост читаются из живого дерева bot-forge/ + specs/forge-bridge.json.
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
@@ -184,9 +184,43 @@ const botMotionDocs = new Map<string, string>();
 const botRenders = new Map<string, string[]>();
 const botCards = new Map<string, ForgeCardView>();
 
+type BotTab = 'overview' | 'card' | 'ie' | 'motion' | 'doc';
+
+const BOT_TABS: { key: BotTab; label: string }[] = [
+  { key: 'overview', label: 'ОБЗОР' },
+  { key: 'card', label: 'КАРТОЧКА' },
+  { key: 'ie', label: 'IE-ПРОМПТЫ' },
+  { key: 'motion', label: 'MOTION' },
+  { key: 'doc', label: 'BOT-DOC' },
+];
+
+interface IeSection {
+  title: string;
+  prompt: string;
+}
+
+/** Секции IE-пачки: ### заголовок + первый fenced-блок = промпт. */
+function parseIeSections(md: string): IeSection[] {
+  const out: IeSection[] = [];
+  for (const chunk of md.split(/^### /m)) {
+    if (!chunk.trim()) continue;
+    const nl = chunk.indexOf('\\n');
+    const title = chunk.slice(0, nl).trim();
+    if (!/^(ST|BG|PP)-/.test(title)) continue;
+    const fence = /```[a-z]*\\n([\\s\\S]*?)```/.exec(chunk);
+    if (!fence) continue;
+    out.push({ title, prompt: fence[1].trim() });
+  }
+  return out;
+}
+
 function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: ForgeBot[]; onOpenSpecial: (s: string) => void; onBack: () => void }) {
+  const [tab, setTab] = useState<BotTab>('overview');
   const [doc, setDoc] = useState<string | null>(() => botDocs.get(slug) ?? null);
   const [card, setCard] = useState<ForgeCardView | null>(() => botCards.get(slug) ?? null);
+  const [ie, setIe] = useState<string | null>(() => botIeDocs.get(slug) ?? null);
+  const [motion, setMotion] = useState<string | null>(() => botMotionDocs.get(slug) ?? null);
+  const [renders, setRenders] = useState<string[]>(() => botRenders.get(slug) ?? []);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(!botDocs.has(slug));
   const inFlight = useRef(false);
@@ -198,13 +232,32 @@ function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: Fo
     setError(null);
     try {
       const res = await fetch(`/api/t5/forge/${encodeURIComponent(slug)}`);
-      const data = (await res.json()) as { doc?: string; card?: ForgeCardView; error?: string };
+      const data = (await res.json()) as {
+        doc?: string;
+        card?: ForgeCardView;
+        ie?: string;
+        motion?: string;
+        renders?: string[];
+        error?: string;
+      };
       if (!res.ok || typeof data.doc !== 'string') throw new Error(data.error ?? 'BOT-DOC не найден');
       botDocs.set(slug, data.doc);
       setDoc(data.doc);
       if (data.card) {
         botCards.set(slug, data.card);
         setCard(data.card);
+      }
+      if (typeof data.ie === 'string') {
+        botIeDocs.set(slug, data.ie);
+        setIe(data.ie);
+      }
+      if (typeof data.motion === 'string') {
+        botMotionDocs.set(slug, data.motion);
+        setMotion(data.motion);
+      }
+      if (Array.isArray(data.renders)) {
+        botRenders.set(slug, data.renders);
+        setRenders(data.renders);
       }
     } catch (err) {
       setError(String(err instanceof Error ? err.message : err));
@@ -219,131 +272,216 @@ function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: Fo
   }, [load]);
 
   const b = bots.find((x) => x.slug === slug) ?? null;
+  const ieSections = useMemo(() => (ie ? parseIeSections(ie) : []), [ie]);
 
   return (
-    <section aria-label={`FORGE · ${b?.code ?? slug}`} className="space-y-5">
-      <div>
+    <section aria-label={`FORGE · ${b?.code ?? slug}`} className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={onBack} className="t5-btn !px-2.5 font-mono text-[11px] tracking-wider">
           <ArrowLeft className="size-3.5" /> РОСТЕР
         </button>
-      </div>
-
-      <div className="t5-panel relative overflow-hidden rounded-2xl p-6 sm:p-8">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full opacity-30 blur-3xl"
-          style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--t5-forge) 22%, transparent), transparent 70%)' }}
-        />
-        <div className="relative flex flex-wrap items-center gap-2.5">
-          <span className="font-mono text-2xl font-bold tracking-tight text-t5-forge-bright">{b?.code ?? slug}</span>
-          <span className="font-display text-lg font-bold text-white">{b?.nickname ?? ''}</span>
-          <StatusChip status={b?.status ?? null} />
-          <RatingChip rating={b?.rating ?? null} />
-          {b?.version && <span className="font-mono text-[11px] text-zinc-500">{b.version}</span>}
-        </div>
-        {b?.name && <p className="relative mt-2 max-w-2xl text-sm leading-snug text-zinc-300">{b.name}</p>}
-        <div className="relative mt-3 flex flex-wrap items-center gap-1.5">
-          {b?.categories.map((c) => (
-            <span key={c} className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] text-zinc-400">{c}</span>
+        <div className="flex flex-wrap gap-1.5">
+          {BOT_TABS.map((t) => (
+            <button
+              key={t.key}
+              type="button"
+              onClick={() => setTab(t.key)}
+              className={cn(
+                'rounded-md border px-3 py-1.5 font-mono text-[11px] tracking-wider transition-colors',
+                tab === t.key
+                  ? 'border-t5-forge/60 bg-t5-forge/10 text-t5-forge-bright'
+                  : 'border-white/10 text-zinc-400 hover:border-white/25 hover:text-zinc-200',
+              )}
+            >
+              {t.label}
+              {t.key === 'ie' && ieSections.length > 0 ? <span className="ml-1.5 text-zinc-500">{ieSections.length}</span> : null}
+              {t.key === 'motion' && motion ? <span className="ml-1.5 text-zinc-500">✓</span> : null}
+            </button>
           ))}
         </div>
-
-        {b && b.orders.length > 0 && (
-          <div className="relative mt-5 border-t border-white/[0.07] pt-4">
-            <p className="t5-label mb-2">Заказы на полке thread5</p>
-            <div className="flex flex-wrap gap-1.5">
-              {b.orders.map((o) => (
-                <button
-                  key={o.t5}
-                  type="button"
-                  onClick={() => onOpenSpecial(o.t5)}
-                  className="group/order inline-flex items-center gap-1.5 rounded-md border border-t5-rose/30 bg-t5-rose/[0.08] px-2.5 py-1 font-mono text-[11px] text-t5-rose-bright transition-colors hover:border-t5-rose/60 hover:bg-t5-rose/15"
-                >
-                  {o.t5}
-                  <span className="text-zinc-500">↤{o.forge}</span>
-                  <span className="text-zinc-300">«{o.order}»</span>
-                  <ArrowUpRight className="size-3 opacity-0 transition-opacity group-hover/order:opacity-100" />
-                </button>
-              ))}
-            </div>
-            {b.orders.some((o) => o.note) && (
-              <ul className="mt-2.5 space-y-1 text-[11px] leading-relaxed text-zinc-500">
-                {b.orders.filter((o) => o.note).map((o) => (
-                  <li key={o.t5}>
-                    <span className="font-mono text-t5-rose/70">{o.t5}</span> — {o.note}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
-        {b && <div className="relative mt-4"><TrackRow b={b} /></div>}
       </div>
 
-      {card && (
+      {tab === 'overview' && (
+        <>
+          <div className="t5-panel relative overflow-hidden rounded-2xl p-6 sm:p-8">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full opacity-30 blur-3xl"
+              style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--t5-forge) 22%, transparent), transparent 70%)' }}
+            />
+            <div className="relative flex flex-wrap items-center gap-2.5">
+              <span className="font-mono text-2xl font-bold tracking-tight text-t5-forge-bright">{b?.code ?? slug}</span>
+              <span className="font-display text-lg font-bold text-white">{b?.nickname ?? ''}</span>
+              <StatusChip status={b?.status ?? null} />
+              <RatingChip rating={b?.rating ?? null} />
+              {b?.version && <span className="font-mono text-[11px] text-zinc-500">{b.version}</span>}
+            </div>
+            {b?.name && <p className="relative mt-2 max-w-2xl text-sm leading-snug text-zinc-300">{b.name}</p>}
+            <div className="relative mt-3 flex flex-wrap items-center gap-1.5">
+              {b?.categories.map((c) => (
+                <span key={c} className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] text-zinc-400">{c}</span>
+              ))}
+            </div>
+
+            {renders.length > 0 ? (
+              <figure className="relative mt-5 flex flex-wrap items-start gap-4 border-t border-white/[0.07] pt-4">
+                <img
+                  src={`/api/t5/forge/${encodeURIComponent(slug)}/render?file=${encodeURIComponent(renders[0])}`}
+                  alt={`превью-рендер: ${renders[0]}`}
+                  className="max-h-[420px] w-auto rounded-lg border border-white/10"
+                />
+                <figcaption className="max-w-xs space-y-1.5">
+                  <p className="t5-label">Кадр А · превью-рендер</p>
+                  <p className="font-mono text-[10px] leading-relaxed text-zinc-500">{renders[0]}</p>
+                  {renders.length > 1 ? (
+                    <p className="text-[11px] text-zinc-500">в renders/ ещё {renders.length - 1} файл(ов)</p>
+                  ) : null}
+                </figcaption>
+              </figure>
+            ) : null}
+
+            {b && b.orders.length > 0 && (
+              <div className="relative mt-5 border-t border-white/[0.07] pt-4">
+                <p className="t5-label mb-2">Заказы на полке thread5</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {b.orders.map((o) => (
+                    <button
+                      key={o.t5}
+                      type="button"
+                      onClick={() => onOpenSpecial(o.t5)}
+                      className="group/order inline-flex items-center gap-1.5 rounded-md border border-t5-rose/30 bg-t5-rose/[0.08] px-2.5 py-1 font-mono text-[11px] text-t5-rose-bright transition-colors hover:border-t5-rose/60 hover:bg-t5-rose/15"
+                    >
+                      {o.t5}
+                      <span className="text-zinc-500">↤{o.forge}</span>
+                      <span className="text-zinc-300">«{o.order}»</span>
+                      <ArrowUpRight className="size-3 opacity-0 transition-opacity group-hover/order:opacity-100" />
+                    </button>
+                  ))}
+                </div>
+                {b.orders.some((o) => o.note) && (
+                  <ul className="mt-2.5 space-y-1 text-[11px] leading-relaxed text-zinc-500">
+                    {b.orders.filter((o) => o.note).map((o) => (
+                      <li key={o.t5}>
+                        <span className="font-mono text-t5-rose/70">{o.t5}</span> — {o.note}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+            {b && <div className="relative mt-4"><TrackRow b={b} /></div>}
+          </div>
+        </>
+      )}
+
+      {tab === 'card' && (
+        card ? (
+          <div className="t5-panel rounded-xl p-6 sm:p-8">
+            <div className="mb-3 flex flex-wrap items-center gap-2.5">
+              <p className="t5-label" style={{ color: 'var(--t5-forge)' }}>
+                Карточка Yodayo — копи по полям
+              </p>
+              <span className="font-mono text-[11px] text-zinc-500">
+                порядок формы создания бота · engine (L03) — внутренний, не публикуется
+              </span>
+              <span
+                className={cn(
+                  'ml-auto rounded-md border px-2 py-0.5 font-mono text-[10px]',
+                  card.fails === 0
+                    ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                    : 'border-amber-500/40 bg-amber-500/10 text-amber-300',
+                )}
+              >
+                {card.fails === 0 ? 'ALL GATES OK' : `законов нарушено: ${card.fails}`}
+              </span>
+            </div>
+            <div className="space-y-2">
+              {card.fields.map((f) => (
+                <div key={f.key} className="rounded-lg border border-white/[0.07] bg-white/[0.02]">
+                  <div className="flex flex-wrap items-center gap-2 border-b border-white/[0.05] px-2.5 py-1.5">
+                    <span className="text-[11px] font-semibold text-zinc-300">{f.label}</span>
+                    {f.text ? (
+                      <span className="font-mono text-[10px] text-zinc-500">{f.tok} tok / {f.chars} chars</span>
+                    ) : (
+                      <span className="font-mono text-[10px] text-zinc-600">missing</span>
+                    )}
+                    {f.text ? (
+                      <span className="ml-auto">
+                        <CopyButton text={f.text} label="копи" className="!px-2 !py-0.5 text-[10px]" />
+                      </span>
+                    ) : null}
+                  </div>
+                  {f.warns.length > 0 ? (
+                    <div className="flex flex-wrap gap-1 px-2.5 pt-1.5">
+                      {f.warns.map((wn) => (
+                        <span key={wn} className="rounded border border-amber-500/30 bg-amber-500/[0.06] px-1.5 py-0.5 text-[10px] text-amber-300">
+                          {wn}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
+                  {f.text ? (
+                    <p className="t5-scroll max-h-24 overflow-y-auto px-2.5 py-2 font-mono text-[11px] leading-relaxed text-zinc-400">
+                      {f.text}
+                    </p>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="t5-panel rounded-xl p-6 text-sm text-zinc-500">карточка не парсится — BOT-DOC без формы полей</div>
+        )
+      )}
+
+      {tab === 'ie' && (
         <div className="t5-panel rounded-xl p-6 sm:p-8">
           <div className="mb-3 flex flex-wrap items-center gap-2.5">
             <p className="t5-label" style={{ color: 'var(--t5-forge)' }}>
-              Карточка Yodayo — копи по полям
+              IE-пачка — копи промпт → Image Editor
             </p>
-            <span className="font-mono text-[11px] text-zinc-500">
-              порядок формы создания бота · engine (L03) — внутренний, не публикуется
-            </span>
-            <span
-              className={cn(
-                'ml-auto rounded-md border px-2 py-0.5 font-mono text-[10px]',
-                card.fails === 0
-                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-                  : 'border-amber-500/40 bg-amber-500/10 text-amber-300',
-              )}
-            >
-              {card.fails === 0 ? 'ALL GATES OK' : `законов нарушено: ${card.fails}`}
+            <span className="ml-auto font-mono text-[11px] text-zinc-500">
+              {ieSections.length > 0 ? `${ieSections.length} промпт(ов)` : 'секций не найдено'}
             </span>
           </div>
-          <div className="space-y-2">
-            {card.fields.map((f) => (
-              <div key={f.key} className="rounded-lg border border-white/[0.07] bg-white/[0.02]">
-                <div className="flex flex-wrap items-center gap-2 border-b border-white/[0.05] px-2.5 py-1.5">
-                  <span className="text-[11px] font-semibold text-zinc-300">{f.label}</span>
-                  {f.text ? (
-                    <span className="font-mono text-[10px] text-zinc-500">{f.tok} tok / {f.chars} chars</span>
-                  ) : (
-                    <span className="font-mono text-[10px] text-zinc-600">missing</span>
-                  )}
-                  {f.text ? (
-                    <span className="ml-auto">
-                      <CopyButton text={f.text} label="копи" className="!px-2 !py-0.5 text-[10px]" />
-                    </span>
-                  ) : null}
-                </div>
-                {f.warns.length > 0 ? (
-                  <div className="flex flex-wrap gap-1 px-2.5 pt-1.5">
-                    {f.warns.map((wn) => (
-                      <span key={wn} className="rounded border border-amber-500/30 bg-amber-500/[0.06] px-1.5 py-0.5 text-[10px] text-amber-300">
-                        {wn}
-                      </span>
-                    ))}
+          {ieSections.length > 0 ? (
+            <div className="grid gap-2 lg:grid-cols-2">
+              {ieSections.map((sec, i) => (
+                <div key={i} className="rounded-lg border border-white/[0.07] bg-white/[0.02]">
+                  <div className="flex items-center gap-2 border-b border-white/[0.05] px-2.5 py-1.5">
+                    <span className="min-w-0 flex-1 truncate font-mono text-[11px] font-semibold text-zinc-200">{sec.title}</span>
+                    <CopyButton text={sec.prompt} label="копи" className="!px-2 !py-0.5 text-[10px]" />
                   </div>
-                ) : null}
-                {f.text ? (
-                  <p className="t5-scroll max-h-24 overflow-y-auto px-2.5 py-2 font-mono text-[11px] leading-relaxed text-zinc-400">
-                    {f.text}
+                  <p className="t5-scroll max-h-32 overflow-y-auto px-2.5 py-2 font-mono text-[11px] leading-relaxed text-zinc-400">
+                    {sec.prompt}
                   </p>
-                ) : null}
-              </div>
-            ))}
-          </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-zinc-500">IE-пачка не распарсилась — полные секции в BOT-DOC</p>
+          )}
         </div>
       )}
 
-      <div className="t5-panel t5-scroll max-h-none overflow-y-auto rounded-xl p-6 sm:p-8">
-        {pending && <DocSkeleton />}
-        {error && !pending && <p className="text-sm text-red-400">{error}</p>}
-        {!pending && !error && doc && <T5Markdown content={doc} />}
-      </div>
+      {tab === 'motion' && (
+        <div className="t5-panel t5-scroll max-h-none overflow-y-auto rounded-xl p-6 sm:p-8">
+          {motion ? <T5Markdown content={motion} /> : <p className="text-sm text-zinc-500">MOTION-дока нет — переходы собираются после первого рендера</p>}
+        </div>
+      )}
+
+      {tab === 'doc' && (
+        <div className="t5-panel t5-scroll max-h-none overflow-y-auto rounded-xl p-6 sm:p-8">
+          {pending && <DocSkeleton />}
+          {error && !pending && <p className="text-sm text-red-400">{error}</p>}
+          {!pending && !error && doc && <T5Markdown content={doc} />}
+        </div>
+      )}
     </section>
   );
 }
+
+
 
 /* ── корневое вью ───────────────────────────────────────────────────── */
 
