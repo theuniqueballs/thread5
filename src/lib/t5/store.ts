@@ -229,11 +229,14 @@ export async function readSpecial(slug: string): Promise<T5Batch | null> {
 
 let verdictsCache: CacheEntry<StoredVerdict[]> | null = null;
 
-/** сигнатура папки вердиктов: readdir + stat каждого файла */
+/** сигнатура папки вердиктов: readdir + stat каждого файла (MD-эра +
+ * JSON-канон t5-verdict/1 — тикет #8: SO-вердикты формализуются JSON'ом) */
 async function verdictsSig(): Promise<string> {
   let files: string[] = [];
   try {
-    files = (await readdir(VERDICTS_DIR)).filter((f) => f.endsWith('.md')).sort();
+    files = (await readdir(VERDICTS_DIR))
+      .filter((f) => (f.endsWith('.md') || f.endsWith('.json')) && !f.endsWith('.gate-report.json'))
+      .sort();
   } catch {
     return ''; // папки может не быть — вердиктов нет
   }
@@ -250,7 +253,7 @@ async function verdictsSig(): Promise<string> {
 
 function verdictSlugFromFile(file: string): string {
   const m = file.match(/^(.+?)-verdict/u);
-  return m ? m[1] : file.replace(/\.md$/u, '');
+  return m ? m[1] : file.replace(/\.(md|json)$/u, '');
 }
 
 export async function listVerdicts(slug?: string): Promise<StoredVerdict[]> {
@@ -258,7 +261,9 @@ export async function listVerdicts(slug?: string): Promise<StoredVerdict[]> {
   if (verdictsCache === null || verdictsCache.key !== sig) {
     const out: StoredVerdict[] = [];
     try {
-      const files = (await readdir(VERDICTS_DIR)).filter((f) => f.endsWith('.md')).sort();
+      const files = (await readdir(VERDICTS_DIR))
+        .filter((f) => (f.endsWith('.md') || f.endsWith('.json')) && !f.endsWith('.gate-report.json'))
+        .sort();
       for (const file of files) {
         try {
           const text = await readFile(path.join(VERDICTS_DIR, file), 'utf8');
@@ -284,6 +289,9 @@ export async function listVerdicts(slug?: string): Promise<StoredVerdict[]> {
 function parseVerdictDate(text: string, file: string): string {
   const m = text.match(/\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/u);
   if (m) return m[0].replace(' ', 'T');
+  // JSON-канон (t5-verdict/1): поле date «YYYY-MM-DD» — без времени
+  const jd = text.match(/"date"\s*:\s*"(\d{4}-\d{2}-\d{2})"/u);
+  if (jd) return `${jd[1]}T00:00`;
   const fm = file.match(/(\d{8})-(\d{4})/u);
   if (fm) return `${fm[1].slice(0, 4)}-${fm[1].slice(4, 6)}-${fm[1].slice(6, 8)}T${fm[2].slice(0, 2)}:${fm[2].slice(2, 4)}`;
   return '';
