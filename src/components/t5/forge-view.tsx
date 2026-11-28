@@ -394,6 +394,16 @@ function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: Fo
               >
                 {card.fails === 0 ? 'ALL GATES OK' : `законов нарушено: ${card.fails}`}
               </span>
+              <span className="w-full">
+                <CopyButton
+                  text={card.fields
+                    .filter((f) => f.text)
+                    .map((f) => `===== ${f.label} · ${f.tok} tok =====\n${f.text}`)
+                    .join('\n\n')}
+                  label="копи ВСЮ карточку"
+                  className="!w-full !justify-center !py-2 !text-xs font-semibold !border-t5-forge/50 !bg-t5-forge/10 !text-t5-forge-bright hover:!bg-t5-forge/20"
+                />
+              </span>
             </div>
             <div className="space-y-2">
               {card.fields.map((f) => (
