@@ -12,6 +12,7 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { CopyButton, T5Markdown } from '@/components/t5/bits';
+import { BotCopier } from '@/components/t5/bot-copier';
 import type { ForgeBot, ForgeOrder } from '@/lib/t5/types';
 
 type ArchivedOrder = ForgeOrder & { bot: string };
@@ -182,16 +183,19 @@ interface ForgeCardView {
 const botIeDocs = new Map<string, string>();
 const botMotionDocs = new Map<string, string>();
 const botRenders = new Map<string, string[]>();
+const botGroups = new Map<string, { title: string; fields: { key: string; label: string; desc: string; text: string; tok: number; warns: string[] }[] }[]>();
+const botMotionPresets = new Map<string, { title: string; kind: string; prompt: string }[]>();
 const botCards = new Map<string, ForgeCardView>();
 
-type BotTab = 'overview' | 'card' | 'ie' | 'motion' | 'doc';
+type BotTab = 'overview' | 'copier' | 'ie' | 'motion' | 'renders' | 'doc';
 
 const BOT_TABS: { key: BotTab; label: string }[] = [
   { key: 'overview', label: 'ОБЗОР' },
-  { key: 'card', label: 'КАРТОЧКА' },
+  { key: 'copier', label: 'КОПИРОВАЛКА' },
   { key: 'ie', label: 'IE-ПРОМПТЫ' },
-  { key: 'motion', label: 'MOTION' },
-  { key: 'doc', label: 'BOT-DOC' },
+  { key: 'motion', label: 'ЗАСТАВКА · MOTION' },
+  { key: 'renders', label: 'РЕНДЕРЫ' },
+  { key: 'doc', label: 'ДОКУМЕНТ' },
 ];
 
 interface IeSection {
@@ -221,6 +225,8 @@ function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: Fo
   const [ie, setIe] = useState<string | null>(() => botIeDocs.get(slug) ?? null);
   const [motion, setMotion] = useState<string | null>(() => botMotionDocs.get(slug) ?? null);
   const [renders, setRenders] = useState<string[]>(() => botRenders.get(slug) ?? []);
+  const [groups, setGroups] = useState<{ title: string; fields: { key: string; label: string; desc: string; text: string; tok: number; warns: string[] }[] }[]>(() => botGroups.get(slug) ?? []);
+  const [motionPresets, setMotionPresets] = useState<{ title: string; kind: string; prompt: string }[]>(() => botMotionPresets.get(slug) ?? []);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(!botDocs.has(slug));
   const inFlight = useRef(false);
@@ -235,6 +241,8 @@ function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: Fo
       const data = (await res.json()) as {
         doc?: string;
         card?: ForgeCardView;
+        groups?: { title: string; fields: { key: string; label: string; desc: string; text: string; tok: number; warns: string[] }[] }[];
+        motionPresets?: { title: string; kind: string; prompt: string }[];
         ie?: string;
         motion?: string;
         renders?: string[];
@@ -250,6 +258,14 @@ function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: Fo
       if (typeof data.ie === 'string') {
         botIeDocs.set(slug, data.ie);
         setIe(data.ie);
+      }
+      if (data.groups) {
+        botGroups.set(slug, data.groups);
+        setGroups(data.groups);
+      }
+      if (data.motionPresets) {
+        botMotionPresets.set(slug, data.motionPresets);
+        setMotionPresets(data.motionPresets);
       }
       if (typeof data.motion === 'string') {
         botMotionDocs.set(slug, data.motion);
@@ -273,6 +289,14 @@ function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: Fo
 
   const b = bots.find((x) => x.slug === slug) ?? null;
   const ieSections = useMemo(() => (ie ? parseIeSections(ie) : []), [ie]);
+  const motionTransitions = useMemo(
+    () => motionPresets.filter((p) => p.kind === 'transition'),
+    [motionPresets],
+  );
+  const motionLoops = useMemo(
+    () => motionPresets.filter((p) => p.kind !== 'transition'),
+    [motionPresets],
+  );
 
   return (
     <section aria-label={`FORGE · ${b?.code ?? slug}`} className="space-y-4">
@@ -374,8 +398,8 @@ function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: Fo
         </>
       )}
 
-      {tab === 'card' && (
-        card ? (
+      {tab === 'copier' && (
+        groups.length > 0 ? (
           <div className="t5-panel rounded-xl p-6 sm:p-8">
             <div className="mb-3 flex flex-wrap items-center gap-2.5">
               <p className="t5-label" style={{ color: 'var(--t5-forge)' }}>
@@ -384,19 +408,22 @@ function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: Fo
               <span className="font-mono text-[11px] text-zinc-500">
                 порядок формы создания бота · engine (L03) — внутренний, не публикуется
               </span>
+              <span className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-zinc-400">
+                заполни форму → собери бота
+              </span>
               <span
                 className={cn(
                   'ml-auto rounded-md border px-2 py-0.5 font-mono text-[10px]',
-                  card.fails === 0
+                  (card?.fails ?? 0) === 0
                     ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
                     : 'border-amber-500/40 bg-amber-500/10 text-amber-300',
                 )}
               >
-                {card.fails === 0 ? 'ALL GATES OK' : `законов нарушено: ${card.fails}`}
+                {(card?.fails ?? 0) === 0 ? 'ALL GATES OK' : `законов нарушено: ${card?.fails ?? 0}`}
               </span>
               <span className="w-full">
                 <CopyButton
-                  text={card.fields
+                  text={(card?.fields ?? [])
                     .filter((f) => f.text)
                     .map((f) => `===== ${f.label} · ${f.tok} tok =====\n${f.text}`)
                     .join('\n\n')}
@@ -405,42 +432,10 @@ function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: Fo
                 />
               </span>
             </div>
-            <div className="space-y-2">
-              {card.fields.map((f) => (
-                <div key={f.key} className="rounded-lg border border-white/[0.07] bg-white/[0.02]">
-                  <div className="flex flex-wrap items-center gap-2 border-b border-white/[0.05] px-2.5 py-1.5">
-                    <span className="text-[11px] font-semibold text-zinc-300">{f.label}</span>
-                    {f.text ? (
-                      <span className="font-mono text-[10px] text-zinc-500">{f.tok} tok / {f.chars} chars</span>
-                    ) : (
-                      <span className="font-mono text-[10px] text-zinc-600">missing</span>
-                    )}
-                    {f.text ? (
-                      <span className="ml-auto">
-                        <CopyButton text={f.text} label="копи" className="!px-2 !py-0.5 text-[10px]" />
-                      </span>
-                    ) : null}
-                  </div>
-                  {f.warns.length > 0 ? (
-                    <div className="flex flex-wrap gap-1 px-2.5 pt-1.5">
-                      {f.warns.map((wn) => (
-                        <span key={wn} className="rounded border border-amber-500/30 bg-amber-500/[0.06] px-1.5 py-0.5 text-[10px] text-amber-300">
-                          {wn}
-                        </span>
-                      ))}
-                    </div>
-                  ) : null}
-                  {f.text ? (
-                    <p className="t5-scroll max-h-24 overflow-y-auto px-2.5 py-2 font-mono text-[11px] leading-relaxed text-zinc-400">
-                      {f.text}
-                    </p>
-                  ) : null}
-                </div>
-              ))}
-            </div>
+            <BotCopier groups={groups} />
           </div>
         ) : (
-          <div className="t5-panel rounded-xl p-6 text-sm text-zinc-500">карточка не парсится — BOT-DOC без формы полей</div>
+          <div className="t5-panel rounded-xl p-6 text-sm text-zinc-500">группы не распарсились — полная форма в BOT-DOC</div>
         )
       )}
 
@@ -475,8 +470,64 @@ function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: Fo
       )}
 
       {tab === 'motion' && (
-        <div className="t5-panel t5-scroll max-h-none overflow-y-auto rounded-xl p-6 sm:p-8">
-          {motion ? <T5Markdown content={motion} /> : <p className="text-sm text-zinc-500">MOTION-дока нет — переходы собираются после первого рендера</p>}
+        <div className="t5-panel rounded-xl p-6 sm:p-8">
+          <div className="mb-3 flex flex-wrap items-center gap-2.5">
+            <p className="t5-label" style={{ color: 'var(--t5-forge)' }}>
+              Пресеты · готовые лупы и переходы
+            </p>
+            <span className="ml-auto font-mono text-[11px] text-zinc-500">рендер кадра А + промпт</span>
+          </div>
+          {motionTransitions.length + motionLoops.length > 0 ? (
+            <div className="space-y-2">
+              {[...motionTransitions, ...motionLoops].map((preset, i) => (
+                <div key={i} className="rounded-lg border border-white/[0.07] bg-white/[0.02]">
+                  <div className="flex flex-wrap items-center gap-2 border-b border-white/[0.05] px-2.5 py-1.5">
+                    <span
+                      className={cn(
+                        'rounded px-1.5 py-0.5 text-[10px] font-semibold',
+                        preset.kind === 'transition'
+                          ? 'border border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                          : 'border border-white/10 bg-white/[0.04] text-zinc-300',
+                      )}
+                    >
+                      {preset.kind === 'transition' ? 'переход двухкадровки' : 'луп'}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-xs font-semibold text-zinc-200">{preset.title}</span>
+                    <CopyButton text={preset.prompt} label="копи" className="!px-2 !py-0.5 text-[10px]" />
+                  </div>
+                  <p className="t5-scroll max-h-24 overflow-y-auto px-2.5 py-2 font-mono text-[11px] leading-relaxed text-zinc-400">
+                    {preset.prompt}
+                  </p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-zinc-500">MOTION-дока нет — переходы собираются после первого рендера</p>
+          )}
+        </div>
+      )}
+
+      {tab === 'renders' && (
+        <div className="t5-panel rounded-xl p-6 sm:p-8">
+          <p className="t5-label mb-3" style={{ color: 'var(--t5-forge)' }}>
+            Рендеры · превью
+          </p>
+          {renders.length > 0 ? (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {renders.map((f) => (
+                <figure key={f} className="overflow-hidden rounded-lg border border-white/[0.07]">
+                  <img
+                    src={`/api/t5/forge/${encodeURIComponent(slug)}/render?file=${encodeURIComponent(f)}`}
+                    alt={f}
+                    className="w-full"
+                  />
+                  <figcaption className="border-t border-white/[0.05] px-2.5 py-1.5 font-mono text-[10px] text-zinc-500">{f}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-zinc-500">рендеров пока нет — кадр А после первого превью</p>
+          )}
         </div>
       )}
 

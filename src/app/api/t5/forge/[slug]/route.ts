@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { findForgeBot, listBotRenders, readBotDoc, readBotEditorDoc, readBotMotionDoc } from '@/lib/t5/forge';
 import { parseForgeCard } from '@/lib/t5/forge-card';
+import { parseBotGroups, parseMotionPresets } from '@/lib/t5/bot-copier';
 
 const CACHE_CONTROL = 'public, max-age=5, stale-while-revalidate=30';
 
@@ -21,5 +22,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     readBotMotionDoc(slug),
     listBotRenders(slug),
   ]);
-  return NextResponse.json({ bot, doc, card, ie, motion, renders }, { headers: { 'Cache-Control': CACHE_CONTROL } });
+  const parsed = parseBotGroups(doc);
+  const groups = parsed.groups;
+  const motionPresets = motion ? parseMotionPresets(motion) : [];
+  return NextResponse.json({ bot, doc, card, groups, motionPresets, ie, motion, renders }, { headers: { 'Cache-Control': CACHE_CONTROL } });
 }
