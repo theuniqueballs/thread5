@@ -249,3 +249,50 @@ export async function readBotDoc(slug: string): Promise<string | null> {
     return null;
   }
 }
+
+/** Первый IE-* док в editor/ (пачка промптов для Image Editor). */
+export async function readBotEditorDoc(slug: string): Promise<string | null> {
+  if (!isForgeBotSlug(slug)) return null;
+  try {
+    const dir = path.join(BOTS_DIR, slug, 'editor');
+    const files = (await readdir(dir)).filter((f) => /^IE-.*\.md$/i.test(f)).sort();
+    if (files.length === 0) return null;
+    return await readFile(path.join(dir, files[0]), 'utf8');
+  } catch {
+    return null;
+  }
+}
+
+/** Первый MOTION-* док в motion/ (переходы + лупы для img2video). */
+export async function readBotMotionDoc(slug: string): Promise<string | null> {
+  if (!isForgeBotSlug(slug)) return null;
+  try {
+    const dir = path.join(BOTS_DIR, slug, 'motion');
+    const files = (await readdir(dir)).filter((f) => /^MOTION-.*\.md$/i.test(f)).sort();
+    if (files.length === 0) return null;
+    return await readFile(path.join(dir, files[0]), 'utf8');
+  } catch {
+    return null;
+  }
+}
+
+/** Превью-рендеры бота: имена .png из renders/ (кадр А двухкадровок). */
+export async function listBotRenders(slug: string): Promise<string[]> {
+  if (!isForgeBotSlug(slug)) return [];
+  try {
+    const dir = path.join(BOTS_DIR, slug, 'renders');
+    return (await readdir(dir)).filter((f) => /\.png$/i.test(f)).sort();
+  } catch {
+    return [];
+  }
+}
+
+/** Байты превью-рендера (имя валидируется - без траверса). */
+export async function readBotRender(slug: string, file: string): Promise<Buffer | null> {
+  if (!isForgeBotSlug(slug) || !/^[\w.-]+\.png$/i.test(file)) return null;
+  try {
+    return await readFile(path.join(BOTS_DIR, slug, 'renders', file));
+  } catch {
+    return null;
+  }
+}

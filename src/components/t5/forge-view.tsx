@@ -179,6 +179,9 @@ interface ForgeCardView {
   fields: CardField[];
   fails: number;
 }
+const botIeDocs = new Map<string, string>();
+const botMotionDocs = new Map<string, string>();
+const botRenders = new Map<string, string[]>();
 const botCards = new Map<string, ForgeCardView>();
 
 function BotView({ slug, bots, onOpenSpecial, onBack }: { slug: string; bots: ForgeBot[]; onOpenSpecial: (s: string) => void; onBack: () => void }) {
