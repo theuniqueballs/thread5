@@ -23,6 +23,51 @@ export interface StoredVerdict {
   text: string;
 }
 
+/* ── FORGE: конвейер ботов Yodayo Tavern (дорожка картинок в thread5) ── */
+
+/** слаг бота = имя папки bot-forge/bots/B-NN-slug (B-02 не существует — пропущен) */
+export const FORGE_BOT_SLUG_RE = /^B-\d{2}-[A-Za-z0-9][A-Za-z0-9-]{0,40}$/u;
+
+export interface ForgeOrder {
+  /** слот thread5 на полке special/ («SO-22») */
+  t5: string;
+  /** FORGE-номер заказа («SO-14») */
+  forge: string;
+  order: string;
+  note: string | null;
+}
+
+export interface ForgeBotTracks {
+  /** сколько SO-доков лежит в папке бота (FORGE-сторона) */
+  forgeSo: number;
+  /** Image Editor-пачка есть (editor/IE-*.md) */
+  ie: boolean;
+  /** MOTION-док есть (motion/MOTION-*.md) */
+  motion: boolean;
+  /** превью-рендеров в renders/ */
+  renders: number;
+}
+
+export interface ForgeBot {
+  /** «B-08» */
+  code: string;
+  /** «B-08-sable» (папка) */
+  slug: string;
+  nickname: string | null;
+  /** публичное имя карточки с эмодзи-крючком */
+  name: string | null;
+  /** live | draft | prototype */
+  status: string | null;
+  version: string | null;
+  rating: string | null;
+  pov: string | null;
+  categories: string[];
+  mtime: string;
+  tracks: ForgeBotTracks;
+  /** синк в thread5: заказы бота на полке special/ (specs/forge-bridge.json) */
+  orders: ForgeOrder[];
+}
+
 export type T5DocGroup = 'memory' | 'ars';
 
 export interface T5DocMeta {

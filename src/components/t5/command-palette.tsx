@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useMemo } from 'react';
-import { BookOpenText, Dices, FileText, Gift, Hash, Layers, MessageSquareQuote, Sparkles, Wand2 } from 'lucide-react';
+import { Anvil, BookOpenText, Dices, FileText, Gift, Hash, Layers, MessageSquareQuote, Sparkles, Wand2 } from 'lucide-react';
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator } from '@/components/ui/command';
-import type { BatchListItem } from '@/lib/t5/types';
+import type { BatchListItem, ForgeBot } from '@/lib/t5/types';
 import { T5_DOCS } from '@/lib/t5/types';
 
 /**
@@ -12,20 +12,22 @@ import { T5_DOCS } from '@/lib/t5/types';
  * доки — из статического реестра T5_DOCS (контент докачает DocsView).
  */
 
-type NavTab = 'batches' | 'special' | 'inbox' | 'docs' | 'oracle';
+type NavTab = 'batches' | 'special' | 'inbox' | 'docs' | 'oracle' | 'forge';
 
 interface CommandPaletteProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   batches: BatchListItem[];
   special: BatchListItem[];
+  forgeBots: ForgeBot[];
   onTab: (tab: NavTab) => void;
   onBatch: (slug: string) => void;
   onSpecial: (slug: string) => void;
+  onBot: (slug: string) => void;
   onDoc: (name: string) => void;
 }
 
-export function CommandPalette({ open, onOpenChange, batches, special, onTab, onBatch, onSpecial, onDoc }: CommandPaletteProps) {
+export function CommandPalette({ open, onOpenChange, batches, special, forgeBots, onTab, onBatch, onSpecial, onBot, onDoc }: CommandPaletteProps) {
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
@@ -64,6 +66,9 @@ export function CommandPalette({ open, onOpenChange, batches, special, onTab, on
           <CommandItem onSelect={running(() => onTab('oracle'))}>
             <Wand2 className="size-4 text-t5-oracle" /> Оракул <span className="ml-auto font-mono text-[10px] text-zinc-600">5</span>
           </CommandItem>
+          <CommandItem onSelect={running(() => onTab('forge'))}>
+            <Anvil className="size-4 text-t5-forge" /> FORGE — кузница ботов <span className="ml-auto font-mono text-[10px] text-zinc-600">6</span>
+          </CommandItem>
           <CommandItem onSelect={running(() => onTab('oracle'))}>
             <Dices className="size-4 text-t5-oracle/80" /> Жребий на следующую партию <span className="ml-auto font-mono text-[10px] text-zinc-600">жребий · кости</span>
           </CommandItem>
@@ -90,6 +95,21 @@ export function CommandPalette({ open, onOpenChange, batches, special, onTab, on
                   <Sparkles className="size-3.5 shrink-0 text-t5-rose/70" />
                   <span className="font-mono font-semibold">{s.slug}</span>
                   <span className="truncate text-zinc-500">{s.theme ?? s.title}</span>
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </>
+        )}
+        {forgeBots.length > 0 && (
+          <>
+            <CommandSeparator />
+            <CommandGroup heading={`FORGE — боты — ${forgeBots.length}`}>
+              {forgeBots.map((b) => (
+                <CommandItem key={b.slug} value={`${b.code} ${b.slug} ${b.nickname ?? ''} ${b.name ?? ''}`} onSelect={running(() => onBot(b.slug))}>
+                  <Anvil className="size-3.5 shrink-0 text-t5-forge/70" />
+                  <span className="font-mono font-semibold">{b.code}</span>
+                  <span className="font-semibold">{b.nickname ?? b.slug}</span>
+                  <span className="truncate text-zinc-500">{b.name ?? ''}</span>
                 </CommandItem>
               ))}
             </CommandGroup>

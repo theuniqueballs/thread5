@@ -31,8 +31,8 @@ Batch-Prompt Conveyer Belt
 - `batches/` — батчи T5-NN (RAW+ / данбуру-формат);
   рабочие артефакты сеансов — `batches/T5-NN/00-brief, 01-sol … 05-furnace`
   (бриф — по `_BRIEF-TEMPLATE.md`, с обязательным MODE: CLOCK/LAB/SURGERY/SPECIAL)
-- `special/` — SPECIAL ORDERS: штучки вне цикла (заказы автора: подарки, приколы, одна сцена) — SO-NN.md, тот же RAW+ формат, без раскрытия темы; SO-13…SO-18 — синк заказов ботов FORGE (нумерация с конца наших)
-- `bot-forge/` — **FORGE: конвейер ботов Yodayo Tavern** (ростер, копировалки `tools/tokens.mjs`/`render-preview.ts`, шаблоны); вход и статус — `bot-forge/INDEX.md`
+- `special/` — SPECIAL ORDERS: штучки вне цикла (заказы автора: подарки, приколы, одна сцена) — SO-NN.md, тот же RAW+ формат, без раскрытия темы; SO-13…SO-18 + SO-22/SO-23 — синк заказов ботов FORGE (нумерация с конца наших, мост `specs/forge-bridge.json`)
+- `bot-forge/` — **FORGE: конвейер ботов Yodayo Tavern** (ростер, копировалки `tools/tokens.mjs`/`render-preview.ts`, шаблоны); вход и статус — `bot-forge/INDEX.md`; **запущен в пределах T5 2026-11-28 (дорожка картинок): вкладка FORGE в прилавке, заказы ботов на полке special/ под теми же гейтами**
 - `docs/ars/` — **ARS NOVEAU v2, солнечная система**: `00-OVERVIEW` (карта),
   `01-SOL` (ядро: идея, HEAT, истории, ЛУНА, фасеты до жребия) → `02-MERCURY` (каст, ULTIMATE
   DICE, Дрессер) → `03-VENUS` (сцена) → `04-EARTH` (сборка POS/NEG, slot budget) →
@@ -163,7 +163,8 @@ Batch-Prompt Conveyer Belt
   лочат золотые векторы `tests/fixtures/oracle_vectors.json`;
   траст-фильтр — опция CLI (--trust), дефолтный жребий и вектора нетронуты
 - прилавок (корень репо): Next.js-вью цикла — список батчей/SO, батч-вью
-  (POS/NEG/вердикт-редактор), инбокс, командная палитра ⌘K, loop-рендеры;
+  (POS/NEG/вердикт-редактор), инбокс, командная палитра ⌘K, loop-рендеры,
+  **вкладка FORGE (ростер ботов Yodayo Tavern + мост заказов, клавиша 6)**;
   компоненты в `src/components/t5/`, API в `src/app/api/t5/`.
   Инженерия (2026-11-20–21, двойной аудит; чистка 2026-11-23): прилавок читает
   КОРНЕВОЕ дерево контента (resolver T5_ROOT в `src/lib/t5/store.ts`); юнит-тесты

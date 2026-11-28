@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, BookOpenText, Gift, Inbox, Layers, RefreshCw, Search, Sparkles, Wand2 } from 'lucide-react';
+import { Anvil, ArrowUpRight, BookOpenText, Gift, Inbox, Layers, RefreshCw, Search, Sparkles, Wand2 } from 'lucide-react';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
@@ -9,14 +9,15 @@ import { Input } from '@/components/ui/input';
 import { T5Markdown } from '@/components/t5/bits';
 import { BatchView } from '@/components/t5/batch-view';
 import { CommandPalette } from '@/components/t5/command-palette';
+import { ForgeView } from '@/components/t5/forge-view';
 import { InboxView } from '@/components/t5/inbox-view';
 import { OraclePanel } from '@/components/t5/oracle-panel';
 import { FartBadge, GoldenThread, LongPressable, SoundToggle, burstConfetti, fartAt, startDisco, useKonami } from '@/components/t5/juice';
-import type { BatchListItem, T5DocMeta } from '@/lib/t5/types';
-import { T5_DOCS } from '@/lib/t5/types';
+import type { BatchListItem, ForgeBot, T5DocMeta } from '@/lib/t5/types';
+import { FORGE_BOT_SLUG_RE, T5_DOCS } from '@/lib/t5/types';
 
-type Tab = 'batches' | 'special' | 'inbox' | 'docs' | 'oracle';
-type View = { kind: 'list' } | { kind: 'batch'; slug: string } | { kind: 'special'; slug: string };
+type Tab = 'batches' | 'special' | 'inbox' | 'docs' | 'oracle' | 'forge';
+type View = { kind: 'list' } | { kind: 'batch'; slug: string } | { kind: 'special'; slug: string } | { kind: 'bot'; slug: string };
 
 const DEFAULT_DOC = 'LAWS';
 const SLUG_HASH_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/u;
@@ -29,6 +30,7 @@ const TAB_ACCENT: Record<Tab, string> = {
   inbox: 'var(--t5-mint)',
   docs: 'var(--t5-violet)',
   oracle: 'var(--t5-oracle)',
+  forge: 'var(--t5-forge)',
 };
 
 interface HashState {
@@ -37,7 +39,7 @@ interface HashState {
   doc: string;
 }
 
-/** hash → состояние: #T5-07 · #SO-03 · #memory/LAWS · #batches · #special */
+/** hash → состояние: #T5-07 · #SO-03 · #B-08-sable · #memory/LAWS · #batches · #special · #forge */
 function parseHash(): HashState {
   let raw = '';
   try {
@@ -53,6 +55,10 @@ function parseHash(): HashState {
   if (raw === 'special') return { tab: 'special', view: { kind: 'list' }, doc: DEFAULT_DOC };
   if (raw === 'inbox') return { tab: 'inbox', view: { kind: 'list' }, doc: DEFAULT_DOC };
   if (raw === 'oracle') return { tab: 'oracle', view: { kind: 'list' }, doc: DEFAULT_DOC };
+  if (raw === 'forge') return { tab: 'forge', view: { kind: 'list' }, doc: DEFAULT_DOC };
+  if (FORGE_BOT_SLUG_RE.test(raw)) {
+    return { tab: 'forge', view: { kind: 'bot', slug: raw }, doc: DEFAULT_DOC };
+  }
   if (raw.startsWith('SO-') && SLUG_HASH_RE.test(raw)) {
     return { tab: 'special', view: { kind: 'special', slug: raw }, doc: DEFAULT_DOC };
   }
@@ -440,6 +446,8 @@ export default function Home() {
   const [doc, setDoc] = useState<string>(DEFAULT_DOC);
   const [batches, setBatches] = useState<BatchListItem[]>([]);
   const [special, setSpecial] = useState<BatchListItem[]>([]);
+  const [forgeBots, setForgeBots] = useState<ForgeBot[]>([]);
+  const [forgeArchived, setForgeArchived] = useState<(ForgeBot['orders'][number] & { bot: string })[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -496,6 +504,15 @@ export default function Home() {
     }
   }, [loading, view, special, syncHash]);
 
+  /* бот из hash не нашёлся в ростере — молча возвращаем ростер FORGE */
+  useEffect(() => {
+    if (loading) return;
+    if (view.kind === 'bot' && !forgeBots.some((b) => b.slug === view.slug)) {
+      setView({ kind: 'list' });
+      syncHash('forge', 'replace');
+    }
+  }, [loading, view, forgeBots, syncHash]);
+
   /* мягкий JSON: шлюз на ошибке отдаёт HTML — не роняет весь прилавок */
   const readJson = async <T,>(res: Response): Promise<T | null> => {
     try {
@@ -510,7 +527,11 @@ export default function Home() {
     else setLoading(true);
     setError(null);
     try {
-      const [res, sRes] = await Promise.all([fetch('/api/t5/batches'), fetch('/api/t5/special')]);
+      const [res, sRes, fRes] = await Promise.all([
+        fetch('/api/t5/batches'),
+        fetch('/api/t5/special'),
+        fetch('/api/t5/forge'),
+      ]);
       const data = (await readJson<{ batches?: BatchListItem[]; error?: string }>(res)) ?? {};
       if (!res.ok) throw new Error(data.error ?? 'Ошибка чтения');
       setBatches(data.batches ?? []);
@@ -519,6 +540,12 @@ export default function Home() {
       setSpecial(sRes.ok ? sData.special ?? [] : []);
       if (!sRes.ok) {
         toast({ title: 'Special Orders не доехали', description: sData.error ?? 'витрина заказов недоступна — батчи на месте' });
+      }
+      /* кузница тоже не критична: ростер FORGE — витрина, не конвейер */
+      const fData = (await readJson<{ bots?: ForgeBot[]; archived?: (ForgeBot['orders'][number] & { bot: string })[]; error?: string }>(fRes)) ?? {};
+      if (fRes.ok) {
+        setForgeBots(fData.bots ?? []);
+        setForgeArchived(fData.archived ?? []);
       }
     } catch (err) {
       setError(String(err instanceof Error ? err.message : err));
@@ -557,8 +584,15 @@ export default function Home() {
     syncHash(slug);
   };
 
+  const openBot = (slug: string) => {
+    if (view.kind === 'list') scrollMemo.current = window.scrollY;
+    setTab('forge');
+    setView({ kind: 'bot', slug });
+    syncHash(slug);
+  };
+
   const backToList = () => {
-    const t: Tab = view.kind === 'special' ? 'special' : 'batches';
+    const t: Tab = view.kind === 'special' ? 'special' : view.kind === 'bot' ? 'forge' : 'batches';
     const memo = scrollMemo.current;
     setTab(t);
     setView({ kind: 'list' });
@@ -581,7 +615,7 @@ export default function Home() {
     if (view.kind !== 'list') window.scrollTo(0, 0);
   }, [view]);
 
-  /* горячие клавиши: 1–4 разделы · Esc список · [ ] соседний батч.
+  /* горячие клавиши: 1–6 разделы · Esc список · [ ] соседний батч.
      Палитра слушает ⌘K сама; в полях ввода и при модификаторах — тишина.
      Оверлеи (палитра, лайтбоксы) гасят Esc/цифры: они закрываются сами.
      Обработчики — через ref: подписка на window живёт один раз, без пересборки */
@@ -598,8 +632,8 @@ export default function Home() {
         if (view.kind !== 'list') backToList();
         return;
       }
-      if (/^[1-5]$/.test(e.key)) {
-        const order: Tab[] = ['batches', 'special', 'inbox', 'docs', 'oracle'];
+      if (/^[1-6]$/.test(e.key)) {
+        const order: Tab[] = ['batches', 'special', 'inbox', 'docs', 'oracle', 'forge'];
         openTab(order[Number(e.key) - 1]);
         return;
       }
@@ -651,6 +685,7 @@ export default function Home() {
     { id: 'inbox', label: 'Инбокс', icon: <Inbox className="size-4" /> },
     { id: 'docs', label: 'Память', icon: <BookOpenText className="size-4" /> },
     { id: 'oracle', label: 'Оракул', icon: <Wand2 className="size-4" /> },
+    { id: 'forge', label: 'FORGE', icon: <Anvil className="size-4" /> },
   ];
 
   return (
@@ -794,6 +829,17 @@ export default function Home() {
         {tab === 'inbox' && <InboxView />}
         {tab === 'docs' && <DocsView active={doc} onActive={openDoc} />}
         {tab === 'oracle' && <OraclePanel batches={batches} onOpenBatch={openBatch} />}
+        {tab === 'forge' && (
+          <ForgeView
+            bots={forgeBots}
+            archived={forgeArchived}
+            loading={loading}
+            activeSlug={view.kind === 'bot' ? view.slug : null}
+            onOpenBot={openBot}
+            onOpenSpecial={openSpecial}
+            onBack={backToList}
+          />
+        )}
       </main>
 
       {/* подвал — прилипает к низу */}
@@ -810,7 +856,7 @@ export default function Home() {
             </p>
             <p className="mt-1.5">Thread 5 · наследие Thread 4 (45 батчей, 28 законов вкуса) · чат — двигатель, файлы — память</p>
             <p className="mt-1.5 font-mono text-[10px] tracking-wide text-zinc-600">
-              клавиши: 1–5 разделы · ⌘K палитра · [ ] соседний батч · Esc список · секрет: долгий тап на «5» или номер слота
+              клавиши: 1–6 разделы · ⌘K палитра · [ ] соседний батч · Esc список · секрет: долгий тап на «5» или номер слота
             </p>
           </div>
           <div className="flex flex-col items-end gap-2">
@@ -825,9 +871,11 @@ export default function Home() {
         onOpenChange={setPaletteOpen}
         batches={batches}
         special={special}
+        forgeBots={forgeBots}
         onTab={(t) => openTab(t)}
         onBatch={openBatch}
         onSpecial={openSpecial}
+        onBot={openBot}
         onDoc={(name) => {
           openDoc(name);
           setTab('docs');

@@ -56,6 +56,9 @@
   /* ORACLE-2 (2026-11-20): циан нервной системы — вкладка Оракул, жребий, пульс */
   --color-t5-oracle: var(--t5-oracle);
   --color-t5-oracle-bright: var(--t5-oracle-bright);
+  /* FORGE (2026-11-28): медь горна — вкладка FORGE, дорожка картинок ботов */
+  --color-t5-forge: var(--t5-forge);
+  --color-t5-forge-bright: var(--t5-forge-bright);
 }
 
 :root {
@@ -115,6 +118,11 @@
      чего не видит конвейер (жар/жребий/дрейф), и должен читаться отдельно. */
   --t5-oracle: #5ec8f2;
   --t5-oracle-bright: #9adcfa;
+  /* forge — раскалённая медь горна: конвейер ботов Yodayo Tavern и его
+     дорожка картинок в треде. Тёплый, но не золото бренда и не малина
+     рейтингов: кузница — отдельный цех внутри цеха. */
+  --t5-forge: #e0813f;
+  --t5-forge-bright: #f2a466;
 }
 
 @layer base {
