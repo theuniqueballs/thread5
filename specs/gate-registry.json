@@ -1,9 +1,9 @@
 {
  "id": "gate-registry",
  "name": "Реестр гейтов: секция gates.json → реализация в gates.py → поле квитанции",
- "version": "1.10.0",
+ "version": "1.11.0",
  "born": "2026-11-21",
- "born_from": "Двойной аудит 2026-11-20 (внешний P0-05 «нет реестра gate → code → test»; живой прецедент: paletteSkin был объявлен в gates.json v1.16.0, но отсутствовал в обязательном списке валидатора — объявленный гейт ≠ работающий гейт). Реестр замыкает цепочку: валидатор сверяет каждую секцию gates.json с реализацией в tools/gates.py и полем в квитанции; test — прямой юнит-тест (null = долги перечислены явно, не спрятаны); end-to-end страховка всего конвейера — tests/python/test_gate_registry.py (золотой прогон T5-27 PASS 0F/2W + тамперы: изъятая hard-флора → FAIL, изъятое вплетение → FAIL). · 1.1.0 (2026-11-22, вердикт T5-29): пять секций урока В39–В43 (voltCore/raceCast v2.0/exquisiteMain/expHypothesis/ratingTruth) + закрыта дыра 1.17.0 (yStack жил в gates.json без строки реестра) · 1.2.0 (2026-11-27, вердикт T5-34): секция В51 ratingMass (R+-масса мейнов ≥ 14, PG-13 = 0, FAIL с T5-35) — 34 секции · 1.10.0 (2026-11-28, тикеты #8/#9): секция В62 specialCharter (устав SO-дорожки: жанр из словаря T5 + вербатим заказа, SO-22+) — 42 секции",
+ "born_from": "Двойной аудит 2026-11-20 (внешний P0-05 «нет реестра gate → code → test»; живой прецедент: paletteSkin был объявлен в gates.json v1.16.0, но отсутствовал в обязательном списке валидатора — объявленный гейт ≠ работающий гейт). Реестр замыкает цепочку: валидатор сверяет каждую секцию gates.json с реализацией в tools/gates.py и полем в квитанции; test — прямой юнит-тест (null = долги перечислены явно, не спрятаны); end-to-end страховка всего конвейера — tests/python/test_gate_registry.py (золотой прогон T5-27 PASS 0F/2W + тамперы: изъятая hard-флора → FAIL, изъятое вплетение → FAIL). · 1.1.0 (2026-11-22, вердикт T5-29): пять секций урока В39–В43 (voltCore/raceCast v2.0/exquisiteMain/expHypothesis/ratingTruth) + закрыта дыра 1.17.0 (yStack жил в gates.json без строки реестра) · 1.2.0 (2026-11-27, вердикт T5-34): секция В51 ratingMass (R+-масса мейнов ≥ 14, PG-13 = 0, FAIL с T5-35) — 34 секции · 1.10.0 (2026-11-28, тикеты #8/#9): секция В62 specialCharter (устав SO-дорожки: жанр из словаря T5 + вербатим заказа, SO-22+) — 42 секции · 1.11.0 (2026-11-29, тикет #10): label — человеческое название у каждой секции (автор читает реестр/квитанции без шпаргалки: «carrierTruth данбоору-носители»); машинные поля не тронуты",
  "rules": {
   "sectionSetMustMatch": "множество секций реестра == REQUIRED_GATES_KEYS валидатора == ключи-секции gates.json — ни одна секция не может появиться/исчезнуть молча",
   "implMustExist": "каждая impl-функция обязана существовать в tools/gates.py (def имя() — иначе секция объявлена, но не исполняется)",
@@ -13,6 +13,7 @@
  "gates": [
   {
    "section": "claim",
+   "label": "заявка-в-верхних-токенах",
    "impl": [
     "check_salience",
     "check_format_gate"
@@ -24,6 +25,7 @@
   },
   {
    "section": "claimGate",
+   "label": "заявка-существует-в-POS",
    "impl": [
     "check_claim_exists"
    ],
@@ -34,6 +36,7 @@
   },
   {
    "section": "ocClassGate",
+   "label": "ОС-класс-не-ниже-EXQUISITE",
    "impl": [
     "check_oc_class_floor"
    ],
@@ -44,6 +47,7 @@
   },
   {
    "section": "charSpecGate",
+   "label": "идентичность-явно-в-POS",
    "impl": [
     "check_char_spec"
    ],
@@ -54,6 +58,7 @@
   },
   {
    "section": "pos",
+   "label": "счёт-слов-POS",
    "impl": [
     "check_pos_budget"
    ],
@@ -64,6 +69,7 @@
   },
   {
    "section": "neg",
+   "label": "линтер-NEG",
    "impl": [
     "check_neg_linter"
    ],
@@ -74,6 +80,7 @@
   },
   {
    "section": "negBase",
+   "label": "эра-NEG-v3-и-гигиена-гардов",
    "impl": [
     "neg_v3_active",
     "check_neg_hygiene"
@@ -85,6 +92,7 @@
   },
   {
    "section": "copypaste",
+   "label": "анти-копипаст-внутри-батча",
    "impl": [
     "check_copypaste"
    ],
@@ -95,6 +103,7 @@
   },
   {
    "section": "crossBatch",
+   "label": "анти-копипаст-меж-партий",
    "impl": [
     "check_cross_batch"
    ],
@@ -105,6 +114,7 @@
   },
   {
    "section": "channels",
+   "label": "каналы-доставки",
    "impl": [
     "check_channels"
    ],
@@ -115,6 +125,7 @@
   },
   {
    "section": "registry",
+   "label": "коды-живут-в-реестрах",
    "impl": [
     "check_registry"
    ],
@@ -125,6 +136,7 @@
   },
   {
    "section": "posFloors",
+   "label": "флоры-и-имена-ОС-в-POS",
    "impl": [
     "check_pos_floors"
    ],
@@ -135,6 +147,7 @@
   },
   {
    "section": "raceCast",
+   "label": "кины-опция-не-основа",
    "impl": [
     "check_race_cast"
    ],
@@ -145,6 +158,7 @@
   },
   {
    "section": "burn",
+   "label": "сожжённые-коды-не-назначаются",
    "impl": [
     "check_burn"
    ],
@@ -155,6 +169,7 @@
   },
   {
    "section": "header",
+   "label": "флоры-в-NEG-и-декларации-шапки",
    "impl": [
     "check_floors",
     "check_header"
@@ -166,6 +181,7 @@
   },
   {
    "section": "headerContract",
+   "label": "контракт-шапки-батча",
    "impl": [
     "check_header_contract"
    ],
@@ -176,6 +192,7 @@
   },
   {
    "section": "movesGate",
+   "label": "ходы-по-леджеру-движка",
    "impl": [
     "check_moves_gate"
    ],
@@ -186,6 +203,7 @@
   },
   {
    "section": "storyCardsGate",
+   "label": "карточки-историй-stories",
    "impl": [
     "check_story_cards"
    ],
@@ -196,6 +214,7 @@
   },
   {
    "section": "formatGate",
+   "label": "башенки-строки-и-капы-длины",
    "impl": [
     "check_format_gate"
    ],
@@ -206,6 +225,7 @@
   },
   {
    "section": "corridorAudit",
+   "label": "коридор-равен-физике",
    "impl": [
     "check_corridor"
    ],
@@ -216,6 +236,7 @@
   },
   {
    "section": "claimPhysics",
+   "label": "физика-заявки-в-POS",
    "impl": [
     "check_claimphysics"
    ],
@@ -226,6 +247,7 @@
   },
   {
    "section": "yCards",
+   "label": "R+-собирается-от-карт",
    "impl": [
     "check_ycards"
    ],
@@ -236,6 +258,7 @@
   },
   {
    "section": "yStamp",
+   "label": "вплетение-клейма-1-к-1",
    "impl": [
     "check_ystamp"
    ],
@@ -246,6 +269,7 @@
   },
   {
    "section": "comboPose",
+   "label": "составные-позы-от-карт-обёрток",
    "impl": [
     "check_combo_pose"
    ],
@@ -256,6 +280,7 @@
   },
   {
    "section": "conceptFlag",
+   "label": "концепт-обязан-иметь-механизм",
    "impl": [
     "check_concept_flag"
    ],
@@ -266,6 +291,7 @@
   },
   {
    "section": "negDressGuards",
+   "label": "гарды-одежды-в-NEG",
    "impl": [
     "check_neg_dress_guards"
    ],
@@ -276,6 +302,7 @@
   },
   {
    "section": "detailsGate",
+   "label": "минимум-две-фишечки-формы",
    "impl": [
     "check_details_layer"
    ],
@@ -286,6 +313,7 @@
   },
   {
    "section": "paletteSkin",
+   "label": "палитра-не-кожа",
    "impl": [
     "check_palette_skin"
    ],
@@ -296,6 +324,7 @@
   },
   {
    "section": "yStack",
+   "label": "одежда-держит-класс-карты",
    "impl": [
     "check_ystack"
    ],
@@ -306,6 +335,7 @@
   },
   {
    "section": "voltCore",
+   "label": "вольт-ядро-и-перемешивание",
    "impl": [
     "check_volt_core"
    ],
@@ -316,6 +346,7 @@
   },
   {
    "section": "exquisiteMain",
+   "label": "exquisite-в-мейнах",
    "impl": [
     "check_exquisite_main"
    ],
@@ -326,6 +357,7 @@
   },
   {
    "section": "expHypothesis",
+   "label": "EXP-несёт-гипотезу",
    "impl": [
     "check_exp_hypothesis"
    ],
@@ -336,6 +368,7 @@
   },
   {
    "section": "ratingTruth",
+   "label": "честность-рейтинг-бейджа",
    "impl": [
     "check_rating_truth",
     "rating_implied"
@@ -347,6 +380,7 @@
   },
   {
    "section": "ratingMass",
+   "label": "R+-масса-мейнов",
    "impl": [
     "check_rating_mass"
    ],
@@ -357,6 +391,7 @@
   },
   {
    "section": "negCanonGuard",
+   "label": "именные-фишки-не-в-NEG",
    "impl": [
     "check_neg_canon_guard",
     "check_special_neg_canon"
@@ -368,6 +403,7 @@
   },
   {
    "section": "voltRun",
+   "label": "второй-тег-ран-R+",
    "impl": [
     "check_volt_run"
    ],
@@ -378,6 +414,7 @@
   },
   {
    "section": "themeEcho",
+   "label": "тема-эхом-в-слотах",
    "impl": [
     "check_theme_echo"
    ],
@@ -388,6 +425,7 @@
   },
   {
    "section": "k1Sense",
+   "label": "смысл-К-1-в-карточке",
    "impl": [
     "check_k1_sense"
    ],
@@ -398,6 +436,7 @@
   },
   {
    "section": "claimFact",
+   "label": "fact-слой-заявки-R+",
    "impl": [
     "check_claim_fact"
    ],
@@ -408,6 +447,7 @@
   },
   {
    "section": "nudeTruth",
+   "label": "прямой-ню-токен",
    "impl": [
     "check_nude_truth"
    ],
@@ -418,6 +458,7 @@
   },
   {
    "section": "carrierTruth",
+   "label": "данбоору-носители",
    "impl": [
     "check_carrier_truth"
    ],
@@ -428,6 +469,7 @@
   },
   {
    "section": "specialCharter",
+   "label": "устав-SO-дорожки",
    "impl": [
     "check_special_charter"
    ],

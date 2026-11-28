@@ -1034,6 +1034,43 @@ def load_combo_map():
         return {}
 
 
+_POSES_INDEX = None
+
+
+def _poses_index():
+    """Тикет #10 (человеко-имена): кэш PL-код -> (family, label).
+
+    poses.json 1.20.0 несёт family_labels — человеко-имена семейств
+    («X5 седла-кресла»); буквенный серийник остаётся внутренним id.
+    """
+    global _POSES_INDEX
+    if _POSES_INDEX is None:
+        idx = {}
+        try:
+            data = json.loads((ROOT / "specs/poses.json").read_text(encoding="utf-8"))
+            labels = data.get("family_labels") or {}
+            for p in data.get("poses", []):
+                fam = p.get("family") or ""
+                idx[p.get("id")] = (fam, labels.get(fam, ""))
+        except Exception:
+            pass
+        _POSES_INDEX = idx
+    return _POSES_INDEX
+
+
+def pose_family_tag(pl_code):
+    """PL-код -> «X5 седла-кресла» (семья + человеко-имя, тикет #10).
+
+    Пустая строка, если код не найден/без семьи — сообщения гейтов не
+    обрастают мусором. Живой потребитель: comboPose-сообщения и легенда
+    жребия oracle.py draw.
+    """
+    fam, label = _poses_index().get(pl_code, ("", ""))
+    if fam and label:
+        return f"{fam} {label}"
+    return fam
+
+
 def _card_pose_stems(card, minlen=5):
     """v1.14.0: стемы позы карты (components.pose) для проверки исполнения."""
     src = (card.get("components") or {}).get("pose", "") or ""
@@ -1388,25 +1425,27 @@ def check_combo_pose(slots, warns, batch_no=-1):
             continue
         stats["composite_used"] += 1
         card = cmap[s.pose]
+        fam = pose_family_tag(s.pose)
+        fam_note = f" ({fam})" if fam else ""  # тикет #10: имя рядом с кодом
         if not card or card in ("—", "indirect"):
             stats["without_card"] += 1
             warns.append(
                 (s.sid, "combo-pose",
-                 f"составная поза {s.pose} без карты-обёртки (poses.json "
+                 f"составная поза {s.pose}{fam_note} без карты-обёртки (poses.json "
                  f"card={card}) — акт 1: сборка от карты Y38+ (доктрина комбо-Y)")
             )
         elif not s.y_card:
             stats["without_card"] += 1
             warns.append(
                 (s.sid, "combo-pose",
-                 f"составная поза {s.pose} (карта {card}) — в шапке слота нет "
+                 f"составная поза {s.pose}{fam_note} (карта {card}) — в шапке слота нет "
                  f"Y-card: сборка мимо комбо-доктрины (акт 1)")
             )
         elif s.y_card != card:
             stats["mismatch"] += 1
             warns.append(
                 (s.sid, "combo-pose",
-                 f"составная поза {s.pose} собрана от {s.y_card}, карта позы "
+                 f"составная поза {s.pose}{fam_note} собрана от {s.y_card}, карта позы "
                  f"= {card} — привести к карте-обёртке или обновить built_from")
             )
     return stats

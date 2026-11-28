@@ -54,7 +54,7 @@ class TestThemeEchoSpec(unittest.TestCase):
         self.assertIn("В54", g["born"])
 
     def test_registry(self):
-        self.assertEqual(self.reg["version"], "1.10.0")  # 1.10.0 — секция specialCharter (тикеты #8/#9); 1.9.0 — carrierTruth (тикет #7/В61)
+        self.assertEqual(self.reg["version"], "1.11.0")  # 1.11.0 — label секций (тикет #10); 1.10.0 — specialCharter (тикеты #8/#9); 1.9.0 — carrierTruth (тикет #7/В61)
         self.assertEqual(len(self.reg["gates"]), 42)  # 42 — +specialCharter (тикеты #8/#9); 41 — carrierTruth (тикет #7/В61)
         row = next(g for g in self.reg["gates"] if g["section"] == "themeEcho")
         self.assertEqual(row["impl"], ["check_theme_echo"])

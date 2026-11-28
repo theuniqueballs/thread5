@@ -48,7 +48,9 @@ Batch-Prompt Conveyer Belt
 - `archive/` — гигиена 2026-11-02 (винтаж T4, старые аудиты) и 2026-11-23
   (living-notes по месяцам)
 - `specs/` — данные-активы (счётчики — из живых JSON, 2026-11-26: позы ×586 —
-  poses 1.19.0; палитры ×305 — palettes 1.19.0 (волны 11–13 приняты автором в
+  poses 1.20.0 (1.20 — `family_labels`: человеческие имена всех 64 семейств,
+  тикет #10 — «X5 седла-кресла» рядом с кодом, жребий печатает легенду);
+  палитры ×305 — palettes 1.19.0 (волны 11–13 приняты автором в
   canon 2026-11-26 «Да забери ты уже эти палитры ебаные»; волна 17 «носители»
   P297–P305, trial до вердикта T5-33); **Y-множество ×538 — camera.json
   1.20.0, Y-first + Y-STAMP (вплетение 1:1) + POV-якоря В37 + траст-слой +
@@ -92,9 +94,10 @@ Batch-Prompt Conveyer Belt
   R+: named object в тег-ране + зона грудь/низ + материал/холд носитель,
   процесс — только второй (two-carrier), WARN с T5-35; калибровка: ретро
   T5-34 ловит 13 из 15 ложных R+, P04/P13 чисто (тикет #5)**)
-  + `gate-registry.json` 1.10.0
+  + `gate-registry.json` 1.11.0
   (реестр «гейт → код → тест → квитанция», 42 секции — 42-я specialCharter
-  В62, тикеты #8/#9); `raw-plus.json` 2.3.0
+  В62, тикеты #8/#9; 1.11.0 — `label`: человеческое название у каждой
+  секции — «carrierTruth данбоору-носители», тикет #10); `raw-plus.json` 2.3.0
   (PROSE PLUS + закон ТЕГ-ПОРЯДКА, LAWS §20); `delivery-stats.json` 0.16.0
   (101 канал, волна 16); **`delivery-index.json` 1.4.0 — статус сдачи
   draft/ready/delivered/superseded + поле mode (CLOCK-дисциплина Коула §4),
@@ -121,7 +124,7 @@ Batch-Prompt Conveyer Belt
   loved/ok_with_issues/lessons/hypothesis_hits) — канонический вход вкуса;
   `taste.py` читает JSON, Markdown — фолбэк** (T5-27 — первый JSON-вердикт)
 - `tools/` — `gates.py` (машинные гейты печи: 42 секции, реестр
-  specs/gate-registry.json 1.10.0 «гейт → код → тест → квитанция», валидатор
+  specs/gate-registry.json 1.11.0 «гейт → код → тест → квитанция», валидатор
   сверяет цепочку; флоры, заявка/салиенс, claim-exists, char-spec,
   oc-class-floor, neg-anchor, header-contract, movesGate, storyCardsGate,
   yCardGate — Y-first, claimPhysics — В31, conceptFlag, negDressGuards,

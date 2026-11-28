@@ -741,6 +741,25 @@ def cmd_pool(args) -> int:
     return 0
 
 
+def draw_family_legend(draw):
+    """Тикет #10 (человеко-имена вместо кодов): легенда семей поз расклада.
+
+    Автор читает жребий без шпаргалки: рядом с каждым кодом — имя словами
+    («X5 седла-кресла», реестр family_labels в specs/poses.json 1.20.0).
+    Пустая строка, если ни одна карта расклада не несёт позы с семьёй.
+    """
+    counts = {}
+    for c in (draw.get("oc", []) + draw.get("main", []) + draw.get("exp", [])):
+        tag = gates.pose_family_tag(c.get("builtFrom") or "")
+        if tag:
+            counts[tag] = counts.get(tag, 0) + 1
+    if not counts:
+        return ""
+    return " · ".join(
+        f"{tag} ×{n}" for tag, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    )
+
+
 def cmd_draw(args) -> int:
     batch_no = parse_for(args.for_batch)
     if batch_no <= 0:
@@ -786,6 +805,12 @@ def cmd_draw(args) -> int:
             for c in group:
                 print(f"- **{c['id']}** ({c['corridor']}, {c['exposureClass']}) — {c['reason']}")
             print()
+        legend = draw_family_legend(draw)
+        if legend:
+            print("### Семьи поз расклада (человеко-имена, тикет #10)")
+            print()
+            print(legend)
+            print()
         return 0
     print(f"=== ЖРЕБИЙ · T5-{batch_no} · seed {draw['seed']} · реестр camera {version} ===")
     print(f"окно съело: {draw['windowExcluded']} карт · позы окна съели: {draw['windowPosesExcluded']} · пул иссяк на: {draw['shortfall']} слотах")
@@ -801,6 +826,9 @@ def cmd_draw(args) -> int:
         print(f"{title} ({len(group)}): {ids}")
     for c in draw["oc"] + draw["exp"][:2]:
         print(f"  {c['id']}: {c['reason']}")
+    legend = draw_family_legend(draw)
+    if legend:
+        print(f"семьи поз расклада (тикет #10): {legend}")
     print("детерминизм: тот же for + тот же корпус → тот же расклад (паритет с прилавком/сервисом — векторы)")
     return 0
 
