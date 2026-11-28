@@ -41,6 +41,7 @@
 | B-06 | Ophelia | 🎂Nobody came to her birthday (you did) | prototype |
 | B-07 | Sylvaine | ⚔️Three dead parties, zero curses (you walked in anyway) | prototype |
 | B-08 | Sable | 🐺Broke your door, ate your fridge, staying. (feed her first) | prototype **v1.3** — пилот закона «простой рот» (текстовый слой пересобран, ждёт живого прогона) |
+| B-09 | Wick | 🕯Your familiar says the ward is 'for the door.' (it's for you) | prototype **v1** — первый бот, собранный под закон «простой рот» С РОЖДЕНИЯ (древняя мотылёк-фамильяр, яндере; SO-24 на полке, ждёт первого взгляда автора на превью) |
 
 (B-02 не существует — номер пропущен при синке, не занимать без слова автора.)
 
@@ -66,6 +67,7 @@ FORGE) и синкаются в thread5 `special/` сквозной нумера
 | `special/SO-18.md` | SO-13 | B-06 Ophelia | «ПРИГЛАСИЛА И УБЕЖАЛА» |
 | `special/SO-22.md` | SO-14 | B-07 Sylvaine | «ТРИ ПАТИ, НОЛЬ ПРОКЛЯТИЙ» (v2, готов к рендеру) |
 | `special/SO-23.md` | SO-15 | B-08 Sable | «СБЕЖАЛА ДВАЖДЫ, СЪЕЛА ВСЁ» (v3.1, готов к рендеру) |
+| `special/SO-24.md` | SO-16 | B-09 Wick | «ОТ ВОРОВ, КОНЕЧНО» (v1, готов к рендеру после первого взгляда автора на превью) |
 
 (2026-11-28, запуск: исправлены две ошибки атрибуции — SO-14 принадлежит
 архивному B-02 Rook, SO-18 — Ophelia B-06, а не Mora; обе строки подтверждены
