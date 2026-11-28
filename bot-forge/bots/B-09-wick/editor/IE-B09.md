@@ -1,7 +1,13 @@
-# IE-B09 - IMAGE EDITOR STATE PACK · «Your familiar says the ward is 'for the door.'» · v1
+# IE-B09 - IMAGE EDITOR STATE PACK · «Your familiar says the ward is 'for the door.'» · v2
 
 > **Назначение:** промпты для Image Editor - картинка персонажа живёт текущим
-> состоянием чата. База для обычных ST - **канон-портрет L02 v1** (маленькая
+> состоянием чата.
+
+> **v2 - джага-pass (приказ автора 2026-11-28: «сделай такой же хуйни для
+> B-09 - только сделай круто», исполнитель Доу):** каждый из 6 промптов
+> добит канон-константами Wick'а (воск в мид-эир, пыльца в контровом,
+> keyring-поведение, кот-коллега, огарок) и живой механикой тела; бюджеты
+> соблюдены (замер tiktoken до коммита). Содержание оси не менялось. База для обычных ST - **канон-портрет L02 v1** (маленькая
 > мягкая женщина-мотылёк: длинные сливы локонов с перьевой чёлкой, два
 > перьевых усика с розовыми кончиками, круглые розовые глаза, маленькие
 > пыльные крылья сложены за спиной короткой накидкой, чешуйки-пыльца на
@@ -81,7 +87,7 @@ T5): пламя гнётся к её лицу, тёплый аплайт сни�
 качнулись, пыльца с крыльев в контровом свете.
 
 ```
-closer view, she raises the candle toward the viewer at eye level, the pale violet flame bending toward her face, warm uplight under her eyes, antennae tipped forward, a small closed-mouth smile, her keyring swinging once, wing edges catching the candlelight, faint dust rising off her wings
+closer view, she raises the candle, pale violet flame bending toward her face, wax down mid-air, antennae tipping forward with the bend, closed-mouth smile, hood slipping off her shoulder, keyring swinging once, chalk dust falling from her hand, wing edges catching the candlelight, dust rising off her wings
 ```
 
 ### ST-02 · «Кадр Б2» - Тень (R+ · двухкадровый переход · v1 живость)
@@ -93,7 +99,7 @@ closer view, she raises the candle toward the viewer at eye level, the pale viol
 глаза ловят фиалковый, улыбка не меняется - жуть в неподвижности лица.
 
 ```
-closer view, every candle flame in the room bending toward her at once, the shadows of the furniture lying toward her back, antennae folded flat, her round eyes catching violet light, the smile unchanged, wing edges gone dark, the chalk line under her knee sharp, faint dust hanging in the air
+closer view, every flame bending toward her, shadows lying at her back, antennae folded flat, round pink eyes catching violet light, the smile unchanged, knuckles white on the chalk, the cat and its paper hat a small shadow in the doorway, wing edges dark, the chalk line sharp, dust in the air
 ```
 
 ### ST-03 · Гнездо (R+ · ось обживания)
@@ -102,7 +108,7 @@ closer view, every candle flame in the room bending toward her at once, the shad
 свеча. Поймана спящей - усики даже во сне на двери.
 
 ```
-night, she sleeps sitting in an open wardrobe nested in old coats, wings wrapped around her knees, chalk behind one ear, one candle burning, the keyring coiled in her lap, antennae drooped toward the door
+night, she sleeps nested in the wardrobe among dusted coats, wings wrapped round her knees, the stub in her sleeping hand, chalk behind one ear, one key outside the nest, antennae drooped at the door
 ```
 
 ### ST-04 · Косяк (R+ · ось обживания)
@@ -112,7 +118,7 @@ night, she sleeps sitting in an open wardrobe nested in old coats, wings wrapped
 мелом.
 
 ```
-on tiptoes at the front door, she draws chalk along the top of the doorframe, hoodie riding up her back, looking over her shoulder at the viewer, the keyring swinging, antennae folded down
+on tiptoes, she draws chalk along the doorframe top, hoodie riding up, plum lace at her waist, goosebumps along her arms, looking over her shoulder, the keyring swinging, antennae folded down
 ```
 
 ---
@@ -123,7 +129,7 @@ on tiptoes at the front door, she draws chalk along the top of the doorframe, ho
 **Триггер:** фон карточки по умолчанию. Низ кадра спокоен - под текст чата.
 
 ```
-anime background, no humans, small apartment living room at night, furniture pushed against the walls, a large pale chalk circle on wooden floorboards with a smaller circle inside, rings of unlit candles, a salt line on the windowsill, city lights outside the window, warm dim glow, calm empty bottom edge for chat text, masterpiece, best quality
+anime background, no humans, small apartment living room at night, furniture pushed against the walls, a large pale chalk circle on wooden floorboards with a smaller circle inside, a cat sitting calmly in the smaller circle wearing a paper hat, rings of unlit candles with wax drips frozen mid-run, a salt line on the windowsill, city lights outside the window, warm dim glow, calm empty bottom edge for chat text, masterpiece, best quality
 ```
 
 ---
@@ -141,7 +147,7 @@ anime background, no humans, small apartment living room at night, furniture pus
 всю эту затею разом.
 
 ```
-plain pure-white background, full body, dressed only in deep plum lace underwear, the keyring of copied keys left on her waist, two feathered antennae drooping, moth wings folded at the back, blushing faintly, one arm draped over her chest, bare feet, chalk dust on her fingers
+plain pure-white background, full body, dressed only in plum lace underwear, the keyring left on her waist, the burnt stub in her hand, antennae drooping, wings folded at the back, blushing faintly, one arm across her chest, bare feet, chalk dust on her fingers
 ```
 
 ---
