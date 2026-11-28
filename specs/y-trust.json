@@ -15,6 +15,42 @@
  },
  "sources": [
   {
+   "file": "SO-13.json",
+   "batch": "SO-13"
+  },
+  {
+   "file": "SO-14.json",
+   "batch": "SO-14"
+  },
+  {
+   "file": "SO-15.json",
+   "batch": "SO-15"
+  },
+  {
+   "file": "SO-16.json",
+   "batch": "SO-16"
+  },
+  {
+   "file": "SO-17.json",
+   "batch": "SO-17"
+  },
+  {
+   "file": "SO-18.json",
+   "batch": "SO-18"
+  },
+  {
+   "file": "SO-19.json",
+   "batch": "SO-19"
+  },
+  {
+   "file": "SO-20.json",
+   "batch": "SO-20"
+  },
+  {
+   "file": "SO-21.json",
+   "batch": "SO-21"
+  },
+  {
    "file": "T5-27.json",
    "batch": "T5-27"
   },
@@ -51,7 +87,7 @@
   "high": 61,
   "mid": 3,
   "low": 134,
-  "judged_batches": 8,
+  "judged_batches": 17,
   "fact_hits": 15,
   "fact_drifts": 66
  },

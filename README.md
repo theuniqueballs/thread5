@@ -61,7 +61,12 @@ Batch-Prompt Conveyer Belt
   **marks.json 1.0.0 — 42 метки, рейтинг-нейтральные (пункт И)**;
   **oc-candidates.json 1.4.0 — кандидаты в ОС: 27 trial (статусы
   passed/promoted/pending), вердикт только автора (пункт Д)**; `gates.json`
-  1.30.0 (тикет #7 + приказ автора: carrierTruth В61 — заявка R+ живёт в
+  1.31.0 (тикеты #8/#9 — SO = полная машина: batch_number маппит special/
+  SO-NN на актуальную эру (эра-гейты В57/В61/claimFact/voltRun больше не
+  молчат на заказах), specialCharter В62 — устав SO-дорожки (жанр из
+  словаря T5 + вербатим заказа в шапке, SO-22+, анти-фриланс), лексема
+  «no bra»; ранее 1.30.0 (тикет #7 + приказ автора: carrierTruth В61 —
+  заявка R+ живёт в
   каноничных данбоору-носителях, ≥2 в POS каждого R+ слота (≥1
   тела/прикрытия), бельё-импакт только вторым+; приватный диалект
   («breast shape»/«nothing underneath»/«soft crests») носителем не
@@ -87,12 +92,14 @@ Batch-Prompt Conveyer Belt
   R+: named object в тег-ране + зона грудь/низ + материал/холд носитель,
   процесс — только второй (two-carrier), WARN с T5-35; калибровка: ретро
   T5-34 ловит 13 из 15 ложных R+, P04/P13 чисто (тикет #5)**)
-  + `gate-registry.json` 1.9.0
-  (реестр «гейт → код → тест → квитанция», 41 секция); `raw-plus.json` 2.3.0
+  + `gate-registry.json` 1.10.0
+  (реестр «гейт → код → тест → квитанция», 42 секции — 42-я specialCharter
+  В62, тикеты #8/#9); `raw-plus.json` 2.3.0
   (PROSE PLUS + закон ТЕГ-ПОРЯДКА, LAWS §20); `delivery-stats.json` 0.16.0
-  (101 канал, волна 16); **`delivery-index.json` 1.1.0 — статус сдачи
+  (101 канал, волна 16); **`delivery-index.json` 1.4.0 — статус сдачи
   draft/ready/delivered/superseded + поле mode (CLOCK-дисциплина Коула §4),
-  единственный вход окна/жребия/CI**; **`active-pools.json` 1.0.0 — режимы
+  единственный вход окна/жребия/CI; SO-записи (mode SPECIAL) — страж
+  призраков видит заказы, серию CLOCK не рвут (тикет #8)**; **`active-pools.json` 1.0.0 — режимы
   CLOCK/LAB/SURGERY + активный пул**; **`y-trust.json` 1.0.0 — траст-слой Y
   (HIGH/MID/LOW из JSON-вердиктов, Коул §7; draw --trust — CLOCK-жребий по
   HIGH+MID ≤ 80)**; `ultimate-dice.json`, `open-hypotheses.json` 1.3.0
@@ -113,8 +120,8 @@ Batch-Prompt Conveyer Belt
   аудит P1-02): структурированные `verdicts/T5-NN.json` (схема t5-verdict/1:
   loved/ok_with_issues/lessons/hypothesis_hits) — канонический вход вкуса;
   `taste.py` читает JSON, Markdown — фолбэк** (T5-27 — первый JSON-вердикт)
-- `tools/` — `gates.py` (машинные гейты печи: 41 секция, реестр
-  specs/gate-registry.json 1.9.0 «гейт → код → тест → квитанция», валидатор
+- `tools/` — `gates.py` (машинные гейты печи: 42 секции, реестр
+  specs/gate-registry.json 1.10.0 «гейт → код → тест → квитанция», валидатор
   сверяет цепочку; флоры, заявка/салиенс, claim-exists, char-spec,
   oc-class-floor, neg-anchor, header-contract, movesGate, storyCardsGate,
   yCardGate — Y-first, claimPhysics — В31, conceptFlag, negDressGuards,

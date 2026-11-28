@@ -194,6 +194,26 @@ PG-13-парковка) + нет второй панели на зоне + но�
 крови T5-34: ретро ловит 13 из 15 ложных R+ (P25/P26 с материальным
 носителем проходят честно), P04/P13 (материальные попадания) — чисто.
 
+v1.31.0 (тикеты #8/#9, 2026-11-28 — аудит Доу «SO-заказы живут вне
+машины T5» + устав SO-дорожки, приказ автора «картинка делается в треде,
+через SO, со всеми проверками»): SO = ПОЛНАЯ МАШИНА.
+(1) batch_number(): special/SO-NN.md маппится на АКТУАЛЬНУЮ ЭРУ машины
+(последняя сданная партия + 1) — раньше SO получал batch_no = -1 и
+эра-гейты молчали на заказах автора (claimFact/voltRun/negCanonGuard-
+main/themeEcho спали по конструкции «0 <= batch_no >= applyFrom»,
+В57/В61 гонялись лишь в WARN-эре: hard_era = -1 >= failFrom = False).
+(2) Батч-декларации не шумят на SO: headerContract/storyCards/themeEcho
+скипают special/SO-* по ПУТИ (раньше — по batch_no < 0, что больше не
+держится): SO не несёт батч-шапку, stories-карточки и тему партии —
+заказ живёт вербатимом в шапке (устав №1), тема — ТЕМА-СЛОВАМИ заказа.
+(3) specialCharter В62 (устав #9, анти-фриланс): SO-NN ≥ applyFromSo (22)
+обязан нести жанр из словаря T5 (EXQUISITE/OC/EXP/VOLT/NICHE; спец-жанры
+ICON и прочие запрещены — иконка бота = EXQUISITE · канон-ран) и цитату-
+вербатим заказа в шапке («…» ≥ minQuoteChars до разделителя ORDER);
+SO-13…21 — легаси, история заперта. Носители В61 на SO гоняет carrierTruth
+через маппинг эры (см. п.1). FAIL с рождения — класс «запрещено»
+(прецедент: FORGE SO-06 Mora, тикет #9 «прецедент баловства»).
+
 Прогон:
     python3 tools/gates.py batches/T5-08.md \
         --json specs/gate-receipts/2026-10-30-T5-08-v12.json \
@@ -1589,7 +1609,7 @@ def _mains(slots, oc_names=()):
     ]
 
 
-def check_volt_core(slots, warns, fails, batch_no=-1, oc_names=(), retro=False):
+def check_volt_core(slots, warns, fails, batch_no=-1, oc_names=(), retro=False, so_order=False):
     """v1.18.0 voltCore — В39 «вольт-ядро + перемешивание» (вердикт T5-29,
     пункты 2 и 4). Закон 24 / NICHE.md §В всегда требовал R+×14 · R×7 —
     дрейф T5-27/28/29 молча перевернул массу в 7/14, и ни один гейт этого
@@ -1599,6 +1619,13 @@ def check_volt_core(slots, warns, fails, batch_no=-1, oc_names=(), retro=False):
     cfg = GATES.get("voltCore")
     if not cfg:
         return {}
+    if so_order:
+        # v1.31.0 (тикет #8): В39 — закон СОСТАВА ПАРТИИ (вольт-масса ≥ 13 из
+        # 33 слотов); однослотовый заказ «одна картинка — один заказ» физически
+        # не может нести массу — категорийная ошибка, не нарушение. Гейт не
+        # молчит: режим so-skip пишется в квитанцию.
+        return {"mode": "so-skip", "mains": len(_mains(slots, oc_names)),
+                "volt": 0, "niche": 0, "max_run": 0}
     if 0 <= batch_no < int(cfg.get("applyFrom", 10 ** 9)) and not retro:
         return {}
     hard = batch_no >= int(cfg.get("failFrom", 10 ** 9))
@@ -1649,7 +1676,7 @@ def check_volt_core(slots, warns, fails, batch_no=-1, oc_names=(), retro=False):
     }
 
 
-def check_exquisite_main(slots, warns, fails, batch_no=-1, oc_names=(), retro=False):
+def check_exquisite_main(slots, warns, fails, batch_no=-1, oc_names=(), retro=False, so_order=False):
     """v1.18.0 exquisiteMain — В41 «Exquisite в основной теме» (вердикт
     T5-29, пункт 5: «где Exquisite в основной теме»). Доктрина NICHE.md §Б
     всегда говорила «1–2 слота на батч, до 4» — T5-29 сдал ноль: ультра-
@@ -1657,6 +1684,12 @@ def check_exquisite_main(slots, warns, fails, batch_no=-1, oc_names=(), retro=Fa
     cfg = GATES.get("exquisiteMain")
     if not cfg:
         return {}
+    if so_order:
+        # v1.31.0 (тикет #8): В41 — закон мейн-массы ПАРТИИ; заказ — один
+        # кадр, квалити заказа несёт сам слот. Режим so-skip в квитанцию.
+        return {"mode": "so-skip",
+                "mains": len(_mains(slots, oc_names)),
+                "exquisite": sum(1 for s in slots if (s.genre or "").upper() == "EXQUISITE")}
     if 0 <= batch_no < int(cfg.get("applyFrom", 10 ** 9)) and not retro:
         return {}
     hard = batch_no >= int(cfg.get("failFrom", 10 ** 9))
@@ -1677,7 +1710,7 @@ def check_exquisite_main(slots, warns, fails, batch_no=-1, oc_names=(), retro=Fa
     return {"mains": len(mains), "exquisite": count}
 
 
-def check_exp_hypothesis(slots, warns, fails, batch_no=-1, retro=False):
+def check_exp_hypothesis(slots, warns, fails, batch_no=-1, retro=False, so_order=False):
     """v1.18.0 expHypothesis — В42 «EXP проверяет штуки, не следует теме»
     (вердикт T5-29, пункт 6). LAWS §5 всегда требовал «тема-слова батча в
     EXP не входят» — T5-29 кастовал клетки в монстров-резидентов данжа.
@@ -1687,6 +1720,11 @@ def check_exp_hypothesis(slots, warns, fails, batch_no=-1, retro=False):
     cfg = GATES.get("expHypothesis")
     if not cfg:
         return {}
+    if so_order:
+        # v1.31.0 (тикет #8): В42 — закон EXP-полки ПАРТИИ; в заказе EXP-клеток
+        # нет по форме (одна картинка — один заказ). Режим so-skip.
+        return {"mode": "so-skip", "cells": 0, "with_h": 0, "without": [],
+                "hyps_used": []}
     if 0 <= batch_no < int(cfg.get("applyFrom", 10 ** 9)) and not retro:
         return {}
     hard = batch_no >= int(cfg.get("failFrom", 10 ** 9))
@@ -1862,7 +1900,7 @@ def check_rating_truth(slots, warns, fails, batch_no=-1, retro=False):
     return stats
 
 
-def check_rating_mass(slots, warns, fails, batch_no=-1, oc_names=(), retro=False):
+def check_rating_mass(slots, warns, fails, batch_no=-1, oc_names=(), retro=False, so_order=False):
     """v1.21.0 ratingMass — В51 «спред-дрейф вернулся» (вердикт T5-34:
     «ты нигде рейтингом не попал»). Канон В39 всегда требовал R+×14 · R×7
     при PG-13 в мейнах = 0 — T5-34 сдал R+×11 · PG-13×3, и voltCore это
@@ -1873,6 +1911,15 @@ def check_rating_mass(slots, warns, fails, batch_no=-1, oc_names=(), retro=False
     cfg = GATES.get("ratingMass")
     if not cfg:
         return {}
+    if so_order:
+        # v1.31.0 (тикет #8): В51 — закон СПРЕДА ПАРТИИ (R+×14 · R×7 мейнов);
+        # на однослотовом заказе спросить ×14 — категорийная ошибка. Режим
+        # so-skip пишется в квитанцию: тир заказа несёт сам слот (В43/В61).
+        mains = _mains(slots, oc_names)
+        return {"mode": "so-skip", "mains": len(mains),
+                "rplus": sum(1 for s in mains if s.rating == "R+"),
+                "r": sum(1 for s in mains if s.rating == "R"),
+                "pg13": sum(1 for s in mains if s.rating == "PG-13")}
     if 0 <= batch_no < int(cfg.get("applyFrom", 10 ** 9)) and not retro:
         return {}
     hard = batch_no >= int(cfg.get("failFrom", 10 ** 9))
@@ -1928,8 +1975,25 @@ def _ncg_tokens(*texts):
 
 
 def _ncg_negwords(neg_text):
-    return {_ncg_norm(w) for w in words(neg_text or "")
-            if len(_ncg_norm(w)) >= 4}
+    """v1.31.0 (тикет #8): юниты бойлерплейта пола (negBase.always —
+    age-stack/anti-wash/safety) не считаются именными гардами: «oversized
+    head» требует floor-гейт — это требование машины, не выбор писца, и
+    канон «oversized black knit sweater» не может конфликтовать с loli-
+    гардом (прецедент genericStop: watermark-гарда бойлерплейта ≠ именная
+    фишка). Живой урок: SO-21 Hecate — ложное срабатывание В55 на «oversized» из
+    age-стека при честном каноне."""
+    always = {_ncg_norm(" ".join(u.split())) for u in
+              ((GATES.get("negBase") or {}).get("always") or [])}
+    out = set()
+    for unit in re.split(r"[,\n]", neg_text or ""):
+        u = unit.strip()
+        if not u:
+            continue
+        if _ncg_norm(" ".join(u.split())) in always:
+            continue  # boilerplate пола — не ручной гард
+        out |= {n for n in (_ncg_norm(w) for w in words(u))
+                if len(n) >= 4}
+    return out
 
 
 def check_neg_canon_guard(slots, warns, fails, batch_no=-1, oc_names=(), retro=False):
@@ -2051,6 +2115,89 @@ def check_special_neg_canon(path, warns, fails, retro=False):
     return st
 
 
+def check_special_charter(batch_path, slots, warns, fails, batch_no=-1,
+                          retro=False):
+    """v1.31.0 specialCharter — В62 УСТАВ SO-ДОРОЖКИ (тикет #9, анти-фриланс).
+
+    Прецедент баловства (тикет #9, история — не переписываем): FORGE SO-06
+    (B-01 Mora) — заказ собран ЧУЖОЙ структурой и имитировал T5 снаружи:
+    выдуманный жанр ICON вне словаря T5, собственный одноразовый движок,
+    декларация «RAW+ — БЕЗ прозы в POS» при прозе на пол-экрана, R+ на
+    голом cleavage без носителей (В60/В61), ноль эра-гейтов (batch_no=-1,
+    тикет #8). Устав (приказ автора 2026-11-28): картинка — в треде, через
+    SO, со всеми проверками; агент не фрилансит.
+
+    Три этажа (SO-NN ≥ applyFromSo = 22; SO-13…21 — легаси, история
+    заперта, ретро-приведение не делается):
+    (1) ЖАНР — из словаря T5 (EXQUISITE/OC/EXP/VOLT/NICHE); спец-жанры
+        (ICON и прочие) запрещены — иконка бота = EXQUISITE · канон-ран
+        гостя/ОС (устав №4);
+    (2) ВЕРБАТИМ ЗАКАЗА — маркер SPECIAL ORDER + цитата-гильеметы «…»
+        длиной ≥ minQuoteChars в шапке (до разделителя ORDER): заказ
+        автора живёт в файле дословно (устав №1/№3 — SO существует только
+        по заказу автора); нет цитаты — нет заказа, это самодеятельность;
+    (3) НОСИТЕЛИ В61 — делегированы carrierTruth (SO гоняет его через
+        маппинг актуальной эры, тикет #8): R+ без данбоору-носителей
+        ловит В61, поэтический диалект — В57.
+
+    FAIL с рождения (класс «запрещено», прецедент ecchi-ключа T5-05):
+    устав нарушен — заказ не собирается, пока не приведён к форме."""
+    cfg = GATES.get("specialCharter")
+    zero = {"mode": "silent", "so_no": None, "slots": 0,
+            "genre_violations": [], "verbatim_ok": None}
+    if not cfg:
+        return zero
+    p = Path(batch_path)
+    so_no = special_order_no(p)
+    zero["so_no"] = so_no if so_no > 0 else None
+    if so_no < 0:
+        return zero  # не SO-файл — устав молчит
+    if so_no < int(cfg.get("applyFromSo", 22)):
+        zero["mode"] = "legacy"
+        return zero  # SO-13…21 — история заперта (тикет #9)
+    zero["mode"] = "on"
+    st = dict(zero)
+    st["slots"] = len(slots)
+    vocab = {g.upper() for g in cfg.get("genres", [])}
+    hard = not retro
+    # (1) жанр из словаря T5
+    for s in slots:
+        g = (s.genre or "").strip().upper()
+        if g and g not in vocab:
+            st["genre_violations"].append(f"{s.sid}:{g or '—'}")
+            entry = (
+                s.sid, "special-charter",
+                f"жанр «{s.genre or '—'}» вне словаря T5 ({'/'.join(sorted(vocab))}) — "
+                "В62 устав SO-дорожки: спец-жанры (ICON и прочие) запрещены; "
+                "иконка бота = EXQUISITE · канон-ран гостя/ОС (тикет #9, "
+                "прецедент FORGE SO-06 «баловство»)")
+            (fails if hard else warns).append(entry)
+    # (2) вербатим заказа в шапке
+    try:
+        text = p.read_text(encoding="utf-8")
+    except Exception:
+        text = ""
+    head = re.split(r"═{10,}", text, maxsplit=1)[0]
+    min_q = int(cfg.get("minQuoteChars", 20))
+    has_marker = bool(re.search(r"SPECIAL\s+ORDER", head, re.I))
+    has_quote = bool(re.search(r"«[^»]{%d,}»" % min_q, head))
+    st["verbatim_ok"] = bool(has_marker and has_quote)
+    if not st["verbatim_ok"]:
+        why = []
+        if not has_marker:
+            why.append("нет маркера SPECIAL ORDER")
+        if not has_quote:
+            why.append(f"нет цитаты-вербатима «…» ≥ {min_q} знаков в шапке")
+        entry = (
+            "SO", "special-charter",
+            "заказ автора не живёт в шапке дословно (" + "; ".join(why) +
+            ") — В62 устав SO: SO существует только по заказу автора, "
+            "вербатим — в шапке до разделителя ORDER (тикет #9; агент "
+            "не инициирует SO и не фрилансит формой)")
+        (fails if hard else warns).append(entry)
+    return st
+
+
 def _load_rating_techniques():
     try:
         return json.loads(
@@ -2125,6 +2272,11 @@ def check_theme_echo(batch_path, slots, warns, fails, batch_no=-1,
     zero = {"mode": "silent", "mains": 0, "with_echo": 0, "share": None,
             "dict_size": 0, "brief": None}
     if not cfg:
+        return zero
+    if is_special_order(batch_path):
+        # v1.31.0 (тикет #8): SO — один кадр, не тематическая партия; тема
+        # заказа живёт вербатимом в шапке и ТЕМА-СЛОВАМИ, В54 — закон
+        # батчей. Полная машина на SO ≠ батч-шум на заказе.
         return zero
     if not retro and not (0 <= batch_no >= int(cfg.get("applyFrom", 10 ** 9))):
         return zero
@@ -2635,8 +2787,10 @@ def check_header(text, header, slots, fails, warns, oc_names=()):
         warns.append(("BATCH", "header", "в шапке нет заявления окна ротации"))
 
 
-def check_header_contract(header, warns, batch_no=-1):
-    """Ревизия 2026-11-01, 1.2: молчаливая пропускаемость — системный дефект.
+def check_header_contract(header, warns, batch_no=-1, so_order=False):
+    """headerContract — контргейт молчаливой пропускаемости.
+
+    Ревизия 2026-11-01, 1.2: молчаливая пропускаемость — системный дефект.
 
     Почти каждая проверка шапки делала «if нет данных: return» — молча.
     Нет спреда → гейт молчит. Нет каста → молчит. Аудитовские находки
@@ -2652,11 +2806,18 @@ def check_header_contract(header, warns, batch_no=-1):
     cfg = GATES.get("headerContract", {})
     if cfg.get("mode") != "warn":
         return
+    if so_order:
+        # v1.31.0 (тикеты #8/#9): SO не несёт батч-деклараций (спред/жребий/
+        # ходы/окно) — раньше скип был по batch_no < 0 («короткая орбита,
+        # движка нет»), теперь SO живёт в актуальной эре и опознаётся по
+        # пути: устав №5 — собственных движков и батч-шапки в SO нет, заказ
+        # живёт вербатимом в шапке, канал/коридор — полями тела слота.
+        return
     for req in cfg.get("require", []):
         apply_from = req.get("applyFrom")
         if apply_from and (batch_no < 0 or batch_no < apply_from):
-            # v1.7.0: объявленная эра (история не шумит); SO-кометы (-1) вне
-            # prereg движка — короткая орбита, движка нет (OVERVIEW «КОМЕТА»)
+            # v1.7.0: объявленная эра (история не шумит); не-SO файлы без
+            # номера (синтетика тестов) — как раньше, вне prereg движка
             continue
         if not re.search(req["pattern"], header):
             warns.append(
@@ -2720,11 +2881,13 @@ def check_moves_gate(header, warns, batch_no=-1):
 
 def check_story_cards(batch_path, warns, batch_no=-1):
     """Директива роста 2026-11-01, идея 1 (story-cards, пилот T5-10).
-    v1.16.0: SO-кометы (batch_no < 0) не шумят — stories.md для заказов
-    вне цикла никогда не существовал, WARN был постоянным фоном."""
+    v1.16.0: SO-кометы (special/SO-*) не шумят — stories.md для заказов
+    вне цикла никогда не существовал, WARN был постоянным фоном.
+    v1.31.0 (тикет #8): скип по пути, не по batch_no < 0 — SO теперь живёт
+    в актуальной эре машины, но stories-карточки остались батч-формой."""
     cfg = GATES.get("storyCardsGate", {})
     apply_from = int(cfg.get("applyFrom", 10))
-    if batch_no < 0:
+    if is_special_order(batch_path):
         return True  # SO вне цикла story-cards
     if batch_no < apply_from:
         return False
@@ -3149,9 +3312,57 @@ def check_slot_format(slots, warns):
                  "метка ⚗/☠ внутри скобок — конвенция: только за скобкой (F3)"))
 
 
+def is_special_order(path):
+    """v1.31.0 (тикет #8): special/SO-NN.md — заказ автора вне цикла батчей.
+    Единая точка распознавания для эры (batch_number), батч-деклараций
+    (headerContract/storyCards/themeEcho) и устава (specialCharter) —
+    раньше «SO-комета» опознавалась по batch_no < 0, что больше не
+    держится: SO живёт в актуальной эре машины."""
+    p = Path(path)
+    return p.parent.name == "special" and bool(re.match(r"SO-\d+$", p.stem))
+
+
+def special_order_no(path):
+    """v1.31.0 (тикет #9): номер SO-заказа (special/SO-21.md → 21);
+    не-SO файл → -1. Порог устава applyFromSo сравнивается с этим числом."""
+    p = Path(path)
+    if p.parent.name == "special":
+        m = re.match(r"SO-(\d+)$", p.stem)
+        if m:
+            return int(m.group(1))
+    return -1
+
+
+def current_era():
+    """v1.31.0 (тикет #8): АКТУАЛЬНАЯ ЭРА машины — последняя сданная партия
+    + 1: эра, в которой машина собирает новый материал прямо сейчас (в
+    эту точку гейты пишут applyFrom уроков: nudeTruth родился с applyFrom 37
+    при последней сданной T5-36). SO-комета эру не двигает (номера партий
+    не ест), но и не отстаёт: заказ автора живёт в текущей эре — полная
+    машина, все гейты, без скидок (приказ автора, тикет #9)."""
+    try:
+        rows = t5delivery.delivered_batches(batch_dir=ROOT / "batches")
+    except Exception:
+        rows = []
+    nos = [no for no, _p in rows if no and no > 0]
+    return (max(nos) + 1) if nos else 1
+
+
 def batch_number(path):
+    """v1.31.0 (тикет #8, аудит Доу): SO-заказ маппится на АКТУАЛЬНУЮ ЭРУ
+    машины — последняя сданная партия + 1. Раньше: T5-матчится, SO → -1 —
+    эра-гейты с гвардом «0 <= batch_no >= applyFrom» молчали на SO, а
+    В57/В61 (гвард «0 <= batch_no < applyFrom») гонялись лишь в WARN-эре
+    (hard_era = -1 >= failFrom = False) — заказ автора ехал через машину
+    вхолостую. Доказательство аудита: квитанция 2026-11-27-SO-21-v1 без
+    ключей carrier_truth/nude_truth. Старые квитанции заперты — история
+    не переписывается; новые SO-прогоны идут полной машиной."""
     m = re.search(r"T5-(\d+)", Path(path).name)
-    return int(m.group(1)) if m else -1
+    if m:
+        return int(m.group(1))
+    if is_special_order(path):
+        return current_era()
+    return -1
 
 
 def pos_prose(slot):
@@ -3275,7 +3486,7 @@ def main():
         print(__doc__)
         sys.exit(0 if argv else 2)
     if argv[0] in ("-v", "--version"):
-        print(f"tools/gates.py v1.27.0 · specs/gates.json v{GATES.get('version', '?')}")
+        print(f"tools/gates.py v1.31.0 · specs/gates.json v{GATES.get('version', '?')}")
         sys.exit(0)
 
     # 2026-11-21: отчёт ИЗ квитанции — MD не перегоняет батч заново (это
@@ -3315,6 +3526,7 @@ def main():
 
     text, header, slots = parse_batch(batch_path)
     batch_no = batch_number(batch_path)
+    so_order = is_special_order(batch_path)  # v1.31.0 (тикет #8): SO — полная машина
     fails, warns = [], []
     if not slots:
         # v1.16.0: молчаливый PASS на нулевом парсинге — худший режим отказа
@@ -3378,7 +3590,7 @@ def main():
     palette_bleed = check_palette_skin(slots, warns, batch_no, retro)  # v1.16.0 В36
     skin_cast = check_skin_cast(slots, warns, batch_no, retro)  # v1.20.0 В48 жёлть
     check_header(text, header, slots, fails, warns, oc_names)
-    check_header_contract(header, warns, batch_no)
+    check_header_contract(header, warns, batch_no, so_order=is_special_order(batch_path))
     moves_declared = check_moves_gate(header, warns, batch_no)
     story_cards_ok = check_story_cards(batch_path, warns, batch_no)
     k1_stats = check_k1_sense(batch_path, warns, batch_no)  # тикет #2: К-1 машинно
@@ -3389,13 +3601,14 @@ def main():
     check_char_spec(slots, fails, warns, batch_no)
     # v1.18.0: уроки T5-29 (В39–В43) — FAIL-эра с T5-30, T5-29 и старше
     # задним числом не бьются (эра applyFrom 30); --retro показывает WARN-ами
-    volt_stats = check_volt_core(slots, warns, fails, batch_no, oc_names, retro)  # В39
-    exq_stats = check_exquisite_main(slots, warns, fails, batch_no, oc_names, retro)  # В41
-    exp_hyp_stats = check_exp_hypothesis(slots, warns, fails, batch_no, retro)  # В42
+    volt_stats = check_volt_core(slots, warns, fails, batch_no, oc_names, retro, so_order=so_order)  # В39
+    exq_stats = check_exquisite_main(slots, warns, fails, batch_no, oc_names, retro, so_order=so_order)  # В41
+    exp_hyp_stats = check_exp_hypothesis(slots, warns, fails, batch_no, retro, so_order=so_order)  # В42
     rating_stats = check_rating_truth(slots, warns, fails, batch_no, retro)  # В43
-    rating_mass_stats = check_rating_mass(slots, warns, fails, batch_no, oc_names, retro)  # В51
+    rating_mass_stats = check_rating_mass(slots, warns, fails, batch_no, oc_names, retro, so_order=so_order)  # В51
     negcanon_stats = check_neg_canon_guard(slots, warns, fails, batch_no, oc_names, retro)  # В55
     negcanon_stats.update(check_special_neg_canon(batch_path, warns, fails, retro))  # В55: SO-файлы — без эры
+    charter_stats = check_special_charter(batch_path, slots, warns, fails, batch_no, retro)  # В62 устав SO (тикет #9)
     voltrun_stats = check_volt_run(slots, warns, fails, batch_no, oc_names, retro)  # В45
     themeecho_stats = check_theme_echo(batch_path, slots, warns, fails, batch_no, oc_names, retro)  # В54
     claimfact_stats = check_claim_fact(slots, warns, fails, batch_no, retro)  # тикет #5: В56 fact-слой
@@ -3541,6 +3754,14 @@ def main():
             "special": bool(negcanon_stats.get("special")),
             "guest": negcanon_stats.get("guest"),
             "invariant_hits": negcanon_stats.get("invariant_hits", 0),
+            "retro": bool(retro),
+        },
+        "special_charter": {  # v1.31.0 В62 (тикет #9): устав SO-дорожки
+            "mode": charter_stats.get("mode", "silent"),
+            "so_no": charter_stats.get("so_no"),
+            "slots": charter_stats.get("slots", 0),
+            "genre_violations": charter_stats.get("genre_violations", []),
+            "verbatim_ok": charter_stats.get("verbatim_ok"),
             "retro": bool(retro),
         },
         "volt_run": {  # v1.24.0 В45: второй тег-ран R+-мейна

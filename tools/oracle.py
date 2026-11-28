@@ -533,7 +533,12 @@ def load_verdict_evidence():
             continue
         if d.get("schema") != "t5-verdict/1" or not d.get("batch"):
             continue
+        # тикет #8: SO-вердикты (batch «SO-NN») живут на полке special/ —
+        # Y-карт в заказах нет, в траст они дают 0 улик, но в sources
+        # попадают (валидатор №15 сверяет весь список t5-verdict/1)
         bfile = ROOT / "batches" / f"{d['batch']}.md"
+        if not bfile.exists():
+            bfile = ROOT / "special" / f"{d['batch']}.md"
         if not bfile.exists():
             continue
         try:

@@ -60,6 +60,7 @@ except Exception:
 ROOT = Path(__file__).resolve().parent.parent
 INDEX_PATH = ROOT / "specs" / "delivery-index.json"
 BATCH_DIR = ROOT / "batches"
+SPECIAL_DIR = ROOT / "special"  # тикет #8: полка SO-заказов (патчится тестами)
 
 STATUSES = ("draft", "ready", "delivered", "superseded", "archived")
 # партия считается сданной, только если статус явно «delivered» (или её нет
@@ -70,13 +71,21 @@ DELIVERED = "delivered"
 # даты берутся ТОЛЬКО из имён квитанций (specs/gate-receipts/Дата-T5-NN*.json)
 # и поля date JSON-вердиктов — mtime не участвует (аудит 2026-10-31, F2)
 RECEIPT_RE = re.compile(
-    r"^(\d{4}-\d{2}-\d{2})-(T5-\d+R?)(?:-v(\d+))?(?:-[a-z0-9-]+)?\.json$")
+    r"^(\d{4}-\d{2}-\d{2})-(T5-\d+R?|SO-\d+)(?:-v(\d+))?(?:-[a-z0-9-]+)?\.json$")
 # первый JSON-вердикт — T5-27 (LIVING-NOTES: «с 2026-11-21 вердикты
 # переходят на JSON-канон»); партии раньше этого номера не алармятся за
 # отсутствие вердикта — их вердикты живут в LIVING-NOTES-архивах (MD-эра)
 JSON_CANON_FROM = 27
+# тикет #8: SO-канон вердиктов — с SO-13 (SO-13…21 — ретро-строка одной
+# строкой за заказом; SO-01…12 — до-канонная эра, как T5 до 27)
+SO_JSON_CANON_FROM = 13
 READY_STALE_DAYS = 3    # класс T5-28 (аудит 5.3 §2.1)
 VERDICT_STALE_DAYS = 2  # класс T5-30 (AUDIT-5.4 §1.1)
+
+
+def _is_so_stem(stem):
+    """Тикет #8: «SO-21» — заказ с полки special/ (не партия T5)."""
+    return bool(re.match(r"SO-\d+$", str(stem)))
 
 
 def bnum(p):
@@ -136,9 +145,13 @@ def mode_rows():
 def clock_streak():
     """Сколько CLOCK подряд от новейшей записи с mode (Коул §4: 2+ LAB
     подряд без приказа автора = нарушение CLOCK-дисциплины; счётчик —
-    метрика здоровья №5/№6)."""
+    метрика здоровья №5/№6). Тикет #8: SO-записи (mode SPECIAL) — кометы
+    вне дисциплины: серию CLOCK не рвут и не продолжают (сдан заказ,
+    а не партия — дисциплина меряет партии)."""
     streak = 0
     for _batch, mode in reversed(mode_rows()):
+        if _is_so_stem(_batch):
+            continue  # SO-комета — не партия: проскакиваем, серию не трогаем
         if mode == "CLOCK":
             streak += 1
         else:
@@ -192,7 +205,12 @@ def receipt_dates(batch, receipts_dir=None):
     """[(дата 'YYYY-MM-DD', версия vN или 0)] квитанций партии — из ИМЁН
     файлов гейт-квитанций, сортировка по (дата, версия). Диагностические
     без -vN (baseline/ystamp-*) — версия 0. mtime не участвует
-    (аудит 2026-10-31, F2); receipts_dir — для тестов."""
+    (аудит 2026-10-31, F2); receipts_dir — для тестов.
+
+    Тикет #8: SO-квитанции синка FORGE заперты на легаси-номерах в ИМЕНИ
+    (2026-11-05-SO-06-v1 → batch «special/SO-13.md», история не
+    переписывается) — для SO-стемов добавлен fallback по batch-полю
+    квитанции, иначе страж призраков слеп к шести заказам синка."""
     d = Path(receipts_dir) if receipts_dir else ROOT / "specs" / "gate-receipts"
     stem = _stem(batch)
     out = []
@@ -200,6 +218,18 @@ def receipt_dates(batch, receipts_dir=None):
         m = RECEIPT_RE.match(p.name)
         if m and m.group(2) == stem:
             out.append((m.group(1), int(m.group(3) or 0)))
+    if not out and _is_so_stem(stem):
+        # легаси-имя (FORGE-номер): смотрим batch-поле квитанции
+        for p in d.glob("*.json"):
+            m = RECEIPT_RE.match(p.name)
+            if not m:
+                continue
+            try:
+                b = json.loads(p.read_text(encoding="utf-8")).get("batch", "")
+            except Exception:
+                continue
+            if b == f"special/{stem}.md":
+                out.append((m.group(1), int(m.group(3) or 0)))
     return sorted(out)
 
 
@@ -246,7 +276,9 @@ def ghost_alarms(now=None, index_rows=None, receipts_dir=None, verdicts_dir=None
                 f"ПРИЗРАК ready: {stem} — квитанция {newest} ({age} дн назад), "
                 f"окно/жребий его не видят; реши судьбу (рендер/архив/суперсид)")
         if (status == "delivered" and age > VERDICT_STALE_DAYS
-                and bnum(stem) >= JSON_CANON_FROM
+                and (bnum(stem) >= JSON_CANON_FROM
+                     or (_is_so_stem(stem)
+                         and int(re.match(r"SO-(\d+)$", stem).group(1)) >= SO_JSON_CANON_FROM))
                 and verdict_date(stem, verdicts_dir) is None):
             alarms.append(
                 f"ВЕРДИКТ-ПРИЗРАК: {stem} — новейшая квитанция {newest} "
@@ -355,17 +387,26 @@ def _cmd(argv):
             stem = p.name[: -len(".md")]
             if stem not in idx:
                 problems.append(f"нет записи: {stem} (впиши статус в specs/delivery-index.json)")
+        # тикет #8: SO-заказы — под тем же замком (special/SO-NN.md обязан
+        # иметь запись с mode SPECIAL — иначе заказ живёт мимо стража)
+        for p in sorted(SPECIAL_DIR.glob("SO-*.md")):
+            if p.name.endswith(".gate-report.md"):
+                continue
+            stem = p.name[: -len(".md")]
+            if stem not in idx:
+                problems.append(f"нет записи: {stem} (special/ — впиши статус + mode SPECIAL, тикет #8)")
         for stem, status in idx.items():
             if status == "archived":
                 continue  # файлы живут в archive/ (T5-28, аудит 5.3 волна 0)
-            if not (BATCH_DIR / f"{stem}.md").exists():
-                problems.append(f"запись без файла: {stem}.md не найден")
+            if not ((BATCH_DIR / f"{stem}.md").exists()
+                    or (_is_so_stem(stem) and (SPECIAL_DIR / f"{stem}.md").exists())):
+                problems.append(f"запись без файла: {stem}.md не найден (batches/ или special/)")
         if problems:
             print("delivery-index: FAIL")
             for x in problems:
                 print(f"  ✗ {x}")
             return 1
-        print(f"delivery-index: PASS ({len(idx)} партий)")
+        print(f"delivery-index: PASS ({len(idx)} записей: партии T5 + заказы SO)")
         return 0
     print(__doc__)
     return 0 if argv[:1] in (["-h"], ["--help"], []) else 2

@@ -28,8 +28,12 @@ def load(name):
 
 
 def verdict_slot_map(batch):
-    """слот → Y-карта каноническим парсером печи (тот же маппер, что в oracle)."""
-    _, _, slots = gates.parse_batch(REPO / "batches" / f"{batch}.md")
+    """слот → Y-карта каноническим парсером печи (тот же маппер, что в oracle).
+    Тикет #8: SO-вердикты живут на полке special/ (Y-карт в заказах нет)."""
+    bf = REPO / "batches" / f"{batch}.md"
+    if not bf.exists():
+        bf = REPO / "special" / f"{batch}.md"
+    _, _, slots = gates.parse_batch(bf)
     return {s.sid: s.y_card for s in slots if s.y_card}
 
 

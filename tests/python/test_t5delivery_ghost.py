@@ -224,12 +224,16 @@ class ArchivedStatusTest(unittest.TestCase):
                 json.dumps(idx), encoding="utf-8")
             (tmp / "batches").mkdir()
             old_idx, old_batch = t5delivery.INDEX_PATH, t5delivery.BATCH_DIR
+            old_spec = t5delivery.SPECIAL_DIR
+            (tmp / "special").mkdir()  # тикет #8: полка SO тоже патчится
             t5delivery.INDEX_PATH = tmp / "delivery-index.json"
             t5delivery.BATCH_DIR = tmp / "batches"
+            t5delivery.SPECIAL_DIR = tmp / "special"
             try:
                 rc = t5delivery._cmd(["validate"])
             finally:
                 t5delivery.INDEX_PATH, t5delivery.BATCH_DIR = old_idx, old_batch
+                t5delivery.SPECIAL_DIR = old_spec
             self.assertEqual(rc, 0)
 
     def test_validate_still_fails_on_non_archived_ghost(self):
@@ -241,12 +245,16 @@ class ArchivedStatusTest(unittest.TestCase):
                 json.dumps(idx), encoding="utf-8")
             (tmp / "batches").mkdir()
             old_idx, old_batch = t5delivery.INDEX_PATH, t5delivery.BATCH_DIR
+            old_spec = t5delivery.SPECIAL_DIR
+            (tmp / "special").mkdir()  # тикет #8: полка SO тоже патчится
             t5delivery.INDEX_PATH = tmp / "delivery-index.json"
             t5delivery.BATCH_DIR = tmp / "batches"
+            t5delivery.SPECIAL_DIR = tmp / "special"
             try:
                 rc = t5delivery._cmd(["validate"])
             finally:
                 t5delivery.INDEX_PATH, t5delivery.BATCH_DIR = old_idx, old_batch
+                t5delivery.SPECIAL_DIR = old_spec
             self.assertEqual(rc, 1)
 
     def test_real_tree_validate_passes(self):

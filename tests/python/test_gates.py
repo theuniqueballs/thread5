@@ -78,7 +78,8 @@ class TestBatchNumber(unittest.TestCase):
     def test_numbers(self):
         self.assertEqual(gates.batch_number("batches/T5-26.md"), 26)
         self.assertEqual(gates.batch_number("T5-100.md"), 100)
-        self.assertEqual(gates.batch_number("special/SO-06.md"), -1)
+        # v1.31.0 (тикет #8): SO — актуальная эра машины (полная машина), не -1
+        self.assertEqual(gates.batch_number("special/SO-06.md"), gates.current_era())
 
 
 class TestCorridor(unittest.TestCase):

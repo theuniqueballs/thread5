@@ -115,6 +115,8 @@ REQUIRED_GATES_KEYS = [
     "nudeTruth",
     # эра 1.30.0 — тикет #7 (В61: данбоору-носители R+)
     "carrierTruth",
+    # эра 1.31.0 — тикеты #8/#9 (В62: устав SO-дорожки, анти-фриланс)
+    "specialCharter",
 ]
 
 # режим CI: без проверки хука (в раннере хука нет — проверка №8 не про него)
@@ -450,11 +452,24 @@ def main():
             stem = md.name[: -len(".md")]
             if stem not in indexed:
                 fail(f"delivery-index.json: нет записи для «{stem}» — впиши статус (draft/ready/delivered/superseded/archived), черновик без записи считается сданным (проверка №12)")
+        # тикет #8: SO-заказы — под тем же замком: каждый special/SO-NN.md
+        # обязан иметь запись (mode SPECIAL), иначе заказ живёт мимо стража
+        # призраков и MODE-дисциплины — «SO-записи живут вне машины» (аудит Доу)
+        for md in (ROOT / "special").glob("SO-*.md"):
+            if md.name.endswith(".gate-report.md"):
+                continue
+            stem = md.name[: -len(".md")]
+            if stem not in indexed:
+                fail(f"delivery-index.json: нет записи для «{stem}» (special/) — впиши статус + mode: SPECIAL (тикет #8: страж призраков видит заказы)")
         for stem, st in indexed.items():
             if st == "archived":
                 continue  # файлы живут в archive/ (T5-28, аудит 5.3 волна 0)
-            if not (ROOT / "batches" / f"{stem}.md").exists():
-                fail(f"delivery-index.json: запись «{stem}» без файла batches/{stem}.md")
+            # тикет #8: SO-записи указывают на special/SO-NN.md, не batches/
+            so_stem = re.match(r"SO-\d+$", str(stem))
+            if not ((ROOT / "batches" / f"{stem}.md").exists()
+                    or (so_stem and (ROOT / "special" / f"{stem}.md").exists())):
+                fail(f"delivery-index.json: запись «{stem}» без файла batches/{stem}.md"
+                     + (f"/special/{stem}.md" if so_stem else ""))
 
     # ── 13. Markdown gate-report не отстаёт от JSON-квитанции ──────────
     # (двойной аудит 2026-11-20, P0-04: отчёт T5-27 показывал gates v1.15.0,
