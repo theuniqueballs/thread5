@@ -31,7 +31,7 @@ FURNACE — классы. Предложение искоренения форм
 - `specs/bans.json` (машина-дубль hard-флоров), `specs/burned.json`
 - `specs/rating-recipes.json` → `neg_law`, `eternal_floors`
 - `specs/delivery-stats.json` → квоты каналов
-- `docs/RATING-REPAIR-2026-11-13.md` — гайд Коула: one-minute test (§3),
+- `archive/2026-11-29-rules-diet/docs/RATING-REPAIR-2026-11-13.md` — гайд Коула: one-minute test (§3),
   exposure-классы (§2) — обязательный чеклист сборки R+ (постмортем T5-23:
   гайд лежал два дня и был проигнорирован — «хер положил»; больше не лежит)
 - `RENDERER_FACTS.md` + `RENDER-TROUBLES.md` (что рендерер умеет / где врёт)

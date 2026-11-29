@@ -2139,7 +2139,7 @@ A–D бьют по пунктам 2, 4, 6, 7, 8, 9.
 
 # E6. ЧТО СГОРЕЛО (ANTI-MOVES уровня цеха)
 
-Не путать с `docs/ANTI-MOVES.md` (трупы приёмов кадра). Здесь — **трупы процессов**:
+Не путать с `docs/RENDER-TROUBLES.md` секцией Е (трупы приёмов кадра). Здесь — **трупы процессов**:
 
 | Труп | Симптом | Не воскрешать |
 |---|---|---|
@@ -2200,7 +2200,7 @@ A–D бьют по пунктам 2, 4, 6, 7, 8, 9.
 - `docs/LAWS.md`  
 - `docs/TASTE.md`  
 - `docs/CONSILIUM.md`  
-- `docs/ANTI-MOVES.md`  
+- `docs/RENDER-TROUBLES.md` §Е  
 - `docs/NICHE.md`  
 - `docs/RENDERER_FACTS.md`  
 - `docs/T5-1-BETA.md`  

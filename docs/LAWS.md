@@ -819,7 +819,7 @@ posFloors.deviceWords). LT03 (свет сквозь ткань) и LT16 (сил�
 5. Ложный R+ бейдж = FAIL (наследие В33); R↔PG-13 дрейф = WARN (глаз автора
    решает). Калибровка на ground truth T5-29 — 33/33 (совпали P04/P11/P18/
    P27) — зафиксирована тестом TestRatingTruthCalibration; полный разбор и
-   таблица: docs/POSTMORTEM-T5-29.md.
+   таблица: archive/2026-11-29-rules-diet/docs/POSTMORTEM-T5-29.md.
 6. Машина: gates.json `ratingTruth` (словари bareClaim/breastRead/handHold/
    strapOnly/panels/offMarkers/rTokens — правятся данными, не кодом) —
    FAIL с T5-30.
