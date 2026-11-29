@@ -80,3 +80,5 @@ mini-services-dist/
 
 # песочница: одноразовые диагностические скрипты (sdk-ping и пр.)
 scripts/
+__pycache__/
+*.dow-*.py
