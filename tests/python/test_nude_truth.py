@@ -55,7 +55,7 @@ class TestNudeTruthGate(unittest.TestCase):
         return stats, warns, fails
 
     def test_spec_pin(self):
-        self.assertEqual(gates.GATES.get("version"), "1.31.0")  # 1.30.0 — directNude += covered nipples… (тикет #7); 1.29.0 — nudeTruth born
+        self.assertEqual(gates.GATES.get("version"), "1.32.0")  # 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)  # 1.30.0 — directNude += covered nipples… (тикет #7); 1.29.0 — nudeTruth born
         self.assertEqual(self.cfg["applyFrom"], 37)
         self.assertEqual(self.cfg["failFrom"], 37)
 

@@ -63,7 +63,14 @@ Batch-Prompt Conveyer Belt
   **marks.json 1.0.0 — 42 метки, рейтинг-нейтральные (пункт И)**;
   **oc-candidates.json 1.4.0 — кандидаты в ОС: 27 trial (статусы
   passed/promoted/pending), вердикт только автора (пункт Д)**; `gates.json`
-  1.31.0 (тикеты #8/#9 — SO = полная машина: batch_number маппит special/
+  1.32.0 (вердикт T5-36 «прыжок для VOLT» 2026-11-29: В63 арсенал —
+  carrierTruth дословарь deep cleavage/string bikini/covering breasts/
+  towel only + портфель каналов-носителей по R+-слотам, WARN applyFrom 37;
+  В64 литералистика — posFloors.metaWords, техника-слова-предметы
+  (Brush→расчёски, Camera→камеры), WARN applyFrom 37; В65
+  комбо-реализация — писец-слой rating-techniques 1.10.0 arsenal_law +
+  camera.json y_assembly.combo_realization); ранее 1.31.0 (тикеты #8/#9 —
+  SO = полная машина: batch_number маппит special/
   SO-NN на актуальную эру (эра-гейты В57/В61/claimFact/voltRun больше не
   молчат на заказах), specialCharter В62 — устав SO-дорожки (жанр из
   словаря T5 + вербатим заказа в шапке, SO-22+, анти-фриланс), лексема

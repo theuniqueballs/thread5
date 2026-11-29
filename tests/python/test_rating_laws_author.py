@@ -113,9 +113,9 @@ class TestCalibrationRegistryPins(unittest.TestCase):
         self.gt = json.loads((ROOT / "specs" / "gates.json").read_text(encoding="utf-8"))
 
     def test_versions(self):
-        self.assertEqual(self.rt["version"], "1.9.0")  # 1.9.0 — nude_truth.carrier_tokens В61 (тикет #7); 1.8.0 — В57–В60
+        self.assertEqual(self.rt["version"], "1.10.0")  # 1.10.0 — arsenal_law (В63/В64/В65, вердикт T5-36); 1.9.0 — carrier_tokens В61
         self.assertEqual(self.dr["version"], "1.11.0")  # 1.11.0 — niche_volt (T5.2)
-        self.assertEqual(self.gt["version"], "1.31.0")  # 1.29.0 — nudeTruth (вердикт T5-35); 1.30.0 — carrierTruth (тикет #7/В61); 1.31.0 — specialCharter (тикеты #8/#9)
+        self.assertEqual(self.gt["version"], "1.32.0")  # 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)  # 1.29.0 — nudeTruth (вердикт T5-35); 1.30.0 — carrierTruth (тикет #7/В61); 1.31.0 — specialCharter (тикеты #8/#9)
 
     def test_hard_carriers_present(self):
         hc = self.rt["sum_rules"]["hard_carriers"]

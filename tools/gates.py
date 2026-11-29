@@ -2743,6 +2743,11 @@ def check_carrier_truth(slots, warns, fails, batch_no=-1, retro=False):
     min_c = int(cfg.get("minCarriers", 2))
     dead_poetic = [t.lower() for t in cfg.get("deadPoetic", [])]
     body_classes = {"hard", "see", "body"}
+    # v1.32.0 В63: каналы доставки R+ (hard/see/wet/lingerie); тело-класс —
+    # субстрат (no bra/bare chest), каналом не считается; edge — граничная
+    # поддержка, тоже не канал
+    channel_classes = {"hard", "see", "wet", "lingerie"}
+    chan_counts = {}
     st = {
         "mode": "RETRO-WARN" if retro else "on",
         "rplus_slots": 0, "passing": 0, "thin": [],
@@ -2763,6 +2768,8 @@ def check_carrier_truth(slots, warns, fails, batch_no=-1, retro=False):
                 st["neg_killed"] += 1
                 continue
             (body if cls in body_classes else soft).append(tok)
+            if cls in channel_classes:
+                chan_counts[tok] = chan_counts.get(tok, 0) + 1
         n_body = len(set(body))
         total = n_body + len(set(soft) - set(body))
         if total >= min_c and n_body >= 1:
@@ -2788,6 +2795,45 @@ def check_carrier_truth(slots, warns, fails, batch_no=-1, retro=False):
                     "стиль-детекция, не носитель")
         msg += ") — вплести ≥2 носителя из словаря carrierTruth (gates.json)"
         (fails if hard_era else warns).append((s.sid, "carrier-truth", msg))
+    # v1.32.0 В63 арсенал-портфель (вердикт T5-36: «Ты будто в мортал комбат
+    # бьёшь одним приёмом и побеждаешь. Надо использовать всё!»): один канал
+    # не тащит партию — меряем реальный разброс каналов по R+-слотам.
+    pf = cfg.get("portfolio") or {}
+    pf_from = int(pf.get("applyFrom", 10 ** 9))
+    if pf and st["rplus_slots"] and not (0 <= batch_no < pf_from and not retro):
+        distinct = len(chan_counts)
+        st["portfolio"] = {
+            "distinct_channels": distinct,
+            "channel_counts": dict(
+                sorted(chan_counts.items(), key=lambda kv: -kv[1])
+            ),
+        }
+        min_d = int(pf.get("minDistinctChannels", 4))
+        max_share = float(pf.get("maxChannelShare", 0.6))
+        if distinct < min_d:
+            warns.append(
+                ("BATCH", "carrier-truth",
+                 f"арсенал-портфель: {distinct} разных каналов-носителей "
+                 f"(hard/see/wet/lingerie) на {st['rplus_slots']} R+ слотов "
+                 f"(<{min_d}) — «мортал комбат одним приёмом» (В63, вердикт "
+                 "T5-36: «влажная ткань плюс очертания груди — это почти "
+                 "всегда R+, но это же не все техники!»): развести первичные "
+                 "ходы — прикрытия чем угодно / очертания по живым каналам / "
+                 "camel toe / смелые камеры / deep cleavage / taped nipples / "
+                 "string bikini / полотенце+руки"))
+        if chan_counts:
+            top_tok, top_n = max(chan_counts.items(), key=lambda kv: kv[1])
+            share = top_n / st["rplus_slots"]
+            st["portfolio"]["top_channel"] = {
+                "token": top_tok, "slots": top_n, "share": round(share, 3),
+            }
+            if share > max_share:
+                warns.append(
+                    ("BATCH", "carrier-truth",
+                     f"арсенал-портфель: канал «{top_tok}» несёт {top_n} из "
+                     f"{st['rplus_slots']} R+ слотов ({share:.0%} > "
+                     f"{max_share:.0%}) — вырождение арсенала (В63): один "
+                     "канал не тащит партию, «Надо использовать всё!»"))
     return st
 
 
@@ -3220,8 +3266,11 @@ def check_registry(slot, registries, warns):
                 )
 
 
-def check_pos_floors(slots, text, oc_names, warns):
-    """Аудит 2026-10-31, §8: сторона POS, которую гейты v1.1 не видели."""
+def check_pos_floors(slots, text, oc_names, warns, batch_no=-1):
+    """Аудит 2026-10-31, §8: сторона POS, которую гейты v1.1 не видели.
+    v1.32.0: metaWords (В64 литералистика, вердикт T5-36) — модель
+    рисует предметы от техника-слов (Brush → расчёски, Camera → камеры);
+    applyFrom 37, история задним числом не бьётся."""
     cfg = GATES["posFloors"]
     title = batch_title(text)
     # имена-омонимы обычных слов (ash/doe/rue/sol/mab) матчатся только
@@ -3256,6 +3305,41 @@ def check_pos_floors(slots, text, oc_names, warns):
             warns.append(
                 (s.sid, "pos-floors",
                  f"титул темы «{title}» целиком в POS — тема живёт тегами по делу (LAWS §6)"))
+    # v1.32.0 В64 (вердикт T5-36, дословно: «Она рисует расчёски ебаные от
+    # слова Brush, камеры рисует от слова Camera и всё такое»): техника-
+    # слово спавнит предмет. [INTENTIONAL] освобождает (механизм приборных
+    # слов), канонический носитель-фраза («camera between her knees»,
+    # Закон 2) легальна — попадание внутри её спана не считается.
+    meta_words = cfg.get("metaWords") or []
+    meta_from = int(cfg.get("metaWordsApplyFrom", 10 ** 9))
+    if meta_words and not (0 <= batch_no < meta_from):
+        carrier_spans = {}
+        for c in (GATES.get("carrierTruth") or {}).get("carriers", []):
+            t = str(c.get("token", "")).lower()
+            if t and any(w == p for p in t.split() for w in meta_words):
+                carrier_spans[t] = re.compile(re.escape(t))
+        for s in slots:
+            pos_l = (s.pos or "").lower()
+            if not pos_l or "[intentional]" in pos_l:
+                continue
+            legal = [
+                m.span() for pat in carrier_spans.values() for m in pat.finditer(pos_l)
+            ]
+            for mw in meta_words:
+                hit = False
+                for m in re.finditer(rf"\b{re.escape(mw)}\b", pos_l):
+                    if any(a <= m.start() and m.end() <= b for a, b in legal):
+                        continue
+                    hit = True
+                    break
+                if hit:
+                    warns.append(
+                        (s.sid, "pos-floors",
+                         f"мета-слово «{mw}» в POS — модель литеральна (В64): "
+                         "техника-слово спавнит предмет (Brush→расчёски, "
+                         "Camera→камеры, вердикт T5-36); ракурс — точкой "
+                         "зрения (from below/over-shoulder/close on X), "
+                         "предмет — [INTENTIONAL] или буквальным тегом"))
 
 
 def check_race_cast(header, slots, statuses, warns, fails, batch_no=-1, oc_names=(), retro=False):
@@ -3633,7 +3717,7 @@ def main():
     moves_declared = check_moves_gate(header, warns, batch_no)
     story_cards_ok = check_story_cards(batch_path, warns, batch_no)
     k1_stats = check_k1_sense(batch_path, warns, batch_no)  # тикет #2: К-1 машинно
-    check_pos_floors(slots, text, oc_names, warns)
+    check_pos_floors(slots, text, oc_names, warns, batch_no)
     race_stats = check_race_cast(header, slots, race_statuses, warns, fails, batch_no, oc_names, retro)  # v1.18.0: v2.0 + В40
     check_slot_format(slots, warns)
     check_oc_class_floor(slots, fails, warns, batch_no, oc_names)

@@ -52,7 +52,7 @@ class TestCarrierTruthGate(unittest.TestCase):
         return stats, warns, fails
 
     def test_spec_pin(self):
-        self.assertEqual(gates.GATES.get("version"), "1.31.0")
+        self.assertEqual(gates.GATES.get("version"), "1.32.0")  # 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)
         self.assertEqual(self.cfg["applyFrom"], 36)
         self.assertEqual(self.cfg["failFrom"], 36)
         self.assertEqual(self.cfg["minCarriers"], 2)
@@ -225,7 +225,12 @@ class TestCarrierTruthGate(unittest.TestCase):
         s = _slot(13, "breast shape honest, nothing underneath the slip")
         stats, warns, fails = self.run_gate([s], batch_no=35, retro=True)
         self.assertEqual(stats["mode"], "RETRO-WARN")
-        self.assertEqual(len(warns), 1)
+        # 1 — тонкий слот (В61) + 1 — арсенал-портфель BATCH (В63, v1.32.0:
+        # партия из одного R+ слота без каналов — вырождение по определению)
+        self.assertEqual(len(warns), 2)
+        self.assertEqual(warns[0][:2], ("P13", "carrier-truth"))
+        self.assertEqual(warns[1][0], "BATCH")
+        self.assertIn("арсенал-портфель", warns[1][2])
         self.assertEqual(fails, [])
 
 
@@ -332,7 +337,10 @@ class TestCarrierTruthCalibration(unittest.TestCase):
         self.assertEqual(len(stats["thin"]), 20)
         self.assertEqual(stats["dialect_only"], 20)
         self.assertEqual(stats["neg_killed"], 0)
-        self.assertEqual(len(warns), 20)
+        # 20 слотовых WARN (В61) + 1 BATCH арсенал-портфель (В63, v1.32.0:
+        # T5-35 на мёртвом диалекте — каналов < 4, вырождение видно и ретро)
+        self.assertEqual(len(warns), 21)
+        self.assertEqual(sum(1 for w in warns if w[0] == "BATCH"), 1)
         self.assertEqual(fails, [])
 
     def test_t535_single_tokens_not_enough(self):
@@ -418,6 +426,107 @@ class TestT536Live(unittest.TestCase):
                 self.assertNotEqual(
                     implied, "R+",
                     f"{s.sid} ({s.rating}): состав горячее бейджа")
+
+
+class TestCarrierPortfolio(unittest.TestCase):
+    """В63 арсенал-портфель (gates.json 1.32.0, вердикт T5-36): «Ты будто
+    в мортал комбат бьёшь одним приёмом и побеждаешь. Надо использовать
+    всё!» — R+ доехал рендером одним каналом (влажная ткань + очертания)
+    при пяти на бумаге; портфель меряет реальный разброс КАНАЛОВ
+    (hard/see/wet/lingerie; тело-класс — субстрат, edge — граничная
+    поддержка, каналами не считаются). Эра applyFrom 37 — WARN."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cfg = gates.GATES["carrierTruth"]
+
+    def run_gate(self, slots, batch_no=37, retro=False):
+        warns, fails = [], []
+        stats = gates.check_carrier_truth(slots, warns, fails, batch_no, retro)
+        pf = [w for w in warns if "арсенал-портфель" in w[2]]
+        return stats, pf
+
+    @staticmethod
+    def _mono_slots(n=5):
+        """Вырожденная партия: все R+ слоты на одной паре носителей
+        (hard+wet) — «мортал комбат одним приёмом»."""
+        return [
+            _slot(i,
+                  "1girl, solo, covered nipples, wet clothes, no bra — "
+                  "the soaked shift is the claim",
+                  neg="areola, pink nipples")
+            for i in range(1, n + 1)
+        ]
+
+    def test_spec_pin(self):
+        pf = self.cfg["portfolio"]
+        self.assertEqual(pf["applyFrom"], 37)
+        self.assertEqual(pf["minDistinctChannels"], 4)
+        self.assertEqual(pf["maxChannelShare"], 0.6)
+
+    def test_new_arsenal_carriers_registered(self):
+        """Дословарь В63 (приказ автора 2026-11-29, дословно: «Хочешь Deep
+        Cleavage - так и пишешь ёпта. Taped nipples, string bikini и так
+        далее… может не надевать ничего кроме полотенца на бёдрах, прикрыть
+        грудь руками»)."""
+        by_tok = {c["token"]: c for c in self.cfg["carriers"]}
+        self.assertEqual(by_tok["deep cleavage"]["class"], "body")
+        self.assertEqual(by_tok["string bikini"]["class"], "hard")
+        self.assertEqual(by_tok["covering breasts"]["class"], "hard")
+        self.assertEqual(by_tok["towel only"]["class"], "hard")
+        for tok in ("deep cleavage", "string bikini", "covering breasts",
+                    "towel only"):
+            self.assertIn("2026-11-29", by_tok[tok]["evidence"],
+                          f"«{tok}» без приказа-улики")
+
+    def test_mono_channel_batch_warns(self):
+        stats, pf = self.run_gate(self._mono_slots())
+        self.assertEqual(stats["rplus_slots"], 5)
+        # 2 канала (covered nipples=hard, wet clothes=wet) < 4 → WARN
+        self.assertTrue(any("2 разных каналов" in w[2] for w in pf), pf)
+        # топ-канал несёт 5/5 = 100% > 60% → WARN вырождения
+        self.assertTrue(any("вырождение арсенала" in w[2] for w in pf),
+                        pf)
+        self.assertEqual(stats["portfolio"]["distinct_channels"], 2)
+        self.assertEqual(stats["portfolio"]["top_channel"]["token"],
+                         "covered nipples")
+
+    def test_diverse_batch_clean(self):
+        """Арсенал в порядке: 4+ каналов, ни один не тащит >60%."""
+        slots = [
+            _slot(1, "1girl, solo, covered nipples, no bra — ribbon claim"),
+            _slot(2, "1girl, solo, taped nipples, topless — tape claim"),
+            _slot(3, "1girl, solo, see-through, no bra — sheer claim"),
+            _slot(4, "1girl, solo, string bikini, deep cleavage — "
+                     "string claim"),
+            _slot(5, "1girl, solo, towel only, covering breasts — towel "
+                     "claim"),
+        ]
+        stats, pf = self.run_gate(slots)
+        self.assertEqual(pf, [], pf)
+        self.assertGreaterEqual(stats["portfolio"]["distinct_channels"], 4)
+
+    def test_body_class_is_substrate_not_channel(self):
+        """no bra (body) — субстрат, каналом не считается: партия на
+        «no bra + bare chest» не собирает каналы вовсе."""
+        slots = [
+            _slot(i, "1girl, solo, no bra, bare chest, bare shoulders — "
+                     "the open shirt is the claim")
+            for i in range(1, 6)
+        ]
+        stats, pf = self.run_gate(slots)
+        self.assertEqual(stats["portfolio"]["distinct_channels"], 0)
+        self.assertTrue(any("0 разных каналов" in w[2] for w in pf), pf)
+
+    def test_era_silent_for_t5_36(self):
+        """applyFrom 37: T5-36 закрыта вердиктом — портфель не бьёт задним
+        числом (AGENTS №3); ретро-режим показывает WARN честно."""
+        stats, pf = self.run_gate(self._mono_slots(), batch_no=36)
+        self.assertEqual(pf, [])
+        self.assertNotIn("portfolio", stats)
+        stats, pf = self.run_gate(self._mono_slots(), batch_no=36,
+                                  retro=True)
+        self.assertEqual(len(pf), 2)
 
 
 if __name__ == "__main__":
