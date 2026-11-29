@@ -108,6 +108,7 @@ def load_camera():
             "id": c.get("id", ""),
             "corridor": c.get("corridor") or "—",
             "exposureClass": exposure.get("class") or "—",
+            "skeleton": (c.get("skeleton") or {}).get("class") or "—",
             "pattern": comps.get("pose") or c.get("pattern") or "",
             "builtFrom": c.get("built_from") or "",
         })
@@ -760,6 +761,25 @@ def draw_family_legend(draw):
     )
 
 
+def draw_skeleton_legend(draw):
+    """camera 1.26.0 (ось скелета): легенда семейств скелета расклада.
+
+    VOLT-ГЕОМЕТРИЯ — тело в натяжении (джага-потенциал R+/R),
+    NICHE-ФИЗИКА — невозможная физика (материал NICHE). Пустая строка,
+    если ни одна карта расклада не несёт скелета.
+    """
+    counts = {}
+    for c in (draw.get("oc", []) + draw.get("main", []) + draw.get("exp", [])):
+        sk = c.get("skeleton") or "—"
+        if sk != "—":
+            counts[sk] = counts.get(sk, 0) + 1
+    if not counts:
+        return ""
+    return " · ".join(
+        f"{sk} ×{n}" for sk, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    )
+
+
 def cmd_draw(args) -> int:
     batch_no = parse_for(args.for_batch)
     if batch_no <= 0:
@@ -811,6 +831,12 @@ def cmd_draw(args) -> int:
             print()
             print(legend)
             print()
+        sk_legend = draw_skeleton_legend(draw)
+        if sk_legend:
+            print("### Семейства скелета расклада (ось skeleton, camera 1.26.0)")
+            print()
+            print(sk_legend)
+            print()
         return 0
     print(f"=== ЖРЕБИЙ · T5-{batch_no} · seed {draw['seed']} · реестр camera {version} ===")
     print(f"окно съело: {draw['windowExcluded']} карт · позы окна съели: {draw['windowPosesExcluded']} · пул иссяк на: {draw['shortfall']} слотах")
@@ -829,6 +855,9 @@ def cmd_draw(args) -> int:
     legend = draw_family_legend(draw)
     if legend:
         print(f"семьи поз расклада (тикет #10): {legend}")
+    sk_legend = draw_skeleton_legend(draw)
+    if sk_legend:
+        print(f"семейства скелета расклада (VOLT/NICHE-ось): {sk_legend}")
     print("детерминизм: тот же for + тот же корпус → тот же расклад (паритет с прилавком/сервисом — векторы)")
     return 0
 

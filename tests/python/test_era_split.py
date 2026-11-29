@@ -64,11 +64,11 @@ class TestEraSplitSpec(unittest.TestCase):
         cls.cards = {c["id"]: c for c in cls.cam["y_cards"]["cards"]}
 
     def test_versions_and_law(self):
-        self.assertEqual(self.cam["version"], "1.25.0")
-        self.assertIn("1.25.0", self.cam["y_cards"]["law"])
+        self.assertEqual(self.cam["version"], "1.26.0")
+        self.assertIn("1.26.0", self.cam["y_cards"]["law"])
         self.assertIn("ERA-СПЛИТ", self.cam["y_cards"]["law"])
         self.assertIn("В52", self.cam["y_cards"]["law"])
-        self.assertIn("1.25.0", json.dumps(self.cam["changelog"][0]))
+        self.assertIn("1.26.0", json.dumps(self.cam["changelog"][0]))
 
     def test_every_card_has_era(self):
         for c in self.cam["y_cards"]["cards"]:
