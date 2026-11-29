@@ -58,9 +58,16 @@ Batch-Prompt Conveyer Belt
   тикет #10 — «X5 седла-кресла» рядом с кодом, жребий печатает легенду);
   палитры ×305 — palettes 1.19.0 (волны 11–13 приняты автором в
   canon 2026-11-26 «Да забери ты уже эти палитры ебаные»; волна 17 «носители»
-  P297–P305, trial до вердикта T5-33); **Y-множество ×538 — camera.json
-  1.20.0, Y-first + Y-STAMP (вплетение 1:1) + POV-якоря В37 + траст-слой +
-  юри-домен Y531–Y538 (пара-геометрия, garment_pair)**;
+  P297–P305, trial до вердикта T5-33); **Y-множество ×583 — camera.json
+  1.27.0, Y-first + Y-STAMP (вплетение 1:1) + POV-якоря В37 + траст-слой +
+  юри-домен Y531–Y538 + Y580–Y583 (пара-геометрия, garment_pair) +
+  волна VOLT-АРСЕНАЛ Y560–Y583 (2026-11-29, приказ «осваивай арсенал наглых
+  lewd тегов… как будто дышишь»: 24 modern-карты данбоору-first — каналы В63
+  разведены по картам (тейп-семья/pasties-sheer/handbra/towel only/deep
+  cleavage/string bikini/see-through/wet/cameltoe+Закон 2/underboob/
+  sideboob/pantyline/zettai/apron/sarashi/whale tail/no bra/open shirt/
+  between-knees/straddle) с комбо-блоками дрессер-стака; ось skeleton
+  (VOLT-ГЕОМЕТРИЯ 156 · NICHE-ФИЗИКА 52) отделена от экспозиции — 1.26.0)**;
   расы ×74 — races 2.7.0 (кин-оверхаул: clarifiers+gimmick+skin_type, LAWS §21);
   OC-канон ×31 — canon 2.16.0 (Nun Harrow: вторая промоция из EXP T5-32 P29;
   Doe очки-пенсне закреплены по треду 4, 2026-11-26);
@@ -75,7 +82,9 @@ Batch-Prompt Conveyer Belt
   В64 литералистика — posFloors.metaWords, техника-слова-предметы
   (Brush→расчёски, Camera→камеры), WARN applyFrom 37; В65
   комбо-реализация — писец-слой rating-techniques 1.10.0 arsenal_law +
-  camera.json y_assembly.combo_realization); ранее 1.31.0 (тикеты #8/#9 —
+  camera.json y_assembly.combo_realization); rating-techniques 1.11.0 —
+  arsenal.danbooru_lewd: шпаргалка наглых lewd-тегов по 8 каналам В63
+  (правило дыхания: буквальный данбоору-токен в первые ~40 токенов POS); ранее 1.31.0 (тикеты #8/#9 —
   SO = полная машина: batch_number маппит special/
   SO-NN на актуальную эру (эра-гейты В57/В61/claimFact/voltRun больше не
   молчат на заказах), specialCharter В62 — устав SO-дорожки (жанр из
@@ -211,7 +220,7 @@ Batch-Prompt Conveyer Belt
   NL-ядро заявки строкой «— the X is the claim, Y-made»; без метафор),
   24 слота = 3 OC + 21 мейн + EXP-оверлей
 - **Y-first**: слот с заявкой собирается ОТ Y-карты (активный диапазон —
-  из живого `specs/camera.json`, сейчас 1.19.0 / 530 карт; статические
+  из живого `specs/camera.json`, сейчас 1.27.0 / 583 карт; статические
   диапазоны эпохи Y1–Y18 изъяты из доков — двойной аудит P0-03) — комбо
   экспозиция+поза+POV+камера+профайлинг; PL-каталог — слой поддержки;
   В31: коридор = физика в POS, не поле; R-спред несёт класс раскрытия;

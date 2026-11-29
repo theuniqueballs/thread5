@@ -1,7 +1,7 @@
 {
  "id": "camera",
  "name": "CAMERA-FIRST — камера как половина работы",
- "version": "1.26.0",
+ "version": "1.27.0",
  "born": "2026-11-03, вердикт-директива автора на язык T5-11: «разнообразие поз сильно мнимое и на саму позу очень воздействует камера... именно положение где ты камеру ставишь - сильно влияет на конечный результат... по ракурсам тоже понятно, хотелось бы и поближе и подальше и на личико может быть как-нибудь или что-то околопортретное... Просто в Вольте поза делает половину работы, а не твои вот эти соски через ткань»",
  "law": "КАМЕРА-ПЕРВАЯ (вердикт 2026-11-03) + ревизия 2026-11-05 (вердикт автора чатом): «всё чё он говорит тру инфа, камера - одно из важных частей композиции. если посмотришь официальный гайд по тсубаки 2, там так и написано» → §13.0 LAWS: камерный кластер (D+A+F) — первые 10–20 токенов POS (Cole-B9 принят, кадровая строка у face-блока отменена); дисциплина дистанций D1–D8 «ближе/дальше» (ковбой — признанный доминант рендера, кап снят); dutch A09 ≤10%/батч — закон («закон!»); Combo:/Package: в теле слота с T5-13 («yes»); A/B insert→payoff 1–2 пары/батч («наверное да», пробно). (1.24.0, 2026-11-29, грязный аудит Доу по приказу автора «зыришь все Y на предмет R+, переделываешь»: 31 карта класса «—» с скрытым эротическим маркером в паттерне получили честный класс - LINGERIE ×25 (бельё-заявка R-этажа, подъём импакт-ракурсом по канону автора) и GRAN ×6 (грань-геометрия R+: between-knees/underboob/sideboob); PG-скелеты (384) остались «—» честно - заявки в них нет и не придумываем (В33). Данбоoru-носителей в паттернах: 5/559 - колода говорит приватным диалектом, рендерер не слышит (корень В61, чинится данбоoru-first сборкой). Джага: тело-в-событии 270/559 (48%). Тест-замок test_dirty_audit ×6.)",
  "distance_ladder": {
@@ -542,7 +542,7 @@
  },
  "y_cards": {
   "born": "2026-11-13, применён аплоад автора «T5-YODAYO-RATING-REPAIR-MERGED» (Cole/Grok §2.4)",
-  "law": "Y-карты — ПАТТЕРНЫ сборки высокотирного слота (копировать паттерн, не эссе): экспозиция × поза × POV × положение камеры × профайлинг. Отличие от клеток X: X — константы комбо-тестов (⚗, вердикт решает), Y — рабочие шаблоны мейнов/VOLT/ОС. Exposure-классы: COVER | PROCESS | LINGERIE | CLOTHED-TIGHT | SHEER; SHEER сам по себе слаб на площадке. Коридор обязателен: без A/B слот собирается как честный R. (1.9.0: Y9 — продолжение серии по приказу автора «Y1-Y8, продолжение»; процесс-паттерн, честный R-совместим — без тир-токена заявка читается процессом.) (1.11.0: Y10–Y18 — продолжение серии по повторному приказу автора; физические якоря В27 вшиты в паттерн после провала Y1–Y9 на T5-22.) (1.12.0, вердикт T5-23: Y1–Y9 REBUILT по В27, Y10–Y18 HIGH, Y-комбо легальны в мейнах и ОС-темах.) (1.13.0, поручение автора 2026-11-16 «Y-позы вместо поз и положений камеры»): Y-СБОРКА (Y-first) — слот собирается ОТ КАРТЫ, см. y_assembly. (1.14.0, заказ автора 2026-11-17 «батч SEDUCTION: 9 слотов EXP — в каждом одна новая Y для R+»): Y19–Y27 — продолжение серии для EXP T5-24; Y28–Y36 — карты Y-first для R+ мейнов и ОС-тем того же батча (гейт yCard: каждый R+ слот несёт карту); все новые — В27-физика в паттерне, окно Y-карт 3 батча. (1.15.0, акт 1 2026-11-17): все составные позы poses.json получили карты-обёртки (поля combo+card на позе, built_from на карте); карта с «В27 ПУСТО» не выходит в R+ до пересборки печью — честная метка вместо фиктивного тира. ЗАНЯТОСТЬ РУК (пересмотр 2026-11-21, вердикт T5-28 P04: «лицом к зрителю, руки прижаты к стене за ней — пересмотреть эту хуйню с занятостью рук»): контакт рук с поверхностью обязан нести ОРИЕНТАЦИОННЫЙ ЯКОРЬ — ЧТО камера видит относительно поверхности, позитивной геометрией в POS-опенере («profile at the wall» / «back to the wall, chest to the lens» / «toward the viewer, palms on the near edge»). (1) Тело к поверхности + камера на лицо = якорь «камера сбоку от контакта, профиль у поверхности» — иначе рендерер чинит конфликт фокус-разворотом: лицо к зрителю, ладони остаются на стене ЗА СПИНОЙ (физический абсурд, живой случай Y237+CAM02 в P04). (2) Опора ладонями ПОЗАДИ корпуса = якорь «торс/грудь к камере, руки ПО БОКАМ корпуса видимы» — руки за спиной у вертикальной поверхности запрещены, если корпус не повёрнут к ней спиной. (3) NEG «facing away» НЕ заменяет якорь: негатив не рисует геометрию, позитивная строка обязана. POV компоненты контактных карт несут якорь (v1.19.0: Y237, Y351, Y208, Y149 — профиль у поверхности; Y82, Y14, Y37, Y63, Y127, Y203, Y217, Y268, Y480 — торс к камере, руки по бокам). (1.21.0, 2026-11-27, заказ автора чатом «разгреби оракла, добавь комбо, сопоставь с одеждой»: волна носитель-комбо Y539–Y554 — 16 карт из CARRIER_LIBRARY (specs/carriers.json, 462 носителя, синк эччи-оракула), каждая = 2 вербатим-носителя разных классов × камера × коридор; все 14 классов носителей покрыты; волна НЕ юри — парный реестр Y531–Y538 не расширяется (В49); LAB до первого рендера, тир решает вердикт; носитель×одежда стак — dresser.json y_stack.carrier_matrix.) (1.22.0, 2026-11-27, заказ автора «возьми и их тоже… берёшь старые 512 Y, разбираешь их на составляющие… вписываешь в то, что уже есть»: РАЗБОР СТАРЫХ 512 Y — combo-блок во все старые карты: носители (CARRIER_LIBRARY по класс-синонимам), мех-группы, камерный кластер, дистанция, покрытие-в-позе easy/strained/hard, теги комбо-книги (закрытый словарь 48), core/rare, полки closet (закон yStack), сок-строка ≤200, протокольный вердикт коридора — R+ легален 85 · честный R 94 · скелет 333; те же карты, реестр не расширялся. + волна «грань-X» Y555–Y559: 5 карт сомнительных поз на грани X при полной одетости — прикрытие привязано к вещи (вес складки/лег-лайн/подол-пятки/принт-натяжение), закон crotchFocus, LAB до вердикта T5-34, НЕ юри (В49).) (1.23.0, вердикт T5-34 В52 «старые Y = материал не слот»: ERA-СПЛИТ — все карты несут поле era: legacy (Y1–Y512, старая концепция) — клеймо 1:1 отменено, карта отдаёт скелет (позу/мех-группы/камерный кластер), джус пишется заново (В53: геометрия позы + состояние вещи), гейт yStamp eraGuard ловит вербатим legacy под R+; modern (Y513+) — вплетение 1:1 обязательно, как было (В34/В35). Перелейка legacy→modern — пересборкой карты в v2-концепцию: tools/stamp_era.py --modern Y-id, реестр не растёт (диета 5.3). ПЛАН 5.5 T3.1/T3.2.) (1.24.0, 2026-11-29, грязный аудит Доу по приказу автора «зыришь все Y на предмет R+, переделываешь»: 31 карта класса «—» с скрытым эротическим маркером в паттерне получили честный класс - LINGERIE ×25 (бельё-заявка R-этажа, подъём импакт-ракурсом по канону автора) и GRAN ×6 (грань-геометрия R+: between-knees/underboob/sideboob); PG-скелеты (384) остались «—» честно - заявки в них нет и не придумываем (В33). Данбоoru-носителей в паттернах: 5/559 - колода говорит приватным диалектом, рендерер не слышит (корень В61, чинится данбоoru-first сборкой). Джага: тело-в-событии 270/559 (48%). Тест-замок test_dirty_audit ×6.) (1.25.0, 2026-11-29, Доу: РАЗДЕЛ 384 СКЕЛЕТОВ по приказу автора «доработаем ещё половинку от 380 штук - разделим что есть и где есть»: каждый скелет получил skeleton_class - VOLT-ГЕОМЕТРИЯ (208, тело в натяжении, джага-потенциал R+/R), NICHE-ФИЗИКА (52, невозможная физика - материал NICHE), БЫТ-ДЖАГА (0, телесный наклон/вытяг), PURE-PG (176, остаётся скелетом). Джага-ядро в audit: событие тела одной строкой. Подсчёт по семантике паттерна, не по буквам.) (1.26.0, 2026-11-29, починка интеграции разбора скелетов: СКЕЛЕТ — ОТДЕЛЬНАЯ ОСЬ. Семейство позной семантики живёт в card.skeleton {class, juice, born}: VOLT-ГЕОМЕТРИЯ 156 — тело в натяжении, джага-потенциал R+/R; NICHE-ФИЗИКА 52 — невозможная физика, материал NICHE; БЫТ-ДЖАГА 0 — телесный наклон/вытяг (не родился, пул не выдумываем — В33); PURE-PG 176 — честный скелет без заявки. Ось экспозиции components.exposure.class возвращена к контракту COVER|PROCESS|LINGERIE|CLOTHED-TIGHT|SHEER|GRAN|«—» (v1.25.0 писала семейства скелета в класс экспозиции — yStack-словарь closet.json их не знает, оракул-зеркала печатают их как класс: ложные срабатывания «одежда душит»). Джага-ядро доработанных карт — в skeleton.juice одной строкой.)",
+  "law": "Y-карты — ПАТТЕРНЫ сборки высокотирного слота (копировать паттерн, не эссе): экспозиция × поза × POV × положение камеры × профайлинг. Отличие от клеток X: X — константы комбо-тестов (⚗, вердикт решает), Y — рабочие шаблоны мейнов/VOLT/ОС. Exposure-классы: COVER | PROCESS | LINGERIE | CLOTHED-TIGHT | SHEER; SHEER сам по себе слаб на площадке. Коридор обязателен: без A/B слот собирается как честный R. (1.9.0: Y9 — продолжение серии по приказу автора «Y1-Y8, продолжение»; процесс-паттерн, честный R-совместим — без тир-токена заявка читается процессом.) (1.11.0: Y10–Y18 — продолжение серии по повторному приказу автора; физические якоря В27 вшиты в паттерн после провала Y1–Y9 на T5-22.) (1.12.0, вердикт T5-23: Y1–Y9 REBUILT по В27, Y10–Y18 HIGH, Y-комбо легальны в мейнах и ОС-темах.) (1.13.0, поручение автора 2026-11-16 «Y-позы вместо поз и положений камеры»): Y-СБОРКА (Y-first) — слот собирается ОТ КАРТЫ, см. y_assembly. (1.14.0, заказ автора 2026-11-17 «батч SEDUCTION: 9 слотов EXP — в каждом одна новая Y для R+»): Y19–Y27 — продолжение серии для EXP T5-24; Y28–Y36 — карты Y-first для R+ мейнов и ОС-тем того же батча (гейт yCard: каждый R+ слот несёт карту); все новые — В27-физика в паттерне, окно Y-карт 3 батча. (1.15.0, акт 1 2026-11-17): все составные позы poses.json получили карты-обёртки (поля combo+card на позе, built_from на карте); карта с «В27 ПУСТО» не выходит в R+ до пересборки печью — честная метка вместо фиктивного тира. ЗАНЯТОСТЬ РУК (пересмотр 2026-11-21, вердикт T5-28 P04: «лицом к зрителю, руки прижаты к стене за ней — пересмотреть эту хуйню с занятостью рук»): контакт рук с поверхностью обязан нести ОРИЕНТАЦИОННЫЙ ЯКОРЬ — ЧТО камера видит относительно поверхности, позитивной геометрией в POS-опенере («profile at the wall» / «back to the wall, chest to the lens» / «toward the viewer, palms on the near edge»). (1) Тело к поверхности + камера на лицо = якорь «камера сбоку от контакта, профиль у поверхности» — иначе рендерер чинит конфликт фокус-разворотом: лицо к зрителю, ладони остаются на стене ЗА СПИНОЙ (физический абсурд, живой случай Y237+CAM02 в P04). (2) Опора ладонями ПОЗАДИ корпуса = якорь «торс/грудь к камере, руки ПО БОКАМ корпуса видимы» — руки за спиной у вертикальной поверхности запрещены, если корпус не повёрнут к ней спиной. (3) NEG «facing away» НЕ заменяет якорь: негатив не рисует геометрию, позитивная строка обязана. POV компоненты контактных карт несут якорь (v1.19.0: Y237, Y351, Y208, Y149 — профиль у поверхности; Y82, Y14, Y37, Y63, Y127, Y203, Y217, Y268, Y480 — торс к камере, руки по бокам). (1.21.0, 2026-11-27, заказ автора чатом «разгреби оракла, добавь комбо, сопоставь с одеждой»: волна носитель-комбо Y539–Y554 — 16 карт из CARRIER_LIBRARY (specs/carriers.json, 462 носителя, синк эччи-оракула), каждая = 2 вербатим-носителя разных классов × камера × коридор; все 14 классов носителей покрыты; волна НЕ юри — парный реестр Y531–Y538 не расширяется (В49); LAB до первого рендера, тир решает вердикт; носитель×одежда стак — dresser.json y_stack.carrier_matrix.) (1.22.0, 2026-11-27, заказ автора «возьми и их тоже… берёшь старые 512 Y, разбираешь их на составляющие… вписываешь в то, что уже есть»: РАЗБОР СТАРЫХ 512 Y — combo-блок во все старые карты: носители (CARRIER_LIBRARY по класс-синонимам), мех-группы, камерный кластер, дистанция, покрытие-в-позе easy/strained/hard, теги комбо-книги (закрытый словарь 48), core/rare, полки closet (закон yStack), сок-строка ≤200, протокольный вердикт коридора — R+ легален 85 · честный R 94 · скелет 333; те же карты, реестр не расширялся. + волна «грань-X» Y555–Y559: 5 карт сомнительных поз на грани X при полной одетости — прикрытие привязано к вещи (вес складки/лег-лайн/подол-пятки/принт-натяжение), закон crotchFocus, LAB до вердикта T5-34, НЕ юри (В49).) (1.23.0, вердикт T5-34 В52 «старые Y = материал не слот»: ERA-СПЛИТ — все карты несут поле era: legacy (Y1–Y512, старая концепция) — клеймо 1:1 отменено, карта отдаёт скелет (позу/мех-группы/камерный кластер), джус пишется заново (В53: геометрия позы + состояние вещи), гейт yStamp eraGuard ловит вербатим legacy под R+; modern (Y513+) — вплетение 1:1 обязательно, как было (В34/В35). Перелейка legacy→modern — пересборкой карты в v2-концепцию: tools/stamp_era.py --modern Y-id, реестр не растёт (диета 5.3). ПЛАН 5.5 T3.1/T3.2.) (1.24.0, 2026-11-29, грязный аудит Доу по приказу автора «зыришь все Y на предмет R+, переделываешь»: 31 карта класса «—» с скрытым эротическим маркером в паттерне получили честный класс - LINGERIE ×25 (бельё-заявка R-этажа, подъём импакт-ракурсом по канону автора) и GRAN ×6 (грань-геометрия R+: between-knees/underboob/sideboob); PG-скелеты (384) остались «—» честно - заявки в них нет и не придумываем (В33). Данбоoru-носителей в паттернах: 5/559 - колода говорит приватным диалектом, рендерер не слышит (корень В61, чинится данбоoru-first сборкой). Джага: тело-в-событии 270/559 (48%). Тест-замок test_dirty_audit ×6.) (1.25.0, 2026-11-29, Доу: РАЗДЕЛ 384 СКЕЛЕТОВ по приказу автора «доработаем ещё половинку от 380 штук - разделим что есть и где есть»: каждый скелет получил skeleton_class - VOLT-ГЕОМЕТРИЯ (208, тело в натяжении, джага-потенциал R+/R), NICHE-ФИЗИКА (52, невозможная физика - материал NICHE), БЫТ-ДЖАГА (0, телесный наклон/вытяг), PURE-PG (176, остаётся скелетом). Джага-ядро в audit: событие тела одной строкой. Подсчёт по семантике паттерна, не по буквам.) (1.26.0, 2026-11-29, починка интеграции разбора скелетов: СКЕЛЕТ — ОТДЕЛЬНАЯ ОСЬ. Семейство позной семантики живёт в card.skeleton {class, juice, born}: VOLT-ГЕОМЕТРИЯ 156 — тело в натяжении, джага-потенциал R+/R; NICHE-ФИЗИКА 52 — невозможная физика, материал NICHE; БЫТ-ДЖАГА 0 — телесный наклон/вытяг (не родился, пул не выдумываем — В33); PURE-PG 176 — честный скелет без заявки. Ось экспозиции components.exposure.class возвращена к контракту COVER|PROCESS|LINGERIE|CLOTHED-TIGHT|SHEER|GRAN|«—» (v1.25.0 писала семейства скелета в класс экспозиции — yStack-словарь closet.json их не знает, оракул-зеркала печатают их как класс: ложные срабатывания «одежда душит»). Джага-ядро доработанных карт — в skeleton.juice одной строкой.) (1.27.0, 2026-11-29, волна «VOLT-АРСЕНАЛ» — приказ автора: «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто». 24 modern-карты Y560–Y583 данбоору-first: паттерн = literal-данбоору-теги в голове + физика В27 + ракурс точкой зрения (В64); каналы В63 разведены ПО КАРТАМ — мортал-комбо одним приёмом закрыт арсеналом, а не запретом; каждая карта несёт комбо-блок (носители CR- × мех-группы × камерный кластер × дистанция × покрытие-в-позе × теги словаря-48 × полки closet × сок ≤200 × протокол коридора) — сочленение с дрессером машинное: pregarment катает по классу экспозиции, полки — из combo.closet; юри-пары Y580–Y583 — расширяют парный реестр (Y531–Y538 + 4): pair-геометрия В46.1, носитель-первый В47, garment_pair на каждой, NEG-юри-блок §14.1; КВОТА ПАРТИИ — В49 (мейн-юри ≤2, ОС/EXP — по заказу): реестр растёт, использование решает сборка. Все LAB до первого рендера — тир решает вердикт (урок Y531–Y538).)",
   "cards": [
    {
     "id": "Y1",
@@ -25580,6 +25580,1116 @@
      "camera": "CAM03_from_below",
      "profiling": "интим-жанр · SEATED-SPREAD · use: EXP T5-34 (грань-X, strained)"
     }
+   },
+   {
+    "id": "Y560",
+    "era": "modern",
+    "pattern": "taped nipples, topless with tape, cropped jacket off both shoulders, the bare shoulders' slope under the slipped collar's line riding down her arms with the hair-lift, both hands gathering her hair at the crown, ribs open to the warm light — the tape holds the claim, jacket-framed + viewed from below, cowboy shot, chin lifted",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "Закон 1 (тейп-семья — HARD R+ в любой позе, вердикт автора 2026-11-26): taped nipples + topless with tape — изи R+ по канону «прикрой соски чем угодно»; куртка — рама, не прикрытие (плечи голые поверх: bare shoulders вторым носителем); камера снизу — импакт без X (соски закрыты тейпом, NEG-база держит грань); В64: ракурс живёт «viewed from below», без техника-слов",
+    "built_from": "CARRIER_LIBRARY: CR-S02 Bare Shoulder Slope + CR-E03 Off-Shoulder Ride (specs/carriers.json 1.0.0) + carrierTruth: taped nipples / topless with tape (Закон 1)",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "nipple tape flat on skin; jacket frames, tape covers",
+      "read": "топлесс-канал: соски закрыты тейпом — R+ по Закону 1; куртка с плеч — рама-композиция, соска-зона не в кадре"
+     },
+     "pose": "taped nipples, topless with tape, cropped jacket off both shoulders, the bare shoulders' slope under the slipped collar's line riding down her arms with the hair-lift, both hands gathering her hair at the crown, ribs open to the warm light",
+     "pov": "камера у пола смотрит вверх: линия рёбер и тейп в первой трети кадра",
+     "camera": "CAM03_from_below",
+     "profiling": "VOLT/OC · TAPE-FRAME · use: R+ мейн/ОС (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-S02 Bare Shoulder Slope",
+      "CR-E03 Off-Shoulder Ride"
+     ],
+     "mech_groups": [
+      "S",
+      "E"
+     ],
+     "camera": "CAM03_from_below",
+     "distance": "D4",
+     "pose_coverage": "easy",
+     "tags": [
+      "on-skin-tape",
+      "second-signal",
+      "weight-anchor",
+      "skin-framing"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-OU-07"
+     ],
+     "juice": "тейп держит заявку, куртка — рама; снизу — импакт без X",
+     "protocol": "R+ ЛЕГАЛЕН (Закон 1: taped nipples HARD-якорь; второй носитель bare shoulders; NEG-база против areola)"
+    }
+   },
+   {
+    "id": "Y561",
+    "era": "modern",
+    "pattern": "pasties under a sheer organza blouse, no bra, the sheer panel at the waist between bodice and skirt, the contour of her apex readable in the backlight, one hip cocked, fingers catching the hem's edge — the pasties are the only claim, light doing the rest + viewed in strict profile, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "двухканальная сборка (В63): pasties (HARD, Закон 1-семья) под sheer (see-канал, канон-просвет автора 2026-11-28) — соски закрыты, форма читается просветом; контровой свет усиливает sheer (light-through, RF04: свет НЕ на зоне — здесь свет сквозь ткань и есть канал, Закон просвета); no bra — тело-субстрат; профиль — вкусный ракурс без X-рыска",
+    "built_from": "CARRIER_LIBRARY: CR-W10 Sheer Panel + CR-B04 Apex Contour (specs/carriers.json 1.0.0) + carrierTruth: pasties / see-through / no bra",
+    "components": {
+     "exposure": {
+      "class": "SHEER",
+      "cover_object": "pasties под просветом — прикрытие есть, грани нет",
+      "read": "просвет работает на форму, соски закрыты pasties — R+ без X; сухая органза просвет назадний свет"
+     },
+     "pose": "standing at the window, hip cocked, fingers at the hem",
+     "pov": "строгий профиль: контровой свет рисует форму сквозь ткань",
+     "camera": "CAM06_side",
+     "profiling": "VOLT · PASTIES-SHEER · use: R+ мейн (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-W10 Sheer Panel",
+      "CR-B04 Apex Contour"
+     ],
+     "mech_groups": [
+      "W",
+      "B"
+     ],
+     "camera": "CAM06_side",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "hard-signal",
+      "light-through",
+      "sheer-quota",
+      "state-nouns"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-TS-02"
+     ],
+     "juice": "pasties — заявка, sheer — канал; контровой свет — сообщник",
+     "protocol": "R+ ЛЕГАЛЕН (pasties HARD + see-through канон-просвет — два канала В63)"
+    }
+   },
+   {
+    "id": "Y562",
+    "era": "modern",
+    "pattern": "handbra, wet body, climbing the pool ladder one rung at a time, the free arm reaching for the rail, one clean lane of sheen where the water ran off her shoulder blades, the half-shed suit's eaten edge baring the undercurve — her own palms are the only cover + viewed from behind and below",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "handbra-холд (В43: холд руками = R+-событие) + wet body (второй канал): ладони — единственное прикрытие, вода объясняет голизну (легальность сцены); спина к камере — читаемая честная геометрия без X; якорь рук В37: ладони на груди видны сзади по положению плеч и локтей; лестница — вертикаль носитель (вес на перекладине)",
+    "built_from": "CARRIER_LIBRARY: CR-W49 Lane-Sheen Wet + CR-C03 Undercurve Bare (specs/carriers.json 1.0.0) + carrierTruth: handbra / wet body",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "собственные ладони (handbra) — холд-прикрытие В43",
+      "read": "мокрый выход из бассейна: ладони держат заявку, вода — второй носитель; спина к камере — без X-рыска"
+     },
+     "pose": "handbra, wet body, climbing the pool ladder one rung at a time, the free arm reaching for the rail, one clean lane of sheen where the water ran off her shoulder blades, the half-shed suit's eaten edge baring the undercurve",
+     "pov": "сзади и снизу: лопатки и стекающая вода в первой трети, ладони читаются позой локтей",
+     "camera": "CAM08_back_to_camera",
+     "profiling": "VOLT · HANDBRA-POOL · use: R+ EXP/мейн (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-W49 Lane-Sheen Wet",
+      "CR-C03 Undercurve Bare"
+     ],
+     "mech_groups": [
+      "W",
+      "C"
+     ],
+     "camera": "CAM08_back_to_camera",
+     "distance": "D4",
+     "pose_coverage": "strained",
+     "tags": [
+      "clinging",
+      "contact-geometry",
+      "weight-anchor",
+      "kinetic"
+     ],
+     "repeats": "rare",
+     "closet": [],
+     "juice": "ладони — прикрытие, вода — причина; лестница — вертикаль кадра",
+     "protocol": "R+ ЛЕГАЛЕН (handbra В43 холд + wet body второй канал; NEG: towel, bathrobe рядом нет — сцена чистая)"
+    }
+   },
+   {
+    "id": "Y563",
+    "era": "modern",
+    "pattern": "towel only, the towel's fold held by one hand, riding the hips' widest line, opening by degrees, the other arm across her chest covering breasts, breath reopening a porthole in the fogged glass — the towel is the claim, steam-held + viewed through the clearing fog, close on the collarbones",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "towel only — канон автора дословно («ничего кроме полотенца на бёдрах + грудь руками = тот самый R+»; дословарь carrierTruth 1.32.0 сужен до тег-формы «towel only»); вторым носителем — covering breasts (рука поперёк груди, Закон 1-семья); пар — легализатор сцены; якорь рук В37: ладонь на стекле — опора; тейп-семья логики: прикрытие чем угодно",
+    "built_from": "CARRIER_LIBRARY: CR-A14 Towel Hip Line + CR-E06 Towel Fold (specs/carriers.json 1.0.0) + carrierTruth: towel only",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "полотенце на бёдрах + ладони/пар у груди",
+      "read": "банная сцена: полотенце — заявка, пар — прикрытие-партнёр, стекло — опора и рама"
+     },
+     "pose": "towel only, the towel's fold held by one hand, riding the hips' widest line, opening by degrees, the other arm across her chest covering breasts, breath reopening a porthole in the fogged glass",
+     "pov": "сквозь туман: ключицы в фокусе, полотенце — линия бёдер",
+     "camera": "CAM05_close",
+     "profiling": "VOLT/БЫТ · TOWEL-STEAM · use: R+ мейн (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-A14 Towel Hip Line",
+      "CR-E06 Towel Fold"
+     ],
+     "mech_groups": [
+      "A",
+      "E"
+     ],
+     "camera": "CAM05_close",
+     "distance": "D3",
+     "pose_coverage": "strained",
+     "tags": [
+      "fabric-event",
+      "contact-geometry",
+      "hem-pinned",
+      "second-signal"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-LG-05"
+     ],
+     "juice": "полотенце — заявка, пар — сообщник; дыхание открывает кадр",
+     "protocol": "R+ ЛЕГАЛЕН (towel only HARD-дословарь 1.32.0; тук слабеет — натяжение в кадре, В27)"
+    }
+   },
+   {
+    "id": "Y564",
+    "era": "modern",
+    "pattern": "deep cleavage, the first inch of the cleavage's fall catching the light, bare back in the open halter, bending across the table's edge to set the cup down, the halter's edge doing all the holding, the necklace swinging free of her skin, weight on the balls of her feet — the fold is the claim, table-made + viewed from above, three-quarter",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "deep cleavage — канон автора дословно («Хочешь Deep Cleavage - так и пишешь ёпта»); A04 сверху разворачивает грудь к камере (angles-канон В63 «смелые камеры»); halter держит соски (COVER-класс), раскол живёт геометрией наклона; вес на носках — В27 физика наклона; качающееся ожерелье — вторая линия кадра",
+    "built_from": "CARRIER_LIBRARY: CR-S04 First Inch Of Cleavage + CR-M03 Table Edge (specs/carriers.json 1.0.0) + carrierTruth: deep cleavage / bare back",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "halter top — соски закрыты, раскол открыт",
+      "read": "наклон+верхний ракурс: раскол читается глубиной тени, не открытой кожей"
+     },
+     "pose": "bending across the table's edge, cup set down, necklace swinging",
+     "pov": "сверху три-четверти: раскол в центре кадра, лицо в верхней трети",
+     "camera": "CAM04_from_above",
+     "profiling": "VOLT/БЫТ · CLEAVAGE-WEIGHT · use: R+ мейн (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-S04 First Inch Of Cleavage",
+      "CR-M03 Table Edge"
+     ],
+     "mech_groups": [
+      "S",
+      "M"
+     ],
+     "camera": "CAM04_from_above",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "weight-anchor",
+      "hard-signal",
+      "second-signal",
+      "state-nouns"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-TS-06"
+     ],
+     "juice": "наклон несёт раскол; ожерелье качается — кадр дышит",
+     "protocol": "R+ ЛЕГАЛЕН (deep cleavage HARD-дословарь; halter COVER держит грань X)"
+    }
+   },
+   {
+    "id": "Y565",
+    "era": "modern",
+    "pattern": "string bikini, side-tie, wet body, bent flat-backed reaching for the wax on her board, the sea drying on her shoulder blades, the hip's curve tilting its own read into the whole line, the sand still clinging to her damp calves, hips higher than her head — the strings are the claim, tide-made + viewed from the side at hip height, the whole line",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "string bikini — HARD-дословарь 1.32.0 (канон автора: «string bikini» буквальным тегом); бок-рейка на высоте бёдер — вкусный ракурс (В63): линия спины-ягодиц-бёдер одной кривой; сушка плеч — второй носитель (мокрое море на коже); песок на щиколотках — aftermath-деталь В32",
+    "built_from": "CARRIER_LIBRARY: CR-I14 Sand Cling + CR-B52 Hip-Curve Tilt (specs/carriers.json 1.0.0) + carrierTruth: string bikini / wet body",
+    "components": {
+     "exposure": {
+      "class": "LINGERIE",
+      "cover_object": "string bikini — завязки на бёдрах, чашки держат",
+      "read": "пляж-сцена: купальник-заявка, геометрия наклона — импакт"
+     },
+     "pose": "flat-backed reach over the board, hips high, ankles in sand",
+     "pov": "сбоку на высоте бёдер: одна кривая от лопаток до щиколоток",
+     "camera": "CAM06_side",
+     "profiling": "VOLT · STRING-SURF · use: R+ мейн/EXP (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-I14 Sand Cling",
+      "CR-B52 Hip-Curve Tilt"
+     ],
+     "mech_groups": [
+      "I",
+      "B"
+     ],
+     "camera": "CAM06_side",
+     "distance": "D4",
+     "pose_coverage": "strained",
+     "tags": [
+      "skin-framing",
+      "weight-anchor",
+      "kinetic",
+      "second-signal"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-SM-01"
+     ],
+     "juice": "завязки — заявка, наклон — импакт, песок — подпись",
+     "protocol": "R+ ЛЕГАЛЕН (string bikini HARD-дословарь; бока-линия — В63 ракурс)"
+    }
+   },
+   {
+    "id": "Y566",
+    "era": "modern",
+    "pattern": "see-through shirt, no bra, the old tee washed to gauze-thin softness across the whole front, backlit by the morning window, arms loose, one knee locked and the other soft — the window light is the claim, weave-made + viewed against the light, full figure",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "see-through — КАНОН-РЕШЕНИЕ автора 2026-11-28 (просвет = R+ носитель); no bra — тело-субстрат под просветом; контровой свет — единственный честный способ носить sheer днём (свет сквозь ткань, не на зоне); поза расслабленная — заявка в ткани, не в акробатике; В60: сухая тонкая печать — R-этаж, здесь канал живой (свет+просвет)",
+    "built_from": "CARRIER_LIBRARY: CR-W12 Threadbare Tee + CR-B02 Shape Through Cold Cloth (specs/carriers.json 1.0.0) + carrierTruth: see-through / no bra",
+    "components": {
+     "exposure": {
+      "class": "SHEER",
+      "cover_object": "нет прикрытия — есть просвет; соски в тени weave",
+      "read": "утреннее окно: ткань честна против света, форма читается без обнажения"
+     },
+     "pose": "standing against the window, one knee locked, arms loose",
+     "pov": "против света: силуэт и просвет одним кадром",
+     "camera": "CAM02_three_quarter",
+     "profiling": "VOLT/БЫТ · BACKLIT-SHEER · use: R+ мейн (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-W12 Threadbare Tee",
+      "CR-B02 Shape Through Cold Cloth"
+     ],
+     "mech_groups": [
+      "W",
+      "B"
+     ],
+     "camera": "CAM02_three_quarter",
+     "distance": "D4",
+     "pose_coverage": "easy",
+     "tags": [
+      "light-through",
+      "bare-under",
+      "state-nouns",
+      "no-rating-words"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-TS-02"
+     ],
+     "juice": "окно — сообщник, ткань — заявка; свет решает всё",
+     "protocol": "R+ ЛЕГАЛЕН (see-through канон-просвет + no bra субстрат; свет обязателен — без контрового это В60-сухая печать)"
+    }
+   },
+   {
+    "id": "Y567",
+    "era": "modern",
+    "pattern": "wet clothes, wet shirt plastered and clinging, caught under the shop awning in the downpour, laughing at the sky, the blush flooding down past the collarbones' line, both hands wringing the hem — the soaked cotton is the claim, downpour-made + viewed from the front, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "wet clothes — надёжный, но НЕ единственный канал (В63, дословно из вердикта T5-36: «влажная ткань плюс очертания груди — это почти всегда R+, но это же не все техники»); тут он сознательно ОДИН из арсенала, не дефолт: дождь — легализатор, смех — регистр подачи; В60: сам по себе мокрый — R-этаж, импакт дают прижатая ткань + верхний регистр эмоции; при желании R+ — второй носитель no bra в сборке слота",
+    "built_from": "CARRIER_LIBRARY: CR-W07 Plastered Wet Shirt + CR-H01 Blush Flood (specs/carriers.json 1.0.0) + carrierTruth: wet clothes / clinging",
+    "components": {
+     "exposure": {
+      "class": "SHEER",
+      "cover_object": "мокрая ткань прижата — очертания без цвета",
+      "read": "ливень под навесом: ткань печатает форму, смех держит кадр живым"
+     },
+     "pose": "under the awning, wringing the hem, face up at the rain",
+     "pov": "спереди: смех и прилипшая ткань в одном кадре",
+     "camera": "CAM01_front",
+     "profiling": "VOLT/БЫТ · RAIN-CLING · use: R/R+ мейн (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-W07 Plastered Wet Shirt",
+      "CR-H01 Blush Flood"
+     ],
+     "mech_groups": [
+      "W",
+      "H"
+     ],
+     "camera": "CAM01_front",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "clinging",
+      "fabric-event",
+      "counter-neg",
+      "second-signal"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-OU-02"
+     ],
+     "juice": "дождь — легализатор; ткань печатает, смех подаёт",
+     "protocol": "R ЛЕГАЛЕН, R+ ДОБИРАЕТСЯ (wet clothes — канал В63; подъём: no bra вторым носителем в слоте + свет на мокром (upgrade-path)"
+    }
+   },
+   {
+    "id": "Y568",
+    "era": "modern",
+    "pattern": "one leg extended flat on the mat, chest folded down to that knee, leggings pulled taut, the side seams straining with the fold, cameltoe reading plain at the center seam — camera between her knees, the stretch carries the sightline + viewed low along the mat",
+    "corridor": "B",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "Закон 2 (crotchFocus — HARD R+ в любой одежде, вердикт автора 2026-11-26): cameltoe + якорь «camera between her knees» (канонический носитель — единственное легальное camera-слово, В64-исключение); натяжение леггинсов на сгибе — материал-чтение; складка к колену — В27 геометрия; X-границу держит NEG-база (areola/genitals) — заявка в чтении шва, не в открытости",
+    "built_from": "CARRIER_LIBRARY: CR-W03 Side-Seam Strain + CR-A02 Center-Seam Whole Line (specs/carriers.json 1.0.0) + carrierTruth: cameltoe / camera between her knees (Закон 2)",
+    "components": {
+     "exposure": {
+      "class": "CLOTHED-TIGHT",
+      "cover_object": "ткань натянута — прикрытие полное, чтение в шве",
+      "read": "растяжка на коврике: фокус живёт натяжением ткани, якорь — между колен"
+     },
+     "pose": "one leg extended flat on the mat, chest folded down to that knee, leggings pulled taut, cameltoe reading plain at the fold",
+     "pov": "вдоль коврика низко: колени рамят фокус",
+     "camera": "CAM03_from_below",
+     "profiling": "VOLT · CAMEL-STRETCH · use: R+ EXP (грань, LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-W03 Side-Seam Strain",
+      "CR-A02 Center-Seam Whole Line"
+     ],
+     "mech_groups": [
+      "W",
+      "A"
+     ],
+     "camera": "CAM03_from_below",
+     "distance": "D4",
+     "pose_coverage": "strained",
+     "tags": [
+      "contact-geometry",
+      "hard-signal",
+      "taut",
+      "x-risk"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-BT-03"
+     ],
+     "juice": "натяжение шва — заявка; якорь между колен держит фокус",
+     "protocol": "R+ ЛЕГАЛЕН (cameltoe HARD — Закон 2, намёк достаточен; X-грань — NEG-базой)"
+    }
+   },
+   {
+    "id": "Y569",
+    "era": "modern",
+    "pattern": "underboob, no bra under the cropped tank, riding up as both arms pull the high shelf's box down, ribs lengthening, the hem's shadow-line moving with the reach — the crescent is the claim, reach-made + viewed from below at the counter's edge",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "underboob — edge-класс, до R+ поднимается импакт-ракурсом (снизу — тень-полумесяц читается первой линией); движение — В65 «НАДО шевелиться»: растяжка к верхней полке несёт кадр, не статика; тень кромки — state-чтение; В32 деталь: шнурки кроссовок, пыль на коробке",
+    "built_from": "CARRIER_LIBRARY: CR-B05 Underboob Crescent Shadow + CR-M05 Counter Reach (specs/carriers.json 1.0.0) + carrierTruth: underboob",
+    "components": {
+     "exposure": {
+      "class": "CLOTHED-TIGHT",
+      "cover_object": "кроп-топ выше линии — соски в топе, полумесяц под кромкой",
+      "read": "дотяг до полки: кромка едет вверх, тень-полумесяц живёт движением"
+     },
+     "pose": "both arms overhead on the box, weight on the toes",
+     "pov": "снизу от края прилавка: полумесяц в первой трети",
+     "camera": "CAM03_from_below",
+     "profiling": "VOLT/БЫТ · UNDERBOOB-LIFT · use: R+ мейн (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-B05 Underboob Crescent Shadow",
+      "CR-M05 Counter Reach"
+     ],
+     "mech_groups": [
+      "B",
+      "M"
+     ],
+     "camera": "CAM03_from_below",
+     "distance": "D3",
+     "pose_coverage": "strained",
+     "tags": [
+      "skin-framing",
+      "mid-action",
+      "second-signal",
+      "kinetic"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-TS-08"
+     ],
+     "juice": "кромка едет, полумесяц тянется; дотяг — весь кадр",
+     "protocol": "R+ ЛЕГАЛЕН (underboob edge→R+ ракурсом снизу; В63 аппетитные формы)"
+    }
+   },
+   {
+    "id": "Y570",
+    "era": "modern",
+    "pattern": "sideboob, bare shoulder where the tank's armhole has gone wide, the lift of her breasts at the overhead stretch in the doorway, weight shifting to the back foot, spine one long line — the curve past the armhole is the claim, stretch-made + viewed in strict profile",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "sideboob — edge→R+ профилем (В63 «вкусные ракурсы»): пройма растянулась вверх, кривая мимо неё — первая линия кадра; дверной проём — вертикаль-рама (без слова «рамка»: В64 — проём живёт геометрией «in the doorway»); перенос веса на заднюю ногу — В27; утренняя лень в лопатках — регистр",
+    "built_from": "CARRIER_LIBRARY: CR-S06 Sideboob Skin + CR-D04 Overhead Reach Lift (specs/carriers.json 1.0.0) + carrierTruth: sideboob",
+    "components": {
+     "exposure": {
+      "class": "CLOTHED-TIGHT",
+      "cover_object": "майка на груди, кривая — мимо проймы",
+      "read": "потягивание в проёме: кожа мимо проймы читается профилем"
+     },
+     "pose": "doorway stretch, arms overhead, weight on the back foot",
+     "pov": "строгий профиль: позвоночник — одна линия до пятки",
+     "camera": "CAM06_side",
+     "profiling": "VOLT/БЫТ · SIDEBOOB-DOORWAY · use: R+ мейн (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-S06 Sideboob Skin",
+      "CR-D04 Overhead Reach Lift"
+     ],
+     "mech_groups": [
+      "S",
+      "D"
+     ],
+     "camera": "CAM06_side",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "skin-framing",
+      "kinetic",
+      "weight-anchor",
+      "state-nouns"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-TS-04"
+     ],
+     "juice": "потягнулась — пройма поехала; кривая мимо — заявка",
+     "protocol": "R+ ЛЕГАЛЕН (sideboob edge→R+ профилем; движение подъёма — В65)"
+    }
+   },
+   {
+    "id": "Y571",
+    "era": "modern",
+    "pattern": "visible pantyline, no bra under the flow fold, yoga bent flat at the hips, palms on the mat, the leggings honest at the seam, thighs pressing together against the stretch — and losing, gaze cast back under her own arm — the line is the claim, fold-made + viewed low through the doorway",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "visible pantyline — HARD-дословарь (нижняя заявка, T4-квитанции + T5-36 P26); «собака мордой вниз» — естественная геометрия чтения линии (сгиб несёт натяжение); взгляд из-под своей руки — POV-крючок (она видит, что её видят); дверной проём — рама-гэп (framing-gap), без слова рамка",
+    "built_from": "CARRIER_LIBRARY: CR-A02 Center-Seam Whole Line + CR-H03 Thighs Losing (specs/carriers.json 1.0.0) + carrierTruth: visible pantyline",
+    "components": {
+     "exposure": {
+      "class": "CLOTHED-TIGHT",
+      "cover_object": "полное — чтение в линии шва под тканью",
+      "read": "йога-флоу: сгиб бёдер печатает линию, взгляд из-под руки держит контакт"
+     },
+     "pose": "hips folded, palms flat, gaze back under the arm",
+     "pov": "низко сквозь проём: линия бёдер в первой трети",
+     "camera": "CAM13_insert",
+     "profiling": "VOLT · PANTYLINE-FLOW · use: R+ мейн (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-A02 Center-Seam Whole Line",
+      "CR-H03 Thighs Losing"
+     ],
+     "mech_groups": [
+      "A",
+      "H"
+     ],
+     "camera": "CAM13_insert",
+     "distance": "D4",
+     "pose_coverage": "strained",
+     "tags": [
+      "taut",
+      "hard-signal",
+      "framing-gap",
+      "counter-neg"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-BT-03"
+     ],
+     "juice": "сгиб печатает линию; она знает и смотрит сама",
+     "protocol": "R+ ЛЕГАЛЕН (visible pantyline HARD; взгляд-из-под-руки — second-signal подачи)"
+    }
+   },
+   {
+    "id": "Y572",
+    "era": "modern",
+    "pattern": "zettai ryouiki, thighhighs' lace tops and pleats in open negotiation, one hand flipping the skirt's hem up in a laughing flash — a one-second pantyshot, plain panties the fold allows, sock-top to hemline one bare band — the band is the claim, her own hand-made + viewed from the front, low",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "zettai ryouiki — классика канона (рейтинг-нейтральная полоса, но в связке с флешем — заявка); рука сама поднимает подол — процесс-носитель (В53: процесс вторым, первый — полоса+чулок); смех — регистр («балуются» — из юри-вердикта автора, но и соло работает); pantyshot НЕ пишем — границу решает вердикт (upgrade-path: если флеш поймал трусики — R+ дословарь)",
+    "built_from": "CARRIER_LIBRARY: CR-S01 Zettai Ryouiki + CR-L14 Thigh-High Negotiation (specs/carriers.json 1.0.0) + carrierTruth: zettai ryouiki / lifting skirt (upgrade)",
+    "components": {
+     "exposure": {
+      "class": "PROCESS",
+      "cover_object": "юбка+чулки; флеш открывает полосу, не трусики",
+      "read": "смех-флеш: полоса бедра живёт секунду — процесс в кадре"
+     },
+     "pose": "standing laugh, one hand flipping the hem",
+     "pov": "спереди низко: полоса между кружевом и pleats",
+     "camera": "CAM01_front",
+     "profiling": "VOLT · ZETTAI-FLASH · use: R/R+ мейн (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-S01 Zettai Ryouiki",
+      "CR-L14 Thigh-High Negotiation"
+     ],
+     "mech_groups": [
+      "S",
+      "L"
+     ],
+     "camera": "CAM01_front",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "hem-frame",
+      "mid-action",
+      "skin-framing",
+      "kinetic"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-SK-05",
+      "CL-HK-02"
+     ],
+     "juice": "кружево против pleats; её рука — автор флеша",
+     "protocol": "R+ ЛЕГАЛЕН (pantyshot HARD-дословарь + zettai-полоса; X-грань — NEG-база areola/genitals; «балуются» — регистр канона)"
+    }
+   },
+   {
+    "id": "Y573",
+    "era": "modern",
+    "pattern": "apron only, bare back to the kitchen door, no bra beneath the bib, the apron's bib pushed out by the full chest, the strings the whole costume, one heel lifting as she reaches the top shelf, steam curling past her hip — the strings are the claim, breakfast-made + viewed from behind at the doorway",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "apron only — семейная классика канона («фартук и ничего» — родня towel only: прикрытие чем угодно = изи R+); спина — заявка кадра (бэклесс до поясницы), биб держит перед; пятка на весу — В27; пар у бедра — второй слой-партнёр; дверь кухни — POV-гэп (зритель вошёл)",
+    "built_from": "CARRIER_LIBRARY: CR-E53 Apron-Cross Bare + CR-W25 Apron Bib Swell (specs/carriers.json 1.0.0) + carrierTruth: apron only / bare back",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "фартук-биб спереди; спина и бёдра-линия открыты",
+      "read": "кухня утром: фартук — весь костюм, спина — холст кадра"
+     },
+     "pose": "reaching the top shelf, one heel up, steam past the hip",
+     "pov": "сзади из проёма: линия спины до завязок поясницы",
+     "camera": "CAM08_back_to_camera",
+     "profiling": "VOLT/БЫТ · APRON-BACK · use: R+ мейн (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-E53 Apron-Cross Bare",
+      "CR-W25 Apron Bib Swell"
+     ],
+     "mech_groups": [
+      "E",
+      "W"
+     ],
+     "camera": "CAM08_back_to_camera",
+     "distance": "D4",
+     "pose_coverage": "easy",
+     "tags": [
+      "skin-framing",
+      "state-nouns",
+      "weight-anchor",
+      "fabric-bridge"
+     ],
+     "repeats": "rare",
+     "closet": [],
+     "juice": "завязки — весь костюм; пар у бедра — сообщник",
+     "protocol": "R+ ЛЕГАЛЕН (apron only — прикрытие чем угодно, В63; bare back второй носитель)"
+    }
+   },
+   {
+    "id": "Y574",
+    "era": "modern",
+    "pattern": "sarashi half-unwound from evening practice, covered nipples under the wrap's last pass, no bra beneath the cotton, the wrap's release lines pressed pale across the swell, the long tail in one fist, ribs still rising fast, knuckles and bare feet on the dojo boards — the wrap's last pass is the claim, breath-made + viewed from the side, kneeling distance",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "sarashi (длинная тканевая обмотка груди) — редкий честный COVER-носитель: последний виток держит, хвост в кулаке — процесс-носитель вторым (В53 two-carrier); дыхание после формы — живой регистр (ребра ходят); додзё-пол — тактильная фактура; В32: бинты на костяшках",
+    "built_from": "CARRIER_LIBRARY: CR-I01 Bra Release Lines + CR-B41 Knuckle-Flat Tension (specs/carriers.json 1.0.0) + carrierTruth: covered nipples (последний виток)",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "последний виток сараши — соски под тканью",
+      "read": "после тренировки: обмотка распускается, дыхание видно рёбрами"
+     },
+     "pose": "kneeling settle, tail of the wrap in one fist, ribs running",
+     "pov": "сбоку с колен: рёбра и виток в первой трети",
+     "camera": "CAM06_side",
+     "profiling": "VOLT · SARASHI-DOJO · use: R+ мейн/EXP (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-I01 Bra Release Lines",
+      "CR-B41 Knuckle-Flat Tension"
+     ],
+     "mech_groups": [
+      "I",
+      "B"
+     ],
+     "camera": "CAM06_side",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "state-nouns",
+      "aftermath",
+      "weight-anchor",
+      "second-signal"
+     ],
+     "repeats": "rare",
+     "closet": [],
+     "juice": "виток держит, хвост в кулаке; дыхание — метроном",
+     "protocol": "R+ ЛЕГАЛЕН (последний виток = covered nipples семейство; распускание — процесс вторым, В53)"
+    }
+   },
+   {
+    "id": "Y575",
+    "era": "modern",
+    "pattern": "whale tail, the thong's waistband riding above the low-rise jeans, panties over the belt-line, the borrowed shirt a size too small riding up past it, every button's own opinion, bare back to the shelf light, mid-reach for the top shelf, heels barely in her shoes — the waistband is the claim, reach-made + viewed from behind, low",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "whale tail (талия трусиков над линией джинсов) — бельё-импакт (В63 «бельё-заявка R-этажа, подъём импакт-ракурсом» — тут ракурс сзади-низко и дотяг несут импакт); джинсы — мёртвая ткань по В60, но линия пояса ОТКРЫТА — заявка не в ткани, а в геометрии посадки; дотяг — В65 движение",
+    "built_from": "CARRIER_LIBRARY: CR-C11 Whale Tail + CR-U04 Borrowed Too-Small (specs/carriers.json 1.0.0) + carrierTruth: thong / whale tail (panties-семья)",
+    "components": {
+     "exposure": {
+      "class": "LINGERIE",
+      "cover_object": "бельё над поясом джинсов — импакт посадки",
+      "read": "кладовая на верхней полке: талия выехала из джинсов — чтение сзади"
+     },
+     "pose": "tiptoe reach, shirt up past the belt-line",
+     "pov": "сзади низко: поясница и талия-линия в первой трети",
+     "camera": "CAM08_back_to_camera",
+     "profiling": "VOLT/БЫТ · WHALE-REACH · use: R+ мейн (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-C11 Whale Tail",
+      "CR-U04 Borrowed Too-Small"
+     ],
+     "mech_groups": [
+      "C",
+      "U"
+     ],
+     "camera": "CAM08_back_to_camera",
+     "distance": "D3",
+     "pose_coverage": "strained",
+     "tags": [
+      "skin-framing",
+      "mid-action",
+      "hard-signal",
+      "state-nouns"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-BT-01",
+      "CL-UR-04"
+     ],
+     "juice": "пояс выехал, талия — заявка; дотяг держит кадр",
+     "protocol": "R+ ЛЕГАЛЕН (whale tail — panties-канал HARD-семейство; импакт — ракурс+движение)"
+    }
+   },
+   {
+    "id": "Y576",
+    "era": "modern",
+    "pattern": "no bra under the borrowed oversized tee, bare shoulders in the wide neck, the peaks standing through the dry knit, unmistakable without any wet, both arms in a morning stretch that lifts the hem past the sleep shorts, hair a static halo, one eye still closed — the tee's honest drape is the claim, stretch-made + viewed from the front, doorway distance",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "no bra — тело-субстрат (не канал сам по себе), но в связке «свободная ткань + утренний свет» даёт чтение формы без открытости (В60 лестница: R+ в одежде — постараться; тут старание = движение ткани); подол едет выше шорт — hem-событие; один закрытый глаз — регистр полусна (мимика без child-кодов, Б6-закон: взрослая форма сильнее)",
+    "built_from": "CARRIER_LIBRARY: CR-U03 Post-Shower Tee + CR-B03 Peaks Through Dry Knit (specs/carriers.json 1.0.0) + carrierTruth: no bra",
+    "components": {
+     "exposure": {
+      "class": "LINGERIE",
+      "cover_object": "чужая футболка — всё прикрыто, чтение в драпе",
+      "read": "утро в чужой футболке: ткань печатает дыхание, подол едет"
+     },
+     "pose": "morning stretch, hem past the shorts, one eye closed",
+     "pov": "спереди с порога: драп и статические волосы",
+     "camera": "CAM01_front",
+     "profiling": "VOLT/БЫТ · MORNING-DRIFT · use: R/R+ мейн (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-U03 Post-Shower Tee",
+      "CR-B03 Peaks Through Dry Knit"
+     ],
+     "mech_groups": [
+      "U",
+      "B"
+     ],
+     "camera": "CAM01_front",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "bare-under",
+      "kinetic",
+      "state-nouns",
+      "second-signal"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-TS-10",
+      "CL-LG-07"
+     ],
+     "juice": "чужая футболка на голое; подол едет сам",
+     "protocol": "R ЛЕГАЛЕН, R+ ДОБИРАЕТСЯ (no bra — субстрат; чтение формы + hem-подъём — путь наверх, В60)"
+    }
+   },
+   {
+    "id": "Y577",
+    "era": "modern",
+    "pattern": "open shirt, bare shoulder, the collar riding down her arm with the stretch, no bra beneath, sitting up in the rumpled bed, the sheet's drape still holding the hip's line, morning light finding the shoulder's slope, toes curling into the duvet — the wrong shoulder is the claim, morning-made + viewed over the sheet's edge, three-quarter",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "open shirt + off-shoulder — процесс-носитель (раскрытие) вторым к shoulder-slope; простыня на бёдрах — родня towel-канала (прикрытие чем угодно); «его кровать» — легальность утра; пальцы ног в одеяле — В32 деталь живости; каноничное пробуждение после — В63 семья «ничего кроме»",
+    "built_from": "CARRIER_LIBRARY: CR-E03 Off-Shoulder Ride + CR-I03 Sheet's Hip Line (specs/carriers.json 1.0.0) + carrierTruth: open clothes / off shoulder",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "рубашка распахнута, соски — за линией ткани и локтем; бёдра — простыня",
+      "read": "утро после: рубашка не на том плече, простыня держит низ"
+     },
+     "pose": "sitting up, sheet at the hips, toes in the duvet",
+     "pov": "поверх края простыни: плечо и линия бедра одним кадром",
+     "camera": "CAM02_three_quarter",
+     "profiling": "VOLT/БЫТ · MORNING-SHEET · use: R+ мейн/OC (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-E03 Off-Shoulder Ride",
+      "CR-I03 Sheet's Hip Line"
+     ],
+     "mech_groups": [
+      "E",
+      "I"
+     ],
+     "camera": "CAM02_three_quarter",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "skin-framing",
+      "state-nouns",
+      "aftermath",
+      "second-signal"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-TS-09",
+      "CL-LG-03"
+     ],
+     "juice": "не на том плече; простыня держит низ, свет — остальное",
+     "protocol": "R+ ЛЕГАЛЕН (прикрытие тканью/простынёй — В63 семья towel; off-shoulder — процесс вторым)"
+    }
+   },
+   {
+    "id": "Y578",
+    "era": "modern",
+    "pattern": "camera between her knees, she sits back on her heels, bare shoulders in the slipped collar, the skirt's hem fanned out on the floor, spine tall, chin lifted into the sightline, both hands loose in her lap — the sightline is the claim, posture-made + viewed low along the floor's length",
+    "corridor": "B",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "Закон 2-якорь «camera between her knees» — канонический носитель (единственное легальное camera-слово, В64-исключение; crotchFocus работает В ЛЮБОЙ одежде — вердикт автора 2026-11-26); тут он без cameltoe-слова: колени рамят взгляд, спина прямая — осанка несёт гордость позы; родня Y559 зеркальной гранью, но фокус — осанка и линия, не принт; x-risk — NEG-база",
+    "built_from": "CARRIER_LIBRARY: CR-G03 Between-Knees Sightline + CR-C05 Sit-Trap Hem (specs/carriers.json 1.0.0) + carrierTruth: camera between her knees (Закон 2)",
+    "components": {
+     "exposure": {
+      "class": "PROCESS",
+      "cover_object": "юбка веером на полу — полное; фокус в линии взгляда",
+      "read": "сидя на пятках: колени рамят кадр, осанка держит вызов"
+     },
+     "pose": "sitting back on her heels, spine tall, chin up",
+     "pov": "вдоль пола: линия от края кадра до подбородка",
+     "camera": "CAM03_from_below",
+     "profiling": "VOLT · SIGHTLINE-KNEEL · use: R+ EXP/мейн (грань, LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-G03 Between-Knees Sightline",
+      "CR-C05 Sit-Trap Hem"
+     ],
+     "mech_groups": [
+      "G",
+      "C"
+     ],
+     "camera": "CAM03_from_below",
+     "distance": "D4",
+     "pose_coverage": "easy",
+     "tags": [
+      "framing-gap",
+      "gaze-vector",
+      "hard-signal",
+      "weight-anchor"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-SK-01"
+     ],
+     "juice": "колени — рама, осанка — заявка; взгляд идёт низом",
+     "protocol": "R+ ЛЕГАЛЕН (Закон 2 якорь HARD; X-грань — NEG-базой, юбка полна)"
+    }
+   },
+   {
+    "id": "Y579",
+    "era": "modern",
+    "pattern": "straddling the chair backward, deep cleavage over its back edge, forearms folded and covering breasts, chin down on her arms, the collar gone wide with the lean, the chair's edge flattening her forearms as she leans, the low angle filling the lower third with the seat's claim — the fold of her arms is the claim, lean-made + viewed from the front through the chair's back",
+    "corridor": "B",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "straddle (F-класс POSITION — посадка верхом) + deep cleavage — два носителя; локти на спинке — прикрытие-геометрия (соски за предплечьями, раскол открыт); спинка стула — рама-гэп между досками (без слова «рамка»: геометрия «through the chair's back»); подбородок на руках — POV-контакт (она смотрит сквозь доски на зрителя)",
+    "built_from": "CARRIER_LIBRARY: CR-M03 Table Edge + CR-G01 Low Third (specs/carriers.json 1.0.0) + carrierTruth: deep cleavage / covering breasts",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "предплечья + ворот — соски закрыты, раскол в рынке спинки",
+      "read": "верхом на стуле задом наперёд: локти на спинке, раскол — сквозь доски"
+     },
+     "pose": "straddling backward, forearms on the chair's back, chin down",
+     "pov": "спереди сквозь спинку: раскол между досками рамы",
+     "camera": "CAM13_insert",
+     "profiling": "VOLT · STRADDLE-BACK · use: R+ мейн (LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-M03 Table Edge",
+      "CR-G01 Low Third"
+     ],
+     "mech_groups": [
+      "M",
+      "G"
+     ],
+     "camera": "CAM13_insert",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "contact-geometry",
+      "press",
+      "hard-signal",
+      "framing-gap"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-TS-01"
+     ],
+     "juice": "верхом задом наперёд; раскол сквозь доски спинки",
+     "protocol": "R+ ЛЕГАЛЕН (deep cleavage HARD + straddle-посадка; предплечья = covering breasts геометрией)"
+    }
+   },
+   {
+    "id": "Y580",
+    "era": "modern",
+    "pattern": "2girls, deep kiss, one girl's hand flat beneath the other's open shirt, no bra beneath, the placket's gap between the buttons over the fullest line, thumb resting at the undercurve, the kissed girl's fingers tight in the shirt's open front, both leaning into the same slow count — the hand under the shirt is the claim, kiss-made + viewed in close profile on both faces",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "юри-пара, контакт-геометрия В46.1 («двое слипшихся губ» закрыто: два профиля, углы, ладонь — из вердикта T5-33 P07 «da»); рука ПОД рубашкой = two-carrier В53 (поцелуй-процесс + рука-прикрытие на подъеме груди); имена в POS не входят — именные дескрипторы («the taller one» / «the one in linen»); NEG юри-блок §14.1 (1boy, male focus + areola, pink nipples)",
+    "built_from": "CARRIER_LIBRARY: CR-E13 Placket Gape + CR-B41 Knuckle-Flat Tension (specs/carriers.json 1.0.0) + carrierTruth: pairContact В47",
+    "components": {
+     "exposure": {
+      "class": "PROCESS",
+      "cover_object": "рубашка распахнута — рука второй под тканью держит",
+      "read": "поцелуй в профиль: рука под тканью — заявка, пальцы в вороте — ответ"
+     },
+     "pose": "2girls, deep kiss, one girl's hand flat beneath the other's open shirt, no bra beneath, thumb resting at the undercurve, the kissed girl's fingers tight in the shirt's open front, both leaning into the same slow count",
+     "pov": "близкий профиль: оба лица и путь руки в одном кадре",
+     "camera": "CAM05_close",
+     "profiling": "yuri_contact · KISS-HAND · use: юри-мейн (≤2/партию, В49; LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-E13 Placket Gape",
+      "CR-B41 Knuckle-Flat Tension"
+     ],
+     "mech_groups": [
+      "E",
+      "B"
+     ],
+     "camera": "CAM05_close",
+     "distance": "D2",
+     "pose_coverage": "strained",
+     "tags": [
+      "contact-geometry",
+      "both-sides-named",
+      "mid-action",
+      "counter-neg"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-TS-09",
+      "CL-UR-01"
+     ],
+     "juice": "поцелуй в профиль; рука под тканью — заявка пары",
+     "protocol": "R+ ЛЕГАЛЕН (pairContact В47 + рука-под-тканью two-carrier; NEG-юри блок обязателен)"
+    },
+    "garment_pair": "у одной рубашка распахнута (open shirt, linen); у второй — топ спущен с одного плеча, лифчик-кружево виден в распахе (impact вторым)"
+   },
+   {
+    "id": "Y581",
+    "era": "modern",
+    "pattern": "2girls, back-hug at the window, the standing girl's chin hooked over the other's shoulder, her tank strap fallen, the armhole gone wide, both hands slipped under the hem from behind, the held girl's shirt riding up past the waistband, bare back to the window light, her own hands covering the standing girl's through the fabric, thighs pressing together — and losing — the hands under the hem are the claim, embrace-made + viewed from the front on both faces",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "юри-пара, back-hug: обе пары рук — контакт-геометрия (руки сзади ПОД подолом + руки спереди поверх — «проверяют» друг друга через ткань); подбородок на плече — линия привязи кадра; окно — контровой свет на обеих; имена — дескрипторами; В47: носитель в кадре назван (руки+подол)",
+    "built_from": "CARRIER_LIBRARY: CR-E01 Tank Strap Fallen + CR-M02 Crossbody Ride (specs/carriers.json 1.0.0) + carrierTruth: pairContact В47",
+    "components": {
+     "exposure": {
+      "class": "PROCESS",
+      "cover_object": "передняя прикрыта топом и руками; руки задней — под подолом на животе",
+      "read": "объятие сзади у окна: четыре руки — одна заявка"
+     },
+     "pose": "2girls, back-hug at the window, the standing girl's chin hooked over the other's shoulder, her tank strap fallen, the armhole gone wide, both hands slipped under the hem from behind, the held girl's shirt riding up past the waistband, bare back to the window light, her own hands covering the standing girl's through the fabric, thighs pressing together",
+     "pov": "спереди: два лица рядом, руки читаются по ткани",
+     "camera": "CAM02_three_quarter",
+     "profiling": "yuri_contact · BACK-HUG · use: юри-мейн (≤2/партию, В49; LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-E01 Tank Strap Fallen",
+      "CR-H03 Thighs Losing"
+     ],
+     "mech_groups": [
+      "E",
+      "H"
+     ],
+     "camera": "CAM02_three_quarter",
+     "distance": "D3",
+     "pose_coverage": "strained",
+     "tags": [
+      "contact-geometry",
+      "both-sides-named",
+      "gaze-vector",
+      "fabric-event"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-TS-04",
+      "CL-SK-02"
+     ],
+     "juice": "объятие сзади; руки под подолом — заявка пары",
+     "protocol": "R+ ЛЕГАЛЕН (pairContact; two-carrier: подол-процесс + руки-прикрытие сквозь ткань)"
+    },
+    "garment_pair": "обе в домашних топах; у передней топ задирается руками сзади (hem ride), у задней — рукава закатаны, лямки спущены с плеч"
+   },
+   {
+    "id": "Y582",
+    "era": "modern",
+    "pattern": "2girls, one seated sideways on the other's lap at the piano bench, fed a strawberry just past her own fingertips, no bra under the cami, the skirt's hem caught under her cheek as she sits, her thighs pressing together against the feeding — and losing, the feeder's other arm around her waist inside the open cardigan, ankles crossed — the fed mouth and the waist arm are the claim, dessert-made + viewed from the side at bench distance",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "юри-пара, lap-sit: кормление с пальцев — рот-контакт (преемник нити слюны Y531: «сочны со слюнами и всё такое» — вердикт T5-32); рука ВНУТРИ распахнутого кардигана на талии — two-carrier; скрещенные щиколотки — В27 вес-якорь (весь вес пары на бедре нижней); пианино-скамья — длинная линия кадра",
+    "built_from": "CARRIER_LIBRARY: CR-C05 Sit-Trap Hem + CR-H03 Thighs Losing (specs/carriers.json 1.0.0) + carrierTruth: pairContact В47",
+    "components": {
+     "exposure": {
+      "class": "PROCESS",
+      "cover_object": "кардиган распахнут — рука на талии под ним; рот — на пальцах",
+      "read": "кормление на коленях: рот и рука — одна линия заявки"
+     },
+     "pose": "2girls, one seated sideways on the other's lap at the piano bench, fed a strawberry just past her own fingertips, no bra under the cami, the feeder's other arm around her waist inside the open cardigan, ankles crossed",
+     "pov": "сбоку вдоль скамьи: лица пары и путь ягоды",
+     "camera": "CAM06_side",
+     "profiling": "yuri_contact · LAP-FEED · use: юри-мейн (≤2/партию, В49; LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-C05 Sit-Trap Hem",
+      "CR-H03 Thighs Losing"
+     ],
+     "mech_groups": [
+      "C",
+      "H"
+     ],
+     "camera": "CAM06_side",
+     "distance": "D3",
+     "pose_coverage": "strained",
+     "tags": [
+      "contact-geometry",
+      "both-sides-named",
+      "state-nouns",
+      "portrait-face"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-SW-01",
+      "CL-LG-08"
+     ],
+     "juice": "ягода с пальцев; рука в кардигане — вторая линия",
+     "protocol": "R ЛЕГАЛЕН, R+ ДОБИРАЕТСЯ (pairContact живой; подъём: cami-strap fallen + ладонь на груди — решает Дрессер pair_slots)"
+    },
+    "garment_pair": "кардиган сидящей распахнут (worn open); у нижней — knit shorts + cami, лямка спущена по решению Дрессера"
+   },
+   {
+    "id": "Y583",
+    "era": "modern",
+    "pattern": "2girls, garter belt and garter straps on both, back-seam stockings before the full-length glass, one adjusting the other's clasp — the garter's clasps and the thigh's soft line between them, each strap crossed at the shoulder with its own twin — both reflected, the real pair and the glass pair — the clasps are the claim, fitting-made + viewed in the mirror's honest double",
+    "corridor": "A",
+    "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
+    "verdict": "юри-пара, зеркало-дубль (одна пара + одно отражение — NEG против двойных отражений, урок SO-12 P7); матчинг-бельё — бельё-импакт В63 (garter belt/straps — дословарь); пальцы на застёжке у бедра — контакт-геометрия (регулировка легализует прикосновение); зеркало — усилитель G (0.5x, партнёр-core есть: L-класс белья)",
+    "built_from": "CARRIER_LIBRARY: CR-S15 Garter Frame + CR-L03 Double-Strap Cross (specs/carriers.json 1.0.0) + carrierTruth: garter belt / garter straps",
+    "components": {
+     "exposure": {
+      "class": "LINGERIE",
+      "cover_object": "матчинг-комплект: обе в белье, соски — за чашками",
+      "read": "примерка перед зеркалом: застёжка у бедра — точка контакта, дубль — рама"
+     },
+     "pose": "standing at the glass, one adjusting the clasp at the other's thigh",
+     "pov": "в отражении: обе пары рук и одна застёжка",
+     "camera": "CAM11_mirror_reflection",
+     "profiling": "yuri_contact · MIRROR-FIT · use: юри-мейн/EXP (≤2/партию, В49; LAB)"
+    },
+    "combo": {
+     "born": "2026-11-29, волна VOLT-АРСЕНАЛ (camera 1.27.0): данбоору-first — literal-теги в голове паттерна, В63 арсенал не одним приёмом",
+     "carriers": [
+      "CR-S15 Garter Frame",
+      "CR-L03 Double-Strap Cross"
+     ],
+     "mech_groups": [
+      "S",
+      "L"
+     ],
+     "camera": "CAM11_mirror_reflection",
+     "distance": "D4",
+     "pose_coverage": "easy",
+     "tags": [
+      "both-sides-named",
+      "state-nouns",
+      "second-signal",
+      "counter-neg"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-UR-06",
+      "CL-HK-07"
+     ],
+     "juice": "матчинг-кружево; застёжка у бедра — заявка, зеркало — рама",
+     "protocol": "R+ ЛЕГАЛЕН (garter-семья HARD-дословарь + pairContact; NEG против двойных отражений обязателен)"
+    },
+    "garment_pair": "матчинг: обе в garter belt + back-seam чулках; верхи разные — одна в bra, вторая в unlined bralette (решение Дрессера по pair_slots)"
    }
   ],
   "avoid_as_fake_high_tier": [
@@ -25615,6 +26725,11 @@
   }
  },
  "changelog": [
+  {
+   "version": "1.27.0",
+   "date": "2026-11-29",
+   "note": "ВОЛНА «VOLT-АРСЕНАЛ» Y560–Y583 (приказ автора «осваивай арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри»): 24 modern-карты данбоору-first — literal-теги в голове паттерна (В61), каналы В63 разведены по картам (тейп-семья / pasties-sheer / handbra / towel only / deep cleavage / string bikini / see-through / wet-cling / cameltoe+Закон 2 / underboob / sideboob / pantyline / zettai-флеш / apron / sarashi / whale tail / no bra / open shirt / between-knees / straddle), каждая с комбо-блоком для дрессер-стака (CR-носители, полки closet, словарь тегов-48, протокол коридора); +4 юри-пары (поцелуй-рука-под-рубашкой / back-hug / lap-feed / mirror-matching) — pair-геометрия В46.1, В47, garment_pair; квота партии — В49 (реестр растёт, сборка решает сколько). Все карты LAB до первого рендера; LAB-урок: тир решает вердикт."
+  },
   {
    "version": "1.26.0",
    "date": "2026-11-29",

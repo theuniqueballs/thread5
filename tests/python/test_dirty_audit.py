@@ -41,7 +41,7 @@ class TestDirtyAudit(unittest.TestCase):
         cls.cards = cls.cam["y_cards"]["cards"]
 
     def test_versions(self):
-        self.assertEqual(self.cam["version"], "1.26.0")
+        self.assertEqual(self.cam["version"], "1.27.0")
 
     def test_14_reclassified_live(self):
         """14 живых переклассификаций (31 минус 17 word-boundary откатов)."""
@@ -62,8 +62,10 @@ class TestDirtyAudit(unittest.TestCase):
 
     def test_lingerie_eight(self):
         """LINGERIE 8 (word-boundary) — бельё-заявка R-этажа."""
-        lin = [y for y in self.cards if y.get("components", {}).get("exposure", {}).get("class") == "LINGERIE"]
-        self.assertEqual(len(lin), 8)
+        lin = [y for y in self.cards
+               if y.get("components", {}).get("exposure", {}).get("class") == "LINGERIE"
+               and (y.get("components", {}).get("exposure", {}).get("audit", "") or "").startswith("грязный аудит")]
+        self.assertEqual(len(lin), 8, "8 живых переклассификаций аудита (волны 1.27.0+ не считаются — свой audit)")
         for y in lin:
             text = (y.get("pattern", "") + " " + json.dumps(y.get("combo", {}).get("carriers", []), ensure_ascii=False)).lower()
             self.assertTrue(any(t in text for t in EROTIC_LINGERIE), y["id"] + " без бельё-маркера")

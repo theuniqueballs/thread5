@@ -64,11 +64,11 @@ class TestEraSplitSpec(unittest.TestCase):
         cls.cards = {c["id"]: c for c in cls.cam["y_cards"]["cards"]}
 
     def test_versions_and_law(self):
-        self.assertEqual(self.cam["version"], "1.26.0")
-        self.assertIn("1.26.0", self.cam["y_cards"]["law"])
+        self.assertEqual(self.cam["version"], "1.27.0")
+        self.assertIn("1.27.0", self.cam["y_cards"]["law"])
         self.assertIn("ERA-СПЛИТ", self.cam["y_cards"]["law"])
         self.assertIn("В52", self.cam["y_cards"]["law"])
-        self.assertIn("1.26.0", json.dumps(self.cam["changelog"][0]))
+        self.assertIn("1.27.0", json.dumps(self.cam["changelog"][0]))
 
     def test_every_card_has_era(self):
         for c in self.cam["y_cards"]["cards"]:
@@ -90,7 +90,7 @@ class TestEraSplitSpec(unittest.TestCase):
     def test_modern_is_y513_plus(self):
         modern = {c["id"] for c in self.cam["y_cards"]["cards"]
                   if c.get("era") == "modern"}
-        self.assertEqual(len(modern), 47)  # 559 − 512
+        self.assertEqual(len(modern), 71)  # 583 − 512 (47 + волна VOLT-АРСЕНАЛ Y560–Y583)
         for yid in modern:
             self.assertGreater(int(yid[1:]), 512, f"{yid}: modern вне диапазона")
 

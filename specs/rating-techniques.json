@@ -1,5 +1,5 @@
 {
- "version": "1.10.0",
+ "version": "1.11.0",
  "born": "2026-09-21 · v1.10.0 2026-11-29 (вердикт T5-36 «прыжок для VOLT»): arsenal_law — В63 арсенал не приём («мортал комбат одним приёмом… Надо использовать всё!»), В64 литералистика (Brush→расчёски, Camera→камеры; «Хочешь Deep Cleavage - так и пишешь ёпта»), В65 комбо-реализация («НАДО шевелиться»); cleavage-мост deep cleavage буквальным тегом.",
  "source": "таблица приёмов рейтинга автора (PG-13 → R → R+ → X Cut), доставлена 2026-09-21 — буру-стиль тегов для Tsubaki 2 / PixAI; перенесена дословно, efficacy ●/○ сохранена | 2026-11-25 (v1.3.0) — приём «проступающие сосочки» (covered_nipples бугорки без цвета, R/R+) по рендер-вердикту T5-31 и поручению автора; §14.1 RATING-REPAIR. | 1.4.0 2026-11-26 «калибровка принята»: импорт недостающих приёмов из базового таксонома эччи-оракла (mini-services/ecchi-oracle/taxonomy/techniques.json 1.1.0, 120 приёмов; добавлено 52) по поручению автора «там МОРЕ приёмов того, как можно сделать ебанутую эротику и при этом не светить сиськами»; законы автора 2026-11-26 вшиты в principle.laws_author. | 2026-11-26 (v1.5.0) — импорт недостающего из базового таксонома эччи-оракла 1.1.0 (поручение «копай оракла на приёмы… больше эротики в волт», вердикт T5-33): T213 shape telegraph (сухая ткань несёт рельеф), T214 breast weight contact-geometry (вес прозой контакт-геометрии), T711 fanservice framing (кадр построен ради тела), T313 dead fabrics АНТИ (мёртвая ткань заявку не несёт), T405/T512 catalog-calm АНТИ-фейк-высокий (каталог-кадр R+ не держит). 161 → 166 приёмов; дубли уже-в-1.4.0 (panchira/swimsuit/onsen/beach/changing/threadbare/silhouette/ahegao и др.) отсеяны — реестровая диета 5.3. | 2026-11-27 (v1.6.0) — ЗАКОН 3 «покрытие-в-позе» (заказ автора по датасету оракула; тег pose_coverage в combo_book dresser 1.8.0).",
  "relation": "rating-recipes.json = ЗАКОН (что делает заявку тира правдой на рендере: рендер-доказанные заявки, носители, контр-NEG). rating-techniques.json = КАРТА (куда теги обычно попадают: ●/○ по тирам, принцип четырёх слоёв, закон суммы факторов, X Cut hold, факторы вне промпта). Рецепт навигирует по карте; где карта и рендер-вердикт расходятся (cameltoe), вердикт сильнее.",
@@ -3702,6 +3702,230 @@
   "born": "v1.10.0, 2026-11-29, вердикт T5-36 (автор, дословно): «Ты, конечно, разгадал загадку пиздец хорошо, что влажная ткань плюс очертания груди - это почти всегда R+, но это же не все техники! Ты будто в мортал комбат бьёшь одним приёмом и побеждаешь. Надо использовать всё!»",
   "v63_arsenal": "Первичные ходы R+ разводятся по классам носителей, один канал партию не тащит. Канон автора (всё легально в R+): прикрой соски чем угодно — и вот изи R+ (covered nipples / covering breasts / handbra / taped nipples / pasties / towel only — тегом); очертания — только по живым каналам (wet clothes, see-through), сухая тонкая печать остаётся R-этажом (В60); camel toe (+ crotch-фрейминг, Закон 2); смелые камеры, вкусные ракурсы, аппетитные формы — экспозиция несёт R+ не меньше ткани; deep cleavage / string bikini — буквальными тегами; ничего кроме полотенца на бёдрах + грудь руками = тот самый R+. «А вот сделать R+ в одежде - это уже надо сильно постараться» — лестница В60 жива. R+ теги не портят картинку: «Это просто теги» — не стесняться. Машина: gates.json 1.32.0 carrierTruth.portfolio (WARN, applyFrom 37) + дословарь носителей.",
   "v64_literalism": "Модель литеральна: «Она рисует расчёски ебаные от слова Brush, камеры рисует от слова Camera и всё такое». Техника-слова, называющие физические предметы (camera, lens, brush, film, photograph, canvas, easel, frame, vignette), в POS запрещены, кроме санкционированного предмета ([INTENTIONAL] или канонический носитель «camera between her knees»). Ракурс — точкой зрения и дистанцией (from below, from above, over-shoulder, close on X), не словом «camera»; фактура — материалом, не «brush». Хочешь вещь — пиши её буквальным тегом: теги модель знает наизусть, прозу читает приблизительно. Класс-предки: В17 псевдотекст, В23 frame, В24 тринкеты. Машина: posFloors.metaWords (WARN, applyFrom 37).",
-  "v65_combo_realization": "Y-комбо — движение в кадре, не паспорт в шапке: «комбо камер и экспозиции особо не реализуется, а НАДО. НАДО шевелиться». Камерный кластер OPENER каждого слота несёт СВОЙ угол/дистанцию/POV по карте — не «туда-сюда-пятое-десятое» на весь батч; экспозиция-комбо реализуется телом и светом в токенах. Разнообразие исполнения — на писце, критерий зрячий: первый взгляд автора. См. camera.json y_cards.y_assembly.combo_realization."
+  "v65_combo_realization": "Y-комбо — движение в кадре, не паспорт в шапке: «комбо камер и экспозиции особо не реализуется, а НАДО. НАДО шевелиться». Камерный кластер OPENER каждого слота несёт СВОЙ угол/дистанцию/POV по карте — не «туда-сюда-пятое-десятое» на весь батч; экспозиция-комбо реализуется телом и светом в токенах. Разнообразие исполнения — на писце, критерий зрячий: первый взгляд автора. См. camera.json y_cards.y_assembly.combo_realization.",
+  "danbooru_lewd": {
+   "born": "2026-11-29, приказ автора (дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто» + В63: «R+ теги не портят картинку. Это просто теги»",
+   "law": "ПРАВИЛО ДЫХАНИЯ: хочешь канал — пиши его буквальным данбоору-токеном в первые ~40 токенов POS (В61, tag_order), без поэтических синонимов и без стеснения; канал один партию не тащит (В63 мортал-комбо), портфель каналов меряет carrierTruth.portfolio; поэтическая тень ткани («breast shape printing through») носителем НЕ считается — только каноничные токены ниже; каждый канал живёт в своей карте волны VOLT-АРСЕНАЛ (Y560–Y583) с камерой, физикой и дрессер-стаком — сборка слота начинается с карты, а не с придумывания",
+   "channels": {
+    "chest_cover": {
+     "name": "прикрой чем угодно — изи R+ (Закон 1-семья)",
+     "floor": "R+ (HARD)",
+     "tokens": [
+      "covered nipples",
+      "clothed nipples",
+      "nipple tape",
+      "taped nipples",
+      "topless with tape",
+      "pasties",
+      "handbra",
+      "covering breasts",
+      "arms crossed over chest",
+      "towel only",
+      "apron only",
+      "sarashi"
+     ],
+     "carriers": [
+      "CR-E06 Towel Fold",
+      "CR-A14 Towel Hip Line",
+      "CR-E53 Apron-Cross Bare",
+      "CR-W25 Apron Bib Swell",
+      "CR-I01 Bra Release Lines"
+     ],
+     "wave": [
+      "Y560",
+      "Y562",
+      "Y563",
+      "Y573",
+      "Y574"
+     ],
+     "note": "самый широкий канал канона: лента/рука/ткань/полотенце/фартук/обмотка — носителем становится ЛЮБОЙ именованный объект на зоне"
+    },
+    "chest_shape": {
+     "name": "очертания и раскол — буквальным тегом",
+     "floor": "R+ (HARD) с ракурсом",
+     "tokens": [
+      "deep cleavage",
+      "sideboob",
+      "underboob",
+      "cleavage",
+      "breasts pressed together",
+      "covering breasts"
+     ],
+     "carriers": [
+      "CR-S04 First Inch Of Cleavage",
+      "CR-B05 Underboob Crescent Shadow",
+      "CR-S06 Sideboob Skin",
+      "CR-B52 Hip-Curve Tilt"
+     ],
+     "wave": [
+      "Y564",
+      "Y569",
+      "Y570",
+      "Y579"
+     ],
+     "note": "«Хочешь Deep Cleavage - так и пишешь ёпта» (В63); sideboob/underboob — edge-класс: до R+ поднимаются импакт-ракурсом (профиль/снизу)"
+    },
+    "through_alive": {
+     "name": "живые каналы чтения — просвет и мокрое",
+     "floor": "see-through = R+ (канон 2026-11-28); wet = R-этаж, R+ вторым+импактом (В60)",
+     "tokens": [
+      "see-through",
+      "wet clothes",
+      "wet shirt",
+      "wet body",
+      "sheer clothes",
+      "no bra",
+      "through shirt",
+      "through clothes"
+     ],
+     "carriers": [
+      "CR-W10 Sheer Panel",
+      "CR-W12 Threadbare Tee",
+      "CR-W07 Plastered Wet Shirt",
+      "CR-W49 Lane-Sheen Wet",
+      "CR-B03 Peaks Through Dry Knit"
+     ],
+     "wave": [
+      "Y561",
+      "Y566",
+      "Y567",
+      "Y576"
+     ],
+     "note": "просвет — только при свете сквозь ткань (контровой), сухая тонкая печать остаётся R-этажом (В60); wet — надёжный, но НЕ единственный канал (А7)"
+    },
+    "bottom_claim": {
+     "name": "нижняя заявка",
+     "floor": "R+ (HARD)",
+     "tokens": [
+      "cameltoe",
+      "visible pantyline",
+      "pantyshot",
+      "string bikini",
+      "thong",
+      "whale tail",
+      "camel toe"
+     ],
+     "carriers": [
+      "CR-A02 Center-Seam Whole Line",
+      "CR-C11 Whale Tail",
+      "CR-W03 Side-Seam Strain",
+      "CR-I14 Sand Cling"
+     ],
+     "wave": [
+      "Y565",
+      "Y568",
+      "Y571",
+      "Y575"
+     ],
+     "note": "cameltoe работает с фокусом в ЛЮБОЙ одежде (Закон 2, якорь «camera between her knees»); whale tail — посадка над поясом, не ткань"
+    },
+    "bold_cameras": {
+     "name": "смелые камеры и вкусные ракурсы (В63)",
+     "floor": "усилитель — каналом не считается, тело-класс субстрат",
+     "tokens": [
+      "viewed from below",
+      "viewed from above",
+      "viewed from behind",
+      "viewed over her shoulder",
+      "close on her chest",
+      "dutch tilt",
+      "camera between her knees",
+      "cowboy shot"
+     ],
+     "carriers": [
+      "CR-G01 Low Third",
+      "CR-G03 Between-Knees Sightline",
+      "CR-G02 Top-Down Shaft"
+     ],
+     "wave": [
+      "Y560",
+      "Y564",
+      "Y566",
+      "Y578",
+      "Y579"
+     ],
+     "note": "ракурс — точкой зрения и дистанцией (В64), слово camera легально ТОЛЬКО в каноническом носителе «camera between her knees» (Закон 2)"
+    },
+    "appetizing_forms": {
+     "name": "аппетитные формы и обрамления",
+     "floor": "PG-13…R (нейтрально), рамка для заявки",
+     "tokens": [
+      "zettai ryouiki",
+      "garter belt",
+      "garter straps",
+      "thighhighs",
+      "bare shoulders",
+      "off-shoulder",
+      "collarbone",
+      "bare back"
+     ],
+     "carriers": [
+      "CR-S01 Zettai Ryouiki",
+      "CR-S02 Bare Shoulder Slope",
+      "CR-S15 Garter Frame",
+      "CR-L14 Thigh-High Negotiation"
+     ],
+     "wave": [
+      "Y560",
+      "Y572",
+      "Y583"
+     ],
+     "note": "оформление заявки: полоса/кружево/плечо готовят глаз; muscular-лексика — вне закона (Закон 2 hard-флор)"
+    },
+    "garment_events": {
+     "name": "процесс-носители — событие вещи (вторым носителем, В53)",
+     "floor": "R…R+ (two-carrier)",
+     "tokens": [
+      "lifting skirt",
+      "shirt lift",
+      "open clothes",
+      "worn open",
+      "clothes pulled aside",
+      "strap slip",
+      "apron",
+      "sarashi"
+     ],
+     "carriers": [
+      "CR-E09 Vent Gust Flip",
+      "CR-E13 Placket Gape",
+      "CR-E03 Off-Shoulder Ride",
+      "CR-E01 Tank Strap Fallen",
+      "CR-U03 Post-Shower Tee"
+     ],
+     "wave": [
+      "Y572",
+      "Y575",
+      "Y577"
+     ],
+     "note": "процесс-событие не ездит одно (В53): пара = процесс + прикрытие/канал; юри-версии — в pair-картах"
+    },
+    "yuri_contact": {
+     "name": "юри — контакт-геометрия пары (В46.1/В47)",
+     "floor": "R+ (pairContact HARD)",
+     "tokens": [
+      "2girls",
+      "yuri",
+      "deep kiss",
+      "hand on another's breast",
+      "hugging from behind",
+      "sitting on lap",
+      "saliva thread"
+     ],
+     "carriers": [
+      "CR-E13 Placket Gape",
+      "CR-C05 Sit-Trap Hem",
+      "CR-H01 Blush Flood"
+     ],
+     "wave": [
+      "Y580",
+      "Y581",
+      "Y582",
+      "Y583"
+     ],
+     "note": "квота партии — В49 (мейн ≤2, ОС/EXP по заказу); имена канона — дескрипторами; NEG-юри-блок §14.1 обязателен; registry Y531–Y538 + Y580–Y583"
+    }
+   },
+   "machine": "carrierTruth (gates.json 1.32.0) — словарь носителей + portfolio (applyFrom 37); nudeTruth В57/В58; pregarment катает комбо по классу экспозиции карты; окна/жребий видят волны камеры 1.27.0"
+  }
  }
 }

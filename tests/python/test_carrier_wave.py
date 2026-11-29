@@ -69,11 +69,11 @@ class TestCarrierWave(unittest.TestCase):
 
     # ------------------------------------------------------------ версии
     def test_versions(self):
-        self.assertEqual(self.cam["version"], "1.26.0")  # 1.23.0 — era-сплит (В52)
+        self.assertEqual(self.cam["version"], "1.27.0")  # 1.23.0 — era-сплит (В52)
         self.assertEqual(self.dr["version"], "1.11.0")  # 1.11.0 — niche_volt (ПЛАН 5.5 T5.2); 1.10.0 — two_carrier (В52/В53)
 
     def test_registry_size_and_law_note(self):
-        self.assertEqual(len(self.cam["y_cards"]["cards"]), 559)  # 554 + волна «грань-X» Y555–Y559
+        self.assertEqual(len(self.cam["y_cards"]["cards"]), 583)  # 559 + волна VOLT-АРСЕНАЛ Y560–Y583 (1.27.0)
         self.assertIn("1.22.0", self.cam["y_cards"]["law"])
         self.assertIn("CARRIER_LIBRARY", self.cam["y_cards"]["law"])
 
@@ -213,7 +213,7 @@ class TestCarrierWave(unittest.TestCase):
     # ---------------------------------------------------- совместимость
     def test_gates_load_new_cards(self):
         ycards = gates.load_y_cards()
-        self.assertEqual(len(ycards), 559)
+        self.assertEqual(len(ycards), 583)
         self.assertEqual(ycards["Y539"]["components"]["exposure"]["class"], "CLOTHED-TIGHT")
         self.assertEqual(ycards["Y554"]["components"]["exposure"]["class"], "CLOTHED-TIGHT")
         self.assertEqual(ycards["Y559"]["components"]["exposure"]["class"], "CLOTHED-TIGHT")

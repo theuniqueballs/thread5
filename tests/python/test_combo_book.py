@@ -41,7 +41,7 @@ ANTI = GROUPS["ANTI"]["patterns"]
 class TestPins(unittest.TestCase):
     def test_versions(self):
         self.assertEqual(DR["version"], "1.11.0")  # 1.11.0 — niche_volt (T5.2); 1.10.0 — two_carrier В52/В53
-        self.assertEqual(RT["version"], "1.10.0")  # 1.10.0 — arsenal_law (В63/В64/В65, вердикт T5-36); 1.9.0 — carrier_tokens В61
+        self.assertEqual(RT["version"], "1.11.0")  # 1.11.0 — arsenal.danbooru_lewd (волна VOLT-АРСЕНАЛ); 1.10.0 — arsenal_law (В63/В64/В65); 1.9.0 — carrier_tokens В61
         self.assertIn("combo_book", DR["y_stack"])
         self.assertIn("combo_book", DR["y_stack"]["order"][:200])  # шаг 0 стака
 
@@ -194,7 +194,7 @@ class TestCoherence(unittest.TestCase):
         self.assertEqual(len(DR["y_stack"]["carrier_matrix"]), 16)  # born+law+14 классов
         self.assertIn("yuri_quota", DR["y_stack"])              # В49 цела
         self.assertIn("carrier_first", DR["y_stack"])           # В45 цела
-        self.assertEqual(len(CAM["y_cards"]["cards"]), 559)     # camera.json: 554 + волна «грань-X» Y555–Y559
+        self.assertEqual(len(CAM["y_cards"]["cards"]), 583)     # camera.json: 559 + волна VOLT-АРСЕНАЛ Y560–Y583
 
     def test_anti_patterns_complete(self):
         for p in ANTI:
