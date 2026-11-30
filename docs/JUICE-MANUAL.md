@@ -1,250 +1,64 @@
 # THREAD 5 — JUICE MANUAL
-## ЭТАП 01: АРХЕОЛОГИЯ A2 / A3
-### Откуда брался «джус» · что потерялось · что можно вернуть без раздувания ARS
+## ЭТАП 01: АРХЕОЛОГИЯ A2 / A3 (сжатая, v2 2026-12-01)
 
-**Статус:** внешний ресёрч Cole/Grok · 2026-11-06  
-**Источники:** `thread4/legacy/a2/*`, `legacy/a3/*`, `legacy/README.md`  
-**Не цель:** вернуть A2-конвейер. Цель — **добыть механизмы вкуса**, которые T5-13/14 частично вернули композицией, но не добрали по «остановке пальца на скролле».
-
----
-
-# 1. ЧТО ТАКОЕ A2 И A3 (по факту репо)
-
-| Эра | Суть | Формат |
-|---|---|---|
-| **A2** (P11–P13) | Конвейер **картинок с вкуснятиной** | Core Engine + SYSTEM_PROMPT + тематические паки (Elven, Android Erotic…) |
-| **A3** (P1–P5) | Конвейер **OC / момент** + «рандомки» | Core + Batch пары (Tribal, Unspoken Postures…) |
-| Потом | A5 THE THREAD → 3.2 → T4 → T5 | Имя THREAD, тема-якорь, гейты, ARS |
-
-A2 = **эротический удар + читаемость кадра**.  
-A3 = **живой момент + OC-окно** («exists whether or not anyone is watching»).
-
-T5 сейчас ближе к **дисциплине T4+composition manual**, чем к A2-ударности.  
-Отсюда ощущение: композиция работает, а джуса мало.
+**Суть в двух строках.** A2 (P11–P13) — конвейер картинок с вкуснятиной:
+эротический удар + читаемость кадра (системник, паки тем). A3 (P1–P5) —
+конвейер OC/момента: «живой момент», персонаж существует, даже когда на
+него не смотрят. Полные тексты археологии — git-история и `archive/`;
+здесь только то, что живёт в системе.
 
 ---
 
-# 2. ДНК A2 — МЕХАНИЗМЫ ДЖУСА
+# 1. ФОРМУЛА ДЖУСА (рабочая, одна строка)
 
-Из `A2P13F_SystemPrompt`, `A2P12.d_SYSTEM_PROMPT`, паков вроде Android Erotic.
-
-### 2.1 Intent (прямо в системе)
-> *Every prompt must be HOT enough for its rating tier — **ecchi magazine quality**, not polite suggestion.*  
-> Enhance **VISUAL READABILITY, SCENE CLARITY, and EROTIC IMPACT**.  
-> Does NOT increase complexity — **reduces noise**.
-
-T5 иногда оптимизирует законность и квоты. A2 оптимизировал **остановку скролла**.
-
-### 2.2 Pre-header до тегов (обязательный мозг)
-Перед POS A2 требовал:
-
-1. **Moment** — одно предложение  
-2. **Door** — тип момента (Caught / Unseen / Deliberate / …)  
-3. **Visual Thesis** — ≤10 слов  
-4. **Palette** — цвета *и зачем*  
-5. **Gaze** — кто зритель для неё  
-
-Это не бюрократия. Это **фильтр мёртвых семян**.  
-В T5 аналог размазан: thesis в шапке слота есть, но Visual Thesis + Door + Gaze не всегда жёстко тройка.
-
-### 2.3 The Gap (главный секрет джуса)
-> Best moments live in the space between:  
-> what she feels / what she shows  
-> what you see / what you imagine  
-> clothing is on her / it's not, and it wasn't her choice  
-> she wants / she's afraid to want  
-> **Two conflicting truths in one frame = electricity.**
-
-**Compositional Gap:** incomplete gesture — shirt halfway, hand mid-reach, eyes mid-turn.  
-Кинетический зазор, не только эмоциональный.
-
-→ Прямой предок H-12 (фаза) и C process-пакетов.  
-В A2 это было **центром**, не опцией EXP.
-
-### 2.4 WOW / TASTE checks
-- *If this scrolled past me, would I STOP?*  
-- Если первое впечатление «anime girl in a scene» — **пересобрать**.  
-- Сохраню ли? Одна деталь через час? Что конкурирует за внимание? Thesis в 10 словах?
-
-T5 furnace проверяет законы. A2 проверял **жадность глаза**.
-
-### 2.5 Priority stack
-Hard bans → Theme lock → **Physics** (tension, exposure justified, cause trace) → Cascade → Variation → Spike (~1/6).
-
-Physics в A2 = ткань и контакт **логичны и горячи**, не только «поза из пула».
-
-### 2.6 Umami detail
-Один незабываемый конкрет: polymer forearms + circuit glow, не «beautiful android».  
-В паках — **инновационная палитра темы** (20+ android-приёмов) и явное распределение CORE/EXTENDED/EDGE по слотам.
-
-### 2.7 Density
-25–35 focused tags. Every tag earns its place.  
-Не максимальный dictionary — **бюджет внимания**.
-
-### 2.8 Creative spike
-~1 из 6 слотов — контролируемый срыв монотонии.  
-Предок «пушки» / caliber cannon.
-
----
-
-# 3. ДНК A3 — МЕХАНИЗМЫ ЖИВОГО МОМЕНТА
-
-Из `A3P1/P2/P3 SystemPrompt`.
-
-### 3.1 Вопрос эры
-> *Is this alive?* — not *Is this correct?*
-
-T5-гейт отвечает «correct». Вердикт автора отвечает «alive».  
-A3 вшивал alive **до** рендера.
-
-### 3.2 Moment as seed
-Не «girl in bedroom».  
-А «3am, she can't sleep, and the moon is doing something unfair to her skin».
-
-Момент несёт **время + причину + несправедливость мира к телу**.
-
-### 3.3 Four dimensions
-1. **Narrative** — что было / что будет (props, clothing state = history)  
-2. **Atmosphere** — color IS emotion (cold can beat warm)  
-3. **Gaze** — Unseen / Caught / Aware / Deliberate / Abandoned / Accidental…  
-4. **Render** — tags = what you SEE, not what you MEAN  
-
-### 3.4 Same five pre-writes
-Moment / Door / Umami / Palette / Gaze — и в A3.
-
-### 3.5 OC window
-A3 = OC + «рандомки»: персонаж как **живущий**, не как lock-list.  
-Канон важен, но момент важнее чеклиста рогов.
-
----
-
-# 4. ПОЧЕМУ В T5 ДЖУСА МЕНЬШЕ (диагноз, не обвинение)
-
-| A2/A3 давало | T5 сейчас часто даёт | Эффект |
-|---|---|---|
-| Visual thesis ≤10 слов | Длинный thesis-рассказ | удар размыт |
-| Door (тип момента) | Genre NICHE/VOLT/EXQ | жанр ≠ момент |
-| Gap / incomplete | Иногда mid, часто result | «уже позы» |
-| WOW check | Gate PASS | законно, но не жадно |
-| Umami one detail | Много equally-weighted tags | нечего вспомнить |
-| Spike 1/6 | HEAT/квоты ровные | нет пика |
-| HOT enough for tier | Тир добит claim-токеном | medical R+ |
-| «Is it alive?» | «Does it pass?» | разный бог |
-
-Composition Manual A–D починил **каркас** (поза/камера/анти-моно).  
-Не вернул **Gap + Umami + WOW + Spike** как обязательный ритуал слота.
-
----
-
-# 5. ЧТО НЕЛЬЗЯ ВОРОЧАТЬ ИЗ A2
-
-- Полный Core Engine на 200KB в чат каждый раз  
-- X-квоты 24% как в старых паках  
-- Проза-мишура «unfair to her skin» прямо в POS (T5.1 запретил)  
-- 10-step cognitive mode на каждый слот (убьёт темп)  
-- Подмену ARS системником A2  
-
-Нужны **компактные ритуалы**, встроенные в SOL/EARTH, не новый движок.
-
----
-
-# 6. ЧТО МОЖНО ВЕРНУТЬ (маппинг → следующие этапы)
-
-| Механизм A2/A3 | Куда в T5 | Этап Juice Manual |
-|---|---|---|
-| Moment + Door + Thesis≤10 + Gaze | Пре-слот / SOL story cards | **05 SOL** |
-| Gap / incomplete gesture | VOLT definition + pose law | **02 Genres** |
-| Umami one detail | Обязательное поле story/EARTH | **05 SOL** |
-| WOW check | Furnace human checklist | **05** + furnace |
-| Spike 1/6 | Caliber cannon / EXP policy | **03 EXP** + caliber |
-| HOT enough for tier | EXQUISITE + R+ packages | **02 Genres** |
-| Gaze taxonomy | VOLT/OC moon | **02 / 04** |
-| OC as living moment | Moon protocols | **04 Moon/OC** |
-| Theme CORE/EXTENDED/EDGE | SOL theme depth map | **05 SOL** |
-| Physics tension justified | VOLT + dresser process | **02** |
-
----
-
-# 7. ФОРМУЛА ДЖУСА (рабочая, одна строка)
-
-> **Живой момент (Door) + кинетический Gap + одна Umami-деталь + Gaze-контракт + удар в тир без медицинского claim — и слот обязан пройти мысленный WOW-stop.**
+> **Живой момент (Door) + кинетический Gap + одна Umami-деталь +
+> Gaze-контракт + удар в тир без медицинского claim — и слот обязан
+> пройти мысленный WOW-stop.**
 
 Если любого члена нет — слот может быть «правильным T5», но не A2-горячим.
 
 ---
 
-# 8. ПРИМЕРЫ ПЕРЕВОДА (A2-дух → T5 PROSE PLUS)
+# 2. КУДА УЕХАЛИ МЕХАНИЗМЫ A2/A3 В T5 (сверено с репо, 2026-12-01)
 
-### Было бы A2-мышление
-Moment: morning activate, shirt still from sleep mode  
-Door: UNSEEN  
-Thesis: circuits glow under borrowed shirt  
-Gaze: we shouldn't be in her kitchen  
-Umami: polymer forearm translucency  
-Gap: shirt off one shoulder, not fixed yet  
-
-### T5 POS (без поэзии, с джусом)
-```
-upper body, morning window light,
-1girl, android, polymer translucent forearms, soft blue circuit traces,
-oversized shirt slipped off one shoulder, mid-fix not started,
-looking at the kettle not at viewer,
-covered by shirt fabric, quiet kitchen counter sit,
-...
-```
-NL: `She sits on the counter in last-night's shirt. One shoulder is bare; she has not fixed it. Circuit light under the polymer skin answers the window.`
-
-Разница не в «android». В **Gap + Gaze + Umami + Door**.
+| Механизм A2/A3 | Куда уехал в T5 |
+|---|---|
+| Intent («HOT enough for tier, ecchi magazine quality») | **HEAT** в SOL (этап 05 §5) + **MODE** брифа (CLOCK/LAB/SURGERY/SPECIAL) |
+| Pre-header до тегов (Moment / Door / Visual Thesis ≤10 / Palette / Gaze) | pre-slot ritual + story cards SOL (этап 05 §8.1); Door-таксономия — этап 02 §7 |
+| The Gap (двойная правда, incomplete gesture) | **VOLT-контракт** (этап 02 §2: Gap обязателен); закон фазы H-12 (mid > aftershock > result); заявка — claim-строка Prose PLUS (raw-plus) |
+| WOW / TASTE checks | печь (human checklist FURNACE) + приёмник автора; машина = гейты, глаз = вердикт («метрика ≠ вердикт») |
+| Priority stack: physics (tension justified) | dresser-процесс + claimPhysics (В31 «коридор = физика в POS») |
+| Umami one detail | детали-слой (detailsGate В32: ≥2 фишечки-ФОРМЫ) + метки marks.json |
+| Density (25–35 focused tags — бюджет внимания) | токен-закон POS-бюджета (policy.json v1.8) + вольт-масса (Закон 24: ≥13 из 21) |
+| Creative spike ~1/6 | caliber cannon + **EXP-SPIKE** (этап 03) |
+| Gaze taxonomy (Unseen/Caught/…) | Gaze-контракт VOLT (этап 02) + Луна/OC (этап 04) |
+| OC as living moment | Луна/OC: момент канона, не анкета (этап 04) |
 
 ---
 
-# 9. СВЯЗЬ С «СТЕКЛЯННОЙ ПУШКОЙ»
+# 3. ЧТО НЕЛЬЗЯ ВОРОЧАТЬ ИЗ A2 (дисциплина)
 
-Пушка = Spike A2, доведённый до сознательного калибра.  
-A2: ~1/6 creative spike.  
-T5 предложение: 3–5 cannon/33 с одним стержнем.  
-
-Джус **всего батча** = не 33 пушки, а:
-- 60% CORE темы с Gap+Umami (A2 theme depth),  
-- 30% EXTENDED,  
-- 10% EDGE/spike,  
-- плюс жёсткий WOW на EDGE.
+Полный Core Engine 200KB в чат · X-квоты 24% · проза-мишура в POS (запрет
+T5.1, ныне Prose PLUS v3/В66 «каждое слово рисуется») · 10-step cognitive
+mode на каждый слот · подмена ARS системником A2. Нужны компактные
+ритуалы, встроенные в SOL/EARTH, — не новый движок.
 
 ---
 
-# 10. ОГЛАВЛЕНИЕ JUICE MANUAL (план этапов)
+# 4. ВЫВОД ЭТАПА 01
 
-| Этап | Файл | Содержание |
-|---|---|---|
-| **01** | этот | Археология A2/A3, диагноз, маппинг |
-| **02** | next | VOLT / NICHE / EXQUISITE — переработка под Gap/Umami/Hot |
-| **03** | | EXP — грамотный оверлей (тест ≠ свалка ≠ пушка) |
-| **04** | | Луна / OC-канон — момент канона, не анкета |
-| **05** | | SOL — распиновка темы, impact, CORE/EXT/EDGE, pre-slot |
+A2 давал джус **ритуалом до тегов** (Moment → Door → Thesis → Gaze → Umami
+→ Gap → WOW); A3 — *alive > correct*, color as emotion, OC as window. T5
+уже имеет гейты, dresser, composition A–D, PROSE PLUS, ARS — этапы 02–05
+этого мануала закрепляют джус-обязательства жанров, EXP, ЛУНЫ и SOL.
 
-Как с позами: **по одному документу**, без смешивания.
-
----
-
-# 11. ВЫВОД ЭТАПА 01
-
-A2 давал джус не «более грязными тегами», а **ритуалом до тегов**:  
-Moment → Door → Thesis → Gaze → Umami → Gap → WOW.
-
-A3 добавлял: *alive > correct*, color as emotion, OC as window into a moment.
-
-T5 уже имеет: гейты, dresser, composition A–D, PROSE PLUS, ARS.  
-Не хватает не полок — **обязательного пре-слота вкуса** и переопределения жанров так, чтобы VOLT требовал Gap, NICHE — umami мира, EXQUISITE — magazine-hot, EXP — spike/тест с правилами, Moon — OC-момент, SOL — карту удара темы.
-
-Следующий этап по команде: **02 — VOLT / NICHE / EXQUISITE**.
-
-— Cole / Grok · Juice Manual · Stage 01  
+— Cole / Grok · Juice Manual · Stage 01
 
 # THREAD 5 — JUICE MANUAL
 ## ЭТАП 02: VOLT / NICHE / EXQUISITE
 ### Жанр как обязательство удара · не как наклейка на слот
 
-**Статус:** внешний пакет Cole/Grok · 2026-11-06  
+**Статус:** внешний пакет Cole/Grok · 2026-11-06 · **канон v2 2026-12-01** (VOLT-контракт канонизирован, добавлены стыковки с машинами — §2.7)  
 **Вход:** Stage 01 (A2/A3 Gap, Umami, Door, WOW, Hot-for-tier)  
 **Связь T5:** LAWS жанры · TASTE · NICHE.md · composition A–D · caliber  
 **Цель:** переработать смысл трёх жанров так, чтобы слот **не мог** называться VOLT/NICHE/EXQ, не выполнив джус-обязательства.
@@ -281,7 +95,7 @@ T5 уже имеет: гейты, dresser, composition A–D, PROSE PLUS, ARS.
 
 ---
 
-# 2. VOLT — ПЛОТЬ И ТОК
+# 2. VOLT — КАНОН (v2, 2026-12-01)
 
 ### 2.1 Старое определение (рабочее, но дырявое)
 Камера-участник, тело в движении, взгляд-вектор, экспозиция тегом.
@@ -322,6 +136,47 @@ T5 уже имеет: гейты, dresser, composition A–D, PROSE PLUS, ARS.
 - Три claim-токена «на всякий»  
 - Камера в хвосте POS  
 - «Эротично» только словом erotic pose без веса/вещи  
+
+### 2.7 Стыковки VOLT — карта машин (2026-12-01)
+
+Контракту VOLT соответствуют живые машины; слот без стыковок не R+:
+
+- **voltRun (В45, WARN с T5-35)** — второй тег-ран R+-слота помимо claim:
+  ≥2 стемов одной группы и ≥3 суммарно (грудь форма+состояние ·
+  руки-что-ДЕЛАЮТ · бёдра/кожа), словарь `rating-techniques.json`
+  volt_run. Плоский рендер при чистых гейтах — родовая болезнь T5-34
+  (15 ложных R+ из 17).
+- **ratingMass (В51, FAIL с T5-35)** — R+-заявок в мейнах ≥14, PG-13 в
+  мейнах = 0; массу ЗАЯВЛЕННЫХ тиров держит этот гейт, voltCore меряет
+  жанровые метки.
+- **carrierTruth (В61, FAIL с T5-36)** — каждый R+ слот несёт ≥2
+  различных данбоору-носителя, из них ≥1 класса тела/прикрытия; SUPPORT
+  (wet/edge/lingerie) считается только вторым+. Портфель (В63, WARN с
+  T5-37): ≥4 разных каналов, доля топ-канала ≤60% — «мортал комбат одним
+  приёмом» запрещён.
+- **LAWS §24 / voltCore (FAIL с T5-30)** — вольт-масса (VOLT + EXQUISITE)
+  ≥13 из 21, ниша 5–8, бег жанра ≤3, кины ≤10.
+- **Коридор A|B (law_corridor_ab, raw-plus v3.1.0; В52/В53 two-carrier)** —
+  заявка R+ = два носителя-тега: **A — вещь/материал/состояние ткани**
+  (объект-прикрытие, CLAIM), **B — геометрия позы/камеры** (OPENER-регистры
+  и claim-строка); оба
+  доезжают данбоору-тегами, процесс-событие — только вторым носителем;
+  A без B — вещь без тела, B без A — витрина. Заявка = физика в POS,
+  не поле (В31; corridorAudit — R+ без коридора = FAIL с T5-25).
+  Буковка — канон машины В31 (claimPhysics: cover_a — прикрытие,
+  geometry_b — геометрия; tools/gates.py check_corridor). Словари
+  claimPhysics (cover_a/geometry_b) исторически
+  нумеруют половинки в обратном порядке — расхождение буквовки между
+  specs (raw-plus 3.1.0 ↔ gates claimPhysics) на примирение по LAWS §9;
+  носители те же два.
+- **rating-techniques arsenal_law (В63–В65)** — арсенал не приём (один
+  канал партию не тащит), литералистика (Brush → расчёски, Deep Cleavage
+  — буквальным тегом), комбо-реализация («надо шевелиться» — критерий
+  зрячий).
+- **ARS-модули** — SOL задаёт джус-ядро (HEAT, CORE/EXTENDED/EDGE,
+  поля Door/Thesis/Umami/Gaze в story cards), MERCURY конкретизирует
+  (`Mode: MECH/FORBIDDEN/CONTACT/PHASE/GAZE` в шапке), EARTH проверяет
+  чеклист §8 до POS, FURNACE спрашивает «жанр заслужен?».
 
 ---
 
