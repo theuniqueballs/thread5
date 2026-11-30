@@ -99,6 +99,8 @@ REQUIRED_GATES_KEYS = [
     "yStack",
     # эра 1.18.0 — уроки T5-29 (В39–В43)
     "voltCore", "exquisiteMain", "expHypothesis", "ratingTruth",
+    # эра 1.20.0 — В48 жёлть (вердикт T5-33; P0-находка NEG-аудита 2026-11-30: жил в gates.json без замка)
+    "skinCast",
     # эра 1.21.0 — урок T5-34 (В51)
     "ratingMass",
     # эра 1.23.0 — урок T5-34 (В55, ПЛАН 5.5 T6.2)
