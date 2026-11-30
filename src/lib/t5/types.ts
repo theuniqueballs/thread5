@@ -102,7 +102,7 @@ export const T5_DOCS: T5DocMeta[] = [
   { name: 'ARS-00', title: 'ОБЗОР СИСТЕМЫ', hint: 'карта ARS NOVEAU v2: планеты-сеансы конвейера', group: 'ars' },
   { name: 'ARS-01', title: '01 · SOL', hint: 'сеанс 1: ядро — идея, истории слотов, раскрытие темы', group: 'ars' },
   { name: 'ARS-02', title: '02 · MERCURY', hint: 'сеанс 2: спавн — каст, кости, дрессер', group: 'ars' },
-  { name: 'ARS-03', title: '03 · VENUS', hint: 'сеанс 3: корпус сцены — RAW+ теги', group: 'ars' },
+  { name: 'ARS-03', title: '03 · VENUS', hint: 'сеанс 3: корпус сцены — PROSE PLUS v3', group: 'ars' },
   { name: 'ARS-04', title: '04 · EARTH', hint: 'сеанс 4: сборка и полировка промптов', group: 'ars' },
   { name: 'ARS-05', title: '05 · FURNACE', hint: 'сеанс 5: ревью, негативы, блокнот ошибок', group: 'ars' },
 ];

@@ -82,3 +82,6 @@ mini-services-dist/
 scripts/
 __pycache__/
 *.dow-*.py
+
+# machine-first 2026-11-30: генеряемое (пересоздаётся скриптами)
+download/

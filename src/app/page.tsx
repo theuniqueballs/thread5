@@ -282,7 +282,7 @@ function BatchList({
               <>
                 Петля начинается в чате: ты даёшь тему — писец показывает контракт,
                 пишет батч <span className="font-mono text-t5-accent-bright/90">T5-01</span> — и он
-                появляется здесь. Формат — RAW+, мастер{' '}
+                появляется здесь. Формат — PROSE PLUS v3, мастер{' '}
                 <span className="font-mono text-zinc-400">specs/raw-plus.json</span>.
               </>
             )}

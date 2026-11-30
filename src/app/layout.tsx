@@ -22,7 +22,7 @@ const fontMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "THREAD 5 — прилавок",
   description:
-    "Прилавок Thread 5: батчи RAW+ для Tsubaki.2 Pro → Yodayo. Чат — двигатель, файлы — память, прилавок — посмотреть, скопировать POS/NEG, дать вердикт.",
+    "Прилавок Thread 5: батчи PROSE PLUS v3 для Tsubaki.2 Pro → Yodayo. Чат — двигатель, файлы — память, прилавок — посмотреть, скопировать POS/NEG, дать вердикт.",
   icons: {
     // локальный логотип: внешний CDN на иконке — лишняя зависимость и запрос
     icon: "/logo.svg",
