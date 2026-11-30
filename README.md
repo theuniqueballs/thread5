@@ -122,9 +122,14 @@ Batch-Prompt Conveyer Belt
   + `gate-registry.json` 1.11.0
   (реестр «гейт → код → тест → квитанция», 42 секции — 42-я specialCharter
   В62, тикеты #8/#9; 1.11.0 — `label`: человеческое название у каждой
-  секции — «carrierTruth данбоору-носители», тикет #10); `raw-plus.json` 3.0.0
+  секции — «carrierTruth данбоору-носители», тикет #10); `raw-plus.json` 3.1.0
   (PROSE PLUS + закон ТЕГ-ПОРЯДКА LAWS §20 + ЗАКОН ЯЗЫКА v3 / В66: каждое
-  слово POS рисуется — метафора-объект = ложный предмет, LAWS §31); `delivery-stats.json` 0.16.0
+  слово POS рисуется — метафора-объект = ложный предмет, LAWS §31;
+  v3.1.0 — DANBOORU-FIRST EVERYWHERE: law_neg_tags (NEG = только теги,
+  ноль негатива-прозы), law_y_pattern_normalized (Y-weave данбоoru-first),
+  law_dresser_tags, law_face_palette_tags, law_prose_budget (проза ≤ 30%
+  слота), law_corridor_ab (A = объект-прикрытие, B = геометрия позы/камеры
+  — канон В31)); `delivery-stats.json` 0.16.0
   (101 канал, волна 16); **`delivery-index.json` 1.4.0 — статус сдачи
   draft/ready/delivered/superseded + поле mode (CLOCK-дисциплина Коула §4),
   единственный вход окна/жребия/CI; SO-записи (mode SPECIAL) — страж
@@ -220,7 +225,7 @@ Batch-Prompt Conveyer Belt
 
 ## Законы кратко
 
-- Формат: **PROSE PLUS** (raw-plus.json 3.0.0: Danbooru-скелет в OPENER +
+- Формат: **PROSE PLUS** (raw-plus.json 3.1.0: Danbooru-скелет в OPENER +
   NL-ядро заявки строкой «— the X is the claim, Y-made»; ЗАКОН ЯЗЫКА v3
   / В66 — каждое слово рисуется: chest map → fabric stretched tight over
   the breasts, NL — present action, R+ — якорями, не эвфемизмами),
