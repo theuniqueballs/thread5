@@ -5,6 +5,8 @@
   - marks.json (И): 42 метки, рейтинг-нейтральность, kin_compat
   - races.json v2.7.0 (З): кин-оверхаул — clarifiers/gimmick/skin_type
   - raw-plus v2.3.0 (В): закон тег-порядка
+  - raw-plus v3.1.0: DANBOORU-FIRST EVERYWHERE (NEG/Y-weave/Dresser/FACE-PALETTE —
+    каноничные теги, проза ≤ 30% слота, коридор A|B — два носителя)
   - dresser v1.4.0 (Ж): закон пре-гардероба (кулдаун набора, ревизия 2026-11-23) + tools/pregarment.py
   - tools/testforge.py (А/Б/Г): ролл/чек/покрытие/сравнение
   - oc-candidates.json (Д): реестр кандидатов
@@ -181,12 +183,13 @@ class TestRacesZ(unittest.TestCase):
 
 
 class TestTagOrderV(unittest.TestCase):
-    """пункт В: закон тег-порядка в raw-plus v2.3.0 (жив в v3.0.0 —
-    Prose PLUS v3 меняет ЗАКОН ЯЗЫКА, не порядок регистров)."""
+    """пункт В: закон тег-порядка в raw-plus v2.3.0 (жив в v3.1.0 —
+    Prose PLUS v3 меняет ЯЗЫК и добавляет данбоoru-first законы,
+    порядок регистров не трогает)."""
 
     def test_section(self):
         d = load("raw-plus.json")
-        self.assertEqual(d["version"], "3.0.0")  # 3.0.0 — закон языка В66; tag_order жив
+        self.assertEqual(d["version"], "3.1.0")  # 3.1.0 — данбоoru-first везде (приказ автора 2026-12-01); tag_order жив
         self.assertIn("tag_order", d)
         self.assertIn("primary_registers", d["tag_order"])
         self.assertIn("secondary_registers", d["tag_order"])
@@ -199,6 +202,46 @@ class TestTagOrderV(unittest.TestCase):
         d = load("raw-plus.json")
         self.assertIn("кин-регистр", d["template"][0])
         self.assertIn("BT-XX", d["template"][0])
+
+
+class TestProsePlusV31(unittest.TestCase):
+    """v3.1.0 «DANBOORU-FIRST EVERYWHERE» (приказ автора 2026-12-01):
+    NEG/Y-weave/Dresser/FACE-PALETTE — каноничные данбоoru-теги,
+    проза ≤ 30% токенов слота, коридор A|B — двумя носителями-тегами."""
+
+    def setUp(self):
+        self.d = load("raw-plus.json")
+        self.pp = self.d["prose_plus"]
+
+    def test_version_and_born(self):
+        self.assertEqual(self.d["version"], "3.1.0")
+        self.assertIn("v3.1.0", self.d["born"])
+        self.assertIn("v3.1.0", self.pp["born"])
+
+    def test_new_laws_exist(self):
+        for key in ("law_neg_tags", "law_y_pattern_normalized", "law_dresser_tags",
+                    "law_face_palette_tags", "law_prose_budget", "law_corridor_ab"):
+            self.assertIn(key, self.pp, f"prose_plus без закона {key}")
+            self.assertIn("v3.1.0", self.pp[key], f"{key}: нет метки версии")
+
+    def test_neg_tags_danbooru_only(self):
+        law = self.pp["law_neg_tags"]
+        self.assertTrue("данбоoru" in law or "данбоору" in law or "NEG" in law,
+                        "law_neg_tags без данбоoru-маркера")
+        self.assertIn("ИСКЛЮЧАЕТ", law)  # NEG исключает теги, не описывает сцену
+        self.assertIn("clothed", law)   # антитег вместо негации-фразы
+
+    def test_corridor_ab_carriers(self):
+        law = self.pp["law_corridor_ab"]
+        self.assertIn("A|B", law)
+        self.assertIn("A-носитель", law)
+        self.assertIn("B-носитель", law)
+
+    def test_template_points_to_new_laws(self):
+        t = self.d["template"]
+        self.assertIn("law_corridor_ab", t[1])        # CLAIM: A|B носители тегами
+        self.assertIn("данбоoru-тегами", t[3])        # SCENE: фишечки-ФОРМЫ тегами
+        self.assertIn("law_face_palette_tags", t[4])  # PALETTE: канон-регистр
 
 
 class TestPregarmentJ(unittest.TestCase):
