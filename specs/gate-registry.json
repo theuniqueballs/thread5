@@ -1,7 +1,7 @@
 {
  "id": "gate-registry",
  "name": "Реестр гейтов: секция gates.json → реализация в gates.py → поле квитанции",
- "version": "1.11.0",
+ "version": "1.12.0",
  "born": "2026-11-21",
  "born_from": "Двойной аудит 2026-11-20 (внешний P0-05 «нет реестра gate → code → test»; живой прецедент: paletteSkin был объявлен в gates.json v1.16.0, но отсутствовал в обязательном списке валидатора — объявленный гейт ≠ работающий гейт). Реестр замыкает цепочку: валидатор сверяет каждую секцию gates.json с реализацией в tools/gates.py и полем в квитанции; test — прямой юнит-тест (null = долги перечислены явно, не спрятаны); end-to-end страховка всего конвейера — tests/python/test_gate_registry.py (золотой прогон T5-27 PASS 0F/2W + тамперы: изъятая hard-флора → FAIL, изъятое вплетение → FAIL). · 1.1.0 (2026-11-22, вердикт T5-29): пять секций урока В39–В43 (voltCore/raceCast v2.0/exquisiteMain/expHypothesis/ratingTruth) + закрыта дыра 1.17.0 (yStack жил в gates.json без строки реестра) · 1.2.0 (2026-11-27, вердикт T5-34): секция В51 ratingMass (R+-масса мейнов ≥ 14, PG-13 = 0, FAIL с T5-35) — 34 секции · 1.10.0 (2026-11-28, тикеты #8/#9): секция В62 specialCharter (устав SO-дорожки: жанр из словаря T5 + вербатим заказа, SO-22+) — 42 секции · 1.11.0 (2026-11-29, тикет #10): label — человеческое название у каждой секции (автор читает реестр/квитанции без шпаргалки: «carrierTruth данбоору-носители»); машинные поля не тронуты",
  "rules": {
@@ -377,6 +377,17 @@
    "test": "tests/python/test_t529_lessons.py",
    "owner": "FURNACE",
    "note": "В43 (вердикт T5-29 п.7 «отладка системы рейтинга»): модель состава rating_implied() — bareClaim/strapOnly/handHold/panels/offMarkers/rTokens из gates.json; ложный R+ бейдж = FAIL (наследие В33), R↔PG-13 дрейф = WARN; калибровка ground truth T5-29: 33/33 (совпали P04/P11/P18/P27, помечены 29); FAIL с T5-30"
+  },
+  {
+   "section": "skinCast",
+   "label": "палитра-не-жёлть-кожи",
+   "impl": [
+    "check_skin_cast"
+   ],
+   "receiptField": "skin_cast",
+   "test": "tests/python/test_rating_laws_author.py",
+   "owner": "MERCURY",
+   "note": "В48 (вердикт T5-33 «странная желтизна на лицах»): warm/tan-семейство кожи × тёплая палитра = WARN — жёлть-каст на лицах; v1.20.0; NEG-аудит 2026-11-30: найден вне тройного замка (REQUIRED/реестр молчали) — дыра P0-05 закрыта"
   },
   {
    "section": "ratingMass",

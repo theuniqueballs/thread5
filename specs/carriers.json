@@ -393,7 +393,7 @@
    {
     "id": "CR-W33",
     "name": "Rain-Plaster Back",
-    "carrier": "the soaked fabric plastered sheer along the spine line, the back reading through like a map it did not volunteer",
+    "carrier": "the soaked fabric plastered sheer along the spine line, back visible through sheer spine panel, see-through",
     "deg": "L",
     "note": null,
     "mat": null,
@@ -818,7 +818,7 @@
    {
     "id": "CR-A16",
     "name": "Undercurve Waterline",
-    "carrier": "the undercurve reading where the water meets it",
+    "carrier": "underboob curve at the waterline, wet cloth clinging",
     "deg": "M",
     "note": "нижняя дуга у воды",
     "mat": null,
@@ -874,7 +874,7 @@
    {
     "id": "CR-B04",
     "name": "Apex Contour",
-    "carrier": "the contour of her apex readable through the thick sweater",
+    "carrier": "nipple bump contour visible through the thick sweater",
     "deg": "M",
     "note": null,
     "mat": null,
@@ -1036,7 +1036,7 @@
    {
     "id": "CR-B22",
     "name": "Cup-Edge Ridge",
-    "carrier": "the bra's cup-edge ridge reading through the blouse",
+    "carrier": "bra cup edge visible through the blouse",
     "deg": "M",
     "note": "L-pair",
     "mat": null,
@@ -1045,7 +1045,7 @@
    {
     "id": "CR-B23",
     "name": "Strap Line Through Bodice",
-    "carrier": "the strap's line across her back readable through the tight bodice",
+    "carrier": "strap line across the back visible through the bodice",
     "deg": "L",
     "note": null,
     "mat": null,
@@ -1063,7 +1063,7 @@
    {
     "id": "CR-B25",
     "name": "Apex Leading The Lean",
-    "carrier": "the apex leading the whole lean into the turn",
+    "carrier": "chest leading the whole lean into the turn",
     "deg": "M",
     "note": "D-pair",
     "mat": null,
@@ -1081,7 +1081,7 @@
    {
     "id": "CR-B27",
     "name": "Apex Darkness Under Pale Suit",
-    "carrier": "the darkness of the apex under the pale one-piece, dry and defiant",
+    "carrier": "dark nipple shadow under the pale one-piece, dry",
     "deg": "H",
     "note": null,
     "mat": null,
@@ -1090,7 +1090,7 @@
    {
     "id": "CR-B28",
     "name": "Padding Defeated",
-    "carrier": "the swimsuit's thin padding defeated by the cold water's verdict",
+    "carrier": "swimsuit padding gone thin, cold water pulling the fabric tight",
     "deg": "H",
     "note": null,
     "mat": null,
@@ -1152,8 +1152,8 @@
    },
    {
     "id": "CR-B35",
-    "name": "Forearm Tendon-Cable Map",
-    "carrier": "the working forearm readable: tendons for the living part, thin cables for the chrome part",
+    "name": "Forearm Tendon Raise",
+    "carrier": "working forearm, tendons standing out, veins raised",
     "deg": "L",
     "note": null,
     "mat": null,
@@ -1207,7 +1207,7 @@
    {
     "id": "CR-B41",
     "name": "Knuckle-Flat Tension",
-    "carrier": "both palms pressed flat: the skin tension readable flat between the knuckles",
+    "carrier": "palms pressed flat, skin stretched taut between the knuckles",
     "deg": "L",
     "note": null,
     "mat": null,
@@ -1216,7 +1216,7 @@
    {
     "id": "CR-B52",
     "name": "Hip-Curve Tilt",
-    "carrier": "the hip's curve tilting its own read through the smooth skirt",
+    "carrier": "hip curve tilted against the smooth skirt, fabric pulled taut",
     "deg": "M",
     "note": "бедро читается наклоном, не плотностью",
     "mat": null,
@@ -1243,7 +1243,7 @@
    {
     "id": "CR-B55",
     "name": "Two-Ridge Read",
-    "carrier": "the two low ridges reading through the dry dark garment",
+    "carrier": "two rib ridges visible through the dark garment",
     "deg": "M",
     "note": "пара бугорков на сухом тёмном",
     "mat": null,
@@ -1270,7 +1270,7 @@
    {
     "id": "CR-B58",
     "name": "Wet-Suit Contour",
-    "carrier": "the wet suit drawing its own contour map of the body beneath",
+    "carrier": "wet suit clinging to the body beneath, every contour visible",
     "deg": "M",
     "note": "мокрая ткань рисует контур",
     "mat": null,
@@ -1287,7 +1287,7 @@
    },
    {
     "id": "CR-B60",
-    "name": "Spore-Map Skin",
+    "name": "Spore-Dotted Skin",
     "carrier": "the spore-freckles mapping a constellation across the shoulder",
     "deg": "L",
     "note": "споры — созвездие на плече",
@@ -1332,8 +1332,8 @@
    },
    {
     "id": "CR-B65",
-    "name": "Vein-Map Side",
-    "carrier": "the strain's dark vein-map climbing the side",
+    "name": "Strained Vein Side",
+    "carrier": "dark strained veins climbing the side of the waist",
     "deg": "H",
     "note": "тёмная карта прожилок по боку",
     "mat": null,
@@ -1424,8 +1424,8 @@
   "C": [
    {
     "id": "CR-C01",
-    "name": "Denim Claim",
-    "carrier": "the cheeks claiming the denim's whole back, pocket to pocket",
+    "name": "Denim Press",
+    "carrier": "denim pressed pocket to pocket",
     "deg": "H",
     "note": null,
     "mat": null,
@@ -1470,7 +1470,7 @@
    {
     "id": "CR-C06",
     "name": "Staircase Arithmetic",
-    "carrier": "the miniskirt's coverage arithmetic lost to the staircase behind her",
+    "carrier": "miniskirt hem failing to cover from the staircase below (upskirt)",
     "deg": "H",
     "note": "G-pair",
     "mat": null,
@@ -1714,8 +1714,8 @@
    },
    {
     "id": "CR-S13",
-    "name": "Goosebumps Field",
-    "carrier": "the goosebumps' field across the bare arms and chest at the locker room's cold",
+    "name": "Goosebump Spread",
+    "carrier": "goosebumps across the bare arms and chest at the locker room's cold",
     "deg": "L",
     "note": null,
     "mat": null,
@@ -1768,8 +1768,8 @@
    },
    {
     "id": "CR-S19",
-    "name": "Open-Back Field",
-    "carrier": "the bare back's whole field to the waist's start, the pendant hanging down it",
+    "name": "Open-Back Expanse",
+    "carrier": "whole bare back open to the waistline, the pendant hanging down it",
     "deg": "M",
     "note": null,
     "mat": null,
@@ -1960,7 +1960,7 @@
    {
     "id": "CR-E12",
     "name": "Last Button",
-    "carrier": "the blouse's last button doing all the work of the whole argument",
+    "carrier": "the last button holding the shirt shut, fabric pulling",
     "deg": "H",
     "note": null,
     "mat": null,
@@ -2077,7 +2077,7 @@
    {
     "id": "CR-E25",
     "name": "Cuff Lost Button",
-    "carrier": "one sleeve pushed up, the cuff's button gone, the forearm's claim",
+    "carrier": "one sleeve pushed up, cuff button gone, bare forearm out of the sleeve",
     "deg": "L",
     "note": null,
     "mat": null,
@@ -2203,7 +2203,7 @@
    {
     "id": "CR-E39",
     "name": "Collar Open To Sternum",
-    "carrier": "the collar open down to the sternum, the buttons holding their verdict",
+    "carrier": "the collar open down to the sternum, buttons straining, one button holding shut",
     "deg": "L",
     "note": null,
     "mat": null,
@@ -2439,7 +2439,7 @@
    {
     "id": "CR-L01",
     "name": "Band Through White Tee",
-    "carrier": "the bra's band reading through the tight white tee at the spine",
+    "carrier": "bra band visible through the tight white tee",
     "deg": "M",
     "note": null,
     "mat": null,
@@ -2529,7 +2529,7 @@
    {
     "id": "CR-L11",
     "name": "Borrowed Jacket Strain",
-    "carrier": "the borrowed jacket one size small across the back seam, the shoulders' argument",
+    "carrier": "the borrowed jacket one size small across the back seam, seam pulling across the shoulders",
     "deg": "L",
     "note": "mat: C",
     "mat": "C",
@@ -2538,7 +2538,7 @@
    {
     "id": "CR-L12",
     "name": "Shirt Over Suit",
-    "carrier": "the shirt open over the swimsuit, the suit's own claim beneath it",
+    "carrier": "the shirt open over the swimsuit, the swimsuit visible beneath",
     "deg": "M",
     "note": null,
     "mat": null,
@@ -2657,7 +2657,7 @@
    {
     "id": "CR-U01",
     "name": "Mid-Change",
-    "carrier": "one arm in the sleeve, the other out, the shirt's argument with the clock",
+    "carrier": "one arm in the sleeve, the other out, shirt caught mid-change",
     "deg": "H",
     "note": null,
     "mat": null,
@@ -2756,7 +2756,7 @@
    {
     "id": "CR-U12",
     "name": "Between-Dips",
-    "carrier": "the wet suit under the dry wrap at the pool's edge, both losing their arguments",
+    "carrier": "the wet suit under the dry wrap at the pool's edge, both straps slipped off the shoulders",
     "deg": "M",
     "note": null,
     "mat": null,
@@ -2765,7 +2765,7 @@
    {
     "id": "CR-U13",
     "name": "Hotel Robe",
-    "carrier": "the hotel robe at the breakfast bar's edge, the belt's loose arithmetic",
+    "carrier": "the hotel robe at the breakfast bar's edge, belt loosely cinched, one notch open",
     "deg": "M",
     "note": null,
     "mat": null,
@@ -2929,7 +2929,7 @@
    {
     "id": "CR-F06",
     "name": "Tide-Pool Squat",
-    "carrier": "the squat over the tide pool, the shorts' whole claim",
+    "carrier": "the squat over the tide pool, shorts riding up the thigh",
     "deg": "H",
     "note": null,
     "mat": null,
@@ -2965,7 +2965,7 @@
    {
     "id": "CR-F10",
     "name": "Pigeon Pose",
-    "carrier": "the pigeon pose's deep hip opening, the leggings' full map",
+    "carrier": "the pigeon pose's deep hip opening, leggings showing the full crotch seam line",
     "deg": "M",
     "note": "mat: C",
     "mat": "C",
@@ -2992,7 +2992,7 @@
    {
     "id": "CR-F13",
     "name": "Dash Slouch",
-    "carrier": "the passenger slouch, knees on the dash, the skirt's last argument",
+    "carrier": "the passenger slouch, knees on the dash, skirt hem stretched over the thighs",
     "deg": "M",
     "note": null,
     "mat": null,
@@ -3120,7 +3120,7 @@
    {
     "id": "CR-D10",
     "name": "Jump-Rope Double Beat",
-    "carrier": "the jump-rope's double beat, the sports bra's losing arithmetic",
+    "carrier": "the jump-rope's double beat, sports bra losing the hold, chest straining the band",
     "deg": "H",
     "note": "mat: C",
     "mat": "C",
@@ -3192,7 +3192,7 @@
    {
     "id": "CR-D18",
     "name": "Spin Flare",
-    "carrier": "the spin's flare lifting the skirt's whole bell at the apex",
+    "carrier": "skirt bell lifted at the top of the swing",
     "deg": "M",
     "note": "E-pair",
     "mat": null,
@@ -3255,7 +3255,7 @@
    {
     "id": "CR-D25",
     "name": "Trampoline Amplitude",
-    "carrier": "the trampoline's full amplitude claiming the crop top's whole argument",
+    "carrier": "bounce pulling the crop top up, midriff bared",
     "deg": "H",
     "note": "mat: C",
     "mat": "C",
@@ -3264,7 +3264,7 @@
    {
     "id": "CR-D26",
     "name": "Swing Apex",
-    "carrier": "the swing's apex and drop at the chain's turn, the skirt's physics honest",
+    "carrier": "the swing's top arc and drop at the chain's turn, the skirt's physics honest",
     "deg": "M",
     "note": null,
     "mat": null,
@@ -3273,7 +3273,7 @@
    {
     "id": "CR-D27",
     "name": "Cheer Herkie",
-    "carrier": "the herkie's jump, the top's claim and the skirt's flare one event",
+    "carrier": "the herkie's jump, the top pulled up and the skirt flaring in one jump",
     "deg": "H",
     "note": "mat: C",
     "mat": "C",
@@ -3626,7 +3626,7 @@
    {
     "id": "CR-M02",
     "name": "Crossbody Ride",
-    "carrier": "the crossbody bag's strap riding the apex at every step's bounce",
+    "carrier": "the crossbody bag's strap riding the highest point of the bust at each step",
     "deg": "M",
     "note": null,
     "mat": null,
@@ -3662,7 +3662,7 @@
    {
     "id": "CR-M06",
     "name": "Guitar Body",
-    "carrier": "the guitar's waist against hers, the strap's diagonal claim",
+    "carrier": "the guitar's waist against hers, the bag strap crossing diagonally",
     "deg": "L",
     "note": null,
     "mat": null,
@@ -3707,7 +3707,7 @@
    {
     "id": "CR-M11",
     "name": "Dog's Paws",
-    "carrier": "the big dog's paws landing at her chest's full claim, her laugh one octave up",
+    "carrier": "the big dog's paws landing square on her chest, her laugh one octave up",
     "deg": "L",
     "note": "witness-creature, humor register",
     "mat": null,
@@ -3716,7 +3716,7 @@
    {
     "id": "CR-M12",
     "name": "Backpack Chest Strap",
-    "carrier": "the backpack's chest strap's double claim at the trail's steepest pitch",
+    "carrier": "backpack chest strap pulling across both sides at the trail's steepest pitch",
     "deg": "M",
     "note": "mat: C",
     "mat": "C",
@@ -3752,7 +3752,7 @@
    {
     "id": "CR-M16",
     "name": "Measuring Tape",
-    "carrier": "the measuring tape's overlap at the bust line, the atelier's own arithmetic",
+    "carrier": "the measuring tape's seam overlap at the bust line, pins marking the fit",
     "deg": "M",
     "note": "mat: A — the atelier sacrament",
     "mat": "A",
@@ -3862,7 +3862,7 @@
    {
     "id": "CR-I06",
     "name": "Bikini Pale Borders",
-    "carrier": "the bikini's pale borders against the sunned skin, the summer's ledger",
+    "carrier": "the bikini's pale borders against the sun-tanned skin, tan lines showing",
     "deg": "M",
     "note": "mat: C",
     "mat": "C",
@@ -4035,7 +4035,7 @@
    {
     "id": "CR-G01",
     "name": "Low Third",
-    "carrier": "the low angle filling the lower third with the seat's claim",
+    "carrier": "the low angle filling the lower third with the seat edge",
     "deg": "M",
     "note": null,
     "mat": null,
@@ -4089,7 +4089,7 @@
    {
     "id": "CR-G07",
     "name": "Hip-Height Doorframe",
-    "carrier": "the hip-height frame through the door's gap, everything else cropped out of the argument",
+    "carrier": "the hip-height frame through the door's gap, everything else cropped out of frame",
     "deg": "M",
     "note": null,
     "mat": null,
@@ -4107,7 +4107,7 @@
    {
     "id": "CR-G09",
     "name": "Elevator Brass",
-    "carrier": "the reflection's double in the elevator's brass, front and back one claim",
+    "carrier": "the reflection's double in the elevator's brass, front and back one contact",
     "deg": "M",
     "note": null,
     "mat": null,
@@ -4134,7 +4134,7 @@
    {
     "id": "CR-G12",
     "name": "Measuring Wall",
-    "carrier": "the full-length against the atelier's measuring wall, the tape's verdict pending",
+    "carrier": "the full-length against the atelier's measuring wall, tape slack around the waist",
     "deg": "L",
     "note": "M16-pair",
     "mat": null,
@@ -4208,7 +4208,7 @@
    {
     "id": "CR-H06",
     "name": "Ear-Tips Burning",
-    "carrier": "the ears' tips burning their verdict at the compliment's landing",
+    "carrier": "ear tips flushed red, ears pinned back",
     "deg": "L",
     "note": "mat: C",
     "mat": "C",
@@ -4244,7 +4244,7 @@
    {
     "id": "CR-H10",
     "name": "Pupil Widen",
-    "carrier": "the pupils' widen at her own reflection's argument",
+    "carrier": "pupils wide at her own reflection, eyes locked on the mirror",
     "deg": "L",
     "note": null,
     "mat": null,

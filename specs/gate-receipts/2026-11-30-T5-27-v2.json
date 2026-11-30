@@ -1,0 +1,729 @@
+{
+ "tool": "tools/gates.py (specs/gates.json v1.33.0)",
+ "batch": "batches/T5-27.md",
+ "sha256": "aac2d6479d63892e7761f0f7480c2ec0545bd88ad0d5377fd94e2f13de9b3f05",
+ "utc": "2026-11-30T19:56:50+00:00",
+ "verdict": "PASS",
+ "slots": 33,
+ "fails": [],
+ "warns": [
+  {
+   "slot": "BATCH",
+   "gate": "channel-quota",
+   "msg": "candidate-каналы использованы 10× (P01,P02,P03,P04,P05,P06,P07,P08,P09,P10) > 2 — WARN волны 2, эскалация по KPI"
+  },
+  {
+   "slot": "BATCH",
+   "gate": "cross-copypaste",
+   "msg": "12 общих 6-грамм с предыдущими партиями (T5-26.md) — межбатчевый копипаст (аудит 2026-10-31, F6); детально в квитанции"
+  }
+ ],
+ "slot_table": [
+  {
+   "id": "P01",
+   "slug": "vae-shelf-cage-seduce",
+   "genre": "EXQUISITE",
+   "rating": "R+",
+   "channel": "shelf-cage-lean",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 24,
+   "posWords": 286
+  },
+  {
+   "id": "P02",
+   "slug": "lucy-afterglow-window",
+   "genre": "EXQUISITE",
+   "rating": "R+",
+   "channel": "afterglow-window-fog",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 22,
+   "posWords": 286
+  },
+  {
+   "id": "P03",
+   "slug": "ana-coolant-bath-rise",
+   "genre": "EXQUISITE",
+   "rating": "R+",
+   "channel": "coolant-bath-rise",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 26,
+   "posWords": 290
+  },
+  {
+   "id": "P04",
+   "slug": "rabbit-corner-turn",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "cornered-wall-turn",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 17,
+   "posWords": 287
+  },
+  {
+   "id": "P05",
+   "slug": "serpent-mid-molt",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "mid-molt-freeze",
+   "channelStatus": "candidate",
+   "corridor": "A+B",
+   "claimToken": 22,
+   "posWords": 294
+  },
+  {
+   "id": "P06",
+   "slug": "sheep-fleece-shake",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "fleece-shake-arc",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 22,
+   "posWords": 283
+  },
+  {
+   "id": "P07",
+   "slug": "elf-preserve-vitrine",
+   "genre": "NICHE",
+   "rating": "R+",
+   "channel": "preserve-glass-watch",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 26,
+   "posWords": 299
+  },
+  {
+   "id": "P08",
+   "slug": "succubus-cover-grip",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "cover-grip-closeup",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 26,
+   "posWords": 270
+  },
+  {
+   "id": "P09",
+   "slug": "inkslime-water-column",
+   "genre": "NICHE",
+   "rating": "R+",
+   "channel": "water-column-watch",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 26,
+   "posWords": 301
+  },
+  {
+   "id": "P10",
+   "slug": "raccoon-hoard-swallow",
+   "genre": "VOLT",
+   "rating": "R+",
+   "channel": "hoard-mouth-swallow",
+   "channelStatus": "candidate",
+   "corridor": "A",
+   "claimToken": 21,
+   "posWords": 287
+  },
+  {
+   "id": "P11",
+   "slug": "dullahan-head-in-lap",
+   "genre": "NICHE",
+   "rating": "R",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 272
+  },
+  {
+   "id": "P12",
+   "slug": "nephilim-tide-verdict",
+   "genre": "NICHE",
+   "rating": "R",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 263
+  },
+  {
+   "id": "P13",
+   "slug": "golem-belt-maintenance",
+   "genre": "NICHE",
+   "rating": "R",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 256
+  },
+  {
+   "id": "P14",
+   "slug": "netmender-straight-needle",
+   "genre": "NICHE",
+   "rating": "R",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 268
+  },
+  {
+   "id": "P15",
+   "slug": "hedgehog-soft-landing",
+   "genre": "NICHE",
+   "rating": "R",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 285
+  },
+  {
+   "id": "P16",
+   "slug": "cat-bench-lounging",
+   "genre": "VOLT",
+   "rating": "R",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 286
+  },
+  {
+   "id": "P17",
+   "slug": "trapcam-quiet-feed",
+   "genre": "NICHE",
+   "rating": "R",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 233
+  },
+  {
+   "id": "P18",
+   "slug": "beacon-scarf-wrestle",
+   "genre": "VOLT",
+   "rating": "R",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 241
+  },
+  {
+   "id": "P19",
+   "slug": "burrow-slot-elbow",
+   "genre": "NICHE",
+   "rating": "R",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 210
+  },
+  {
+   "id": "P20",
+   "slug": "meadow-fence-two-laws",
+   "genre": "NICHE",
+   "rating": "R",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 265
+  },
+  {
+   "id": "P21",
+   "slug": "ledge-silk-half-knot",
+   "genre": "VOLT",
+   "rating": "R",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 256
+  },
+  {
+   "id": "P22",
+   "slug": "decoy-offer-posture",
+   "genre": "VOLT",
+   "rating": "R",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 247
+  },
+  {
+   "id": "P23",
+   "slug": "summer-watch-bottle",
+   "genre": "NICHE",
+   "rating": "PG-13",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 241
+  },
+  {
+   "id": "P24",
+   "slug": "dream-catalogue-letter",
+   "genre": "NICHE",
+   "rating": "PG-13",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "",
+   "claimToken": "—",
+   "posWords": 227
+  },
+  {
+   "id": "P25",
+   "slug": "pangolin-armor-unfurl",
+   "genre": "EXP",
+   "rating": "R+",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "A",
+   "claimToken": 22,
+   "posWords": 301
+  },
+  {
+   "id": "P26",
+   "slug": "chinchilla-dust-wallow",
+   "genre": "EXP",
+   "rating": "R+",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "A",
+   "claimToken": 19,
+   "posWords": 288
+  },
+  {
+   "id": "P27",
+   "slug": "ermine-half-shed-stretch",
+   "genre": "EXP",
+   "rating": "R+",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "A",
+   "claimToken": 25,
+   "posWords": 315
+  },
+  {
+   "id": "P28",
+   "slug": "magpie-shiny-offering",
+   "genre": "EXP",
+   "rating": "R+",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "A",
+   "claimToken": 28,
+   "posWords": 290
+  },
+  {
+   "id": "P29",
+   "slug": "lynx-low-track-listen",
+   "genre": "EXP",
+   "rating": "R+",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "A",
+   "claimToken": 24,
+   "posWords": 311
+  },
+  {
+   "id": "P30",
+   "slug": "mantis-prayer-stillness",
+   "genre": "EXP",
+   "rating": "R+",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "A",
+   "claimToken": 22,
+   "posWords": 299
+  },
+  {
+   "id": "P31",
+   "slug": "axolotl-new-hand",
+   "genre": "EXP",
+   "rating": "R+",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "A",
+   "claimToken": 24,
+   "posWords": 289
+  },
+  {
+   "id": "P32",
+   "slug": "fortunecat-beckon-balance",
+   "genre": "EXP",
+   "rating": "R+",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "A",
+   "claimToken": 26,
+   "posWords": 327
+  },
+  {
+   "id": "P33",
+   "slug": "banshee-note-intake",
+   "genre": "EXP",
+   "rating": "R+",
+   "channel": "",
+   "channelStatus": "",
+   "corridor": "A",
+   "claimToken": 23,
+   "posWords": 317
+  }
+ ],
+ "crossBatchShared": [
+  {
+   "gram": "behind the viewer both palms flat",
+   "slotsHere": [
+    "P01"
+   ],
+   "sourceBatch": "T5-26.md",
+   "slotsThere": [
+    "P03"
+   ]
+  },
+  {
+   "gram": "the viewer both palms flat on",
+   "slotsHere": [
+    "P01"
+   ],
+   "sourceBatch": "T5-26.md",
+   "slotsThere": [
+    "P03"
+   ]
+  },
+  {
+   "gram": "viewer both palms flat on the",
+   "slotsHere": [
+    "P01"
+   ],
+   "sourceBatch": "T5-26.md",
+   "slotsThere": [
+    "P03"
+   ]
+  },
+  {
+   "gram": "at the temples her colors the",
+   "slotsHere": [
+    "P01"
+   ],
+   "sourceBatch": "T5-26.md",
+   "slotsThere": [
+    "P29"
+   ]
+  },
+  {
+   "gram": "both palms flat on the pane",
+   "slotsHere": [
+    "P02"
+   ],
+   "sourceBatch": "T5-26.md",
+   "slotsThere": [
+    "P03"
+   ]
+  },
+  {
+   "gram": "palms flat on the pane breath",
+   "slotsHere": [
+    "P02"
+   ],
+   "sourceBatch": "T5-26.md",
+   "slotsThere": [
+    "P03"
+   ]
+  },
+  {
+   "gram": "fog white at the breath circle",
+   "slotsHere": [
+    "P02"
+   ],
+   "sourceBatch": "T5-26.md",
+   "slotsThere": [
+    "P03"
+   ]
+  },
+  {
+   "gram": "white at the breath circle her",
+   "slotsHere": [
+    "P02"
+   ],
+   "sourceBatch": "T5-26.md",
+   "slotsThere": [
+    "P03"
+   ]
+  },
+  {
+   "gram": "at the breath circle her colors",
+   "slotsHere": [
+    "P02"
+   ],
+   "sourceBatch": "T5-26.md",
+   "slotsThere": [
+    "P03"
+   ]
+  },
+  {
+   "gram": "the breath circle her colors the",
+   "slotsHere": [
+    "P02"
+   ],
+   "sourceBatch": "T5-26.md",
+   "slotsThere": [
+    "P03"
+   ]
+  },
+  {
+   "gram": "at the ear her colors the",
+   "slotsHere": [
+    "P12"
+   ],
+   "sourceBatch": "T5-26.md",
+   "slotsThere": [
+    "P31"
+   ]
+  },
+  {
+   "gram": "reading her breast shape at the",
+   "slotsHere": [
+    "P27"
+   ],
+   "sourceBatch": "T5-26.md",
+   "slotsThere": [
+    "P06"
+   ]
+  }
+ ],
+ "crossBatchCanonExempt": [],
+ "copypasteCanonExempt": [],
+ "movesDeclared": null,
+ "storyCards": true,
+ "k1_sense": {
+  "mode": "silent",
+  "cards": 0,
+  "with_k1": 0,
+  "without": []
+ },
+ "fact_label": {
+  "label_R+": 19,
+  "fact_R+": 19
+ },
+ "claim_physics": {
+  "self_certified_Rplus": 0
+ },
+ "y_cards": {
+  "used": [
+   "Y443",
+   "Y351",
+   "Y486",
+   "Y45",
+   "Y1",
+   "Y258",
+   "Y265",
+   "Y8",
+   "Y333",
+   "Y427",
+   "Y261",
+   "Y243",
+   "Y15",
+   "Y353",
+   "Y460",
+   "Y3",
+   "Y301",
+   "Y306",
+   "Y305",
+   "Y245",
+   "Y352",
+   "Y71",
+   "Y99",
+   "Y404",
+   "Y522",
+   "Y523",
+   "Y524",
+   "Y525",
+   "Y526",
+   "Y527",
+   "Y528",
+   "Y529",
+   "Y530"
+  ],
+  "rplus_without_card": 0,
+  "pattern_misses": 0,
+  "duplicates": 0
+ },
+ "y_stack": {
+  "checked": 0,
+  "stacked": 0,
+  "choked": 0,
+  "canon_without_codes": 0,
+  "geometry_only": 0
+ },
+ "combo_pose": {
+  "composite_used": 29,
+  "without_card": 0,
+  "card_mismatch": 0
+ },
+ "y_stamp": {
+  "mode": "FAIL",
+  "with_card": 33,
+  "weaved": 33,
+  "no_weave": 0,
+  "mismatch": 0,
+  "banned": 0,
+  "empty_class_rplus": 0,
+  "not_executed": 0,
+  "window_hits": 0,
+  "corridor_warn": 0,
+  "legacy_used": 0,
+  "legacy_material": 0,
+  "legacy_verbatim": 0,
+  "legacy_skeleton_miss": 0
+ },
+ "buffs": {
+  "concept_flagged": 0,
+  "neg_dress_guards": 0
+ },
+ "palette_skin": {
+  "token_bleed": 0,
+  "retro": false
+ },
+ "skin_cast": {
+  "caught": 0,
+  "retro": false
+ },
+ "race_cast": {
+  "kin": 12,
+  "human": 9,
+  "window": [
+   12,
+   14
+  ],
+  "policy": "v1.8"
+ },
+ "volt_core": {
+  "mains": null,
+  "volt": null,
+  "niche": null,
+  "max_run": null,
+  "retro": false
+ },
+ "exquisite_main": {
+  "mains": null,
+  "exquisite": null,
+  "retro": false
+ },
+ "exp_hypothesis": {
+  "cells": null,
+  "with_h": null,
+  "without": null,
+  "hyps_used": null,
+  "retro": false
+ },
+ "rating_truth": {
+  "checked": null,
+  "implied_rplus": null,
+  "false_rplus": null,
+  "soft_drift": null,
+  "retro": false
+ },
+ "rating_mass": {
+  "mains": null,
+  "rplus": null,
+  "r": null,
+  "pg13": null,
+  "retro": false
+ },
+ "neg_canon_guard": {
+  "mode": "silent",
+  "oc_slots": 0,
+  "canon_hits": 0,
+  "special": false,
+  "guest": null,
+  "invariant_hits": 0,
+  "retro": false
+ },
+ "special_charter": {
+  "mode": "silent",
+  "so_no": null,
+  "slots": 0,
+  "genre_violations": [],
+  "verbatim_ok": null,
+  "retro": false
+ },
+ "volt_run": {
+  "mode": "silent",
+  "rplus_mains": 0,
+  "with_run": 0,
+  "thin": 0,
+  "groups": {},
+  "retro": false
+ },
+ "theme_echo": {
+  "mode": "silent",
+  "brief": null,
+  "dict_size": 0,
+  "mains": 0,
+  "with_echo": 0,
+  "share": null,
+  "retro": false
+ },
+ "claim_fact": {
+  "mode": "silent",
+  "rplus_slots": 0,
+  "passing": 0,
+  "caught": [],
+  "reasons": {},
+  "retro": false
+ },
+ "nude_truth": {
+  "mode": "silent",
+  "rplus_slots": 0,
+  "passing": 0,
+  "no_nude_state": [],
+  "poetic_only": 0,
+  "collisions": 0,
+  "retro": false
+ },
+ "carrier_truth": {
+  "mode": "silent",
+  "rplus_slots": 0,
+  "passing": 0,
+  "thin": [],
+  "dialect_only": 0,
+  "neg_killed": 0,
+  "retro": false
+ },
+ "complexity_budget": {
+  "active": 28,
+  "total": 44,
+  "pending": [
+   "raceCast·T5-30",
+   "paletteSkin·T5-28",
+   "yStack·T5-29",
+   "voltCore·T5-30",
+   "exquisiteMain·T5-30",
+   "expHypothesis·T5-30",
+   "ratingTruth·T5-30",
+   "skinCast·T5-34",
+   "ratingMass·T5-35",
+   "negCanonGuard·T5-35",
+   "voltRun·T5-35",
+   "themeEcho·T5-35",
+   "k1Sense·T5-35",
+   "claimFact·T5-35",
+   "nudeTruth·T5-37",
+   "carrierTruth·T5-36"
+  ]
+ }
+}

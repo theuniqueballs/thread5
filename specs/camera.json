@@ -1,7 +1,7 @@
 {
  "id": "camera",
  "name": "CAMERA-FIRST — камера как половина работы",
- "version": "1.28.0",
+ "version": "1.29.0",
  "born": "2026-11-03, вердикт-директива автора на язык T5-11: «разнообразие поз сильно мнимое и на саму позу очень воздействует камера... именно положение где ты камеру ставишь - сильно влияет на конечный результат... по ракурсам тоже понятно, хотелось бы и поближе и подальше и на личико может быть как-нибудь или что-то околопортретное... Просто в Вольте поза делает половину работы, а не твои вот эти соски через ткань»",
  "law": "КАМЕРА-ПЕРВАЯ (вердикт 2026-11-03) + ревизия 2026-11-05 (вердикт автора чатом): «всё чё он говорит тру инфа, камера - одно из важных частей композиции. если посмотришь официальный гайд по тсубаки 2, там так и написано» → §13.0 LAWS: камерный кластер (D+A+F) — первые 10–20 токенов POS (Cole-B9 принят, кадровая строка у face-блока отменена); дисциплина дистанций D1–D8 «ближе/дальше» (ковбой — признанный доминант рендера, кап снят); dutch A09 ≤10%/батч — закон («закон!»); Combo:/Package: в теле слота с T5-13 («yes»); A/B insert→payoff 1–2 пары/батч («наверное да», пробно). (1.24.0, 2026-11-29, грязный аудит Доу по приказу автора «зыришь все Y на предмет R+, переделываешь»: 31 карта класса «—» с скрытым эротическим маркером в паттерне получили честный класс - LINGERIE ×25 (бельё-заявка R-этажа, подъём импакт-ракурсом по канону автора) и GRAN ×6 (грань-геометрия R+: between-knees/underboob/sideboob); PG-скелеты (384) остались «—» честно - заявки в них нет и не придумываем (В33). Данбоoru-носителей в паттернах: 5/559 - колода говорит приватным диалектом, рендерер не слышит (корень В61, чинится данбоoru-first сборкой). Джага: тело-в-событии 270/559 (48%). Тест-замок test_dirty_audit ×6.)",
  "distance_ladder": {
@@ -542,12 +542,12 @@
  },
  "y_cards": {
   "born": "2026-11-13, применён аплоад автора «T5-YODAYO-RATING-REPAIR-MERGED» (Cole/Grok §2.4)",
-  "law": "Y-карты — ПАТТЕРНЫ сборки высокотирного слота (копировать паттерн, не эссе): экспозиция × поза × POV × положение камеры × профайлинг. Отличие от клеток X: X — константы комбо-тестов (⚗, вердикт решает), Y — рабочие шаблоны мейнов/VOLT/ОС. Exposure-классы: COVER | PROCESS | LINGERIE | CLOTHED-TIGHT | SHEER; SHEER сам по себе слаб на площадке. Коридор обязателен: без A/B слот собирается как честный R. (1.9.0: Y9 — продолжение серии по приказу автора «Y1-Y8, продолжение»; процесс-паттерн, честный R-совместим — без тир-токена заявка читается процессом.) (1.11.0: Y10–Y18 — продолжение серии по повторному приказу автора; физические якоря В27 вшиты в паттерн после провала Y1–Y9 на T5-22.) (1.12.0, вердикт T5-23: Y1–Y9 REBUILT по В27, Y10–Y18 HIGH, Y-комбо легальны в мейнах и ОС-темах.) (1.13.0, поручение автора 2026-11-16 «Y-позы вместо поз и положений камеры»): Y-СБОРКА (Y-first) — слот собирается ОТ КАРТЫ, см. y_assembly. (1.14.0, заказ автора 2026-11-17 «батч SEDUCTION: 9 слотов EXP — в каждом одна новая Y для R+»): Y19–Y27 — продолжение серии для EXP T5-24; Y28–Y36 — карты Y-first для R+ мейнов и ОС-тем того же батча (гейт yCard: каждый R+ слот несёт карту); все новые — В27-физика в паттерне, окно Y-карт 3 батча. (1.15.0, акт 1 2026-11-17): все составные позы poses.json получили карты-обёртки (поля combo+card на позе, built_from на карте); карта с «В27 ПУСТО» не выходит в R+ до пересборки печью — честная метка вместо фиктивного тира. ЗАНЯТОСТЬ РУК (пересмотр 2026-11-21, вердикт T5-28 P04: «лицом к зрителю, руки прижаты к стене за ней — пересмотреть эту хуйню с занятостью рук»): контакт рук с поверхностью обязан нести ОРИЕНТАЦИОННЫЙ ЯКОРЬ — ЧТО камера видит относительно поверхности, позитивной геометрией в POS-опенере («profile at the wall» / «back to the wall, chest to the lens» / «toward the viewer, palms on the near edge»). (1) Тело к поверхности + камера на лицо = якорь «камера сбоку от контакта, профиль у поверхности» — иначе рендерер чинит конфликт фокус-разворотом: лицо к зрителю, ладони остаются на стене ЗА СПИНОЙ (физический абсурд, живой случай Y237+CAM02 в P04). (2) Опора ладонями ПОЗАДИ корпуса = якорь «торс/грудь к камере, руки ПО БОКАМ корпуса видимы» — руки за спиной у вертикальной поверхности запрещены, если корпус не повёрнут к ней спиной. (3) NEG «facing away» НЕ заменяет якорь: негатив не рисует геометрию, позитивная строка обязана. POV компоненты контактных карт несут якорь (v1.19.0: Y237, Y351, Y208, Y149 — профиль у поверхности; Y82, Y14, Y37, Y63, Y127, Y203, Y217, Y268, Y480 — торс к камере, руки по бокам). (1.21.0, 2026-11-27, заказ автора чатом «разгреби оракла, добавь комбо, сопоставь с одеждой»: волна носитель-комбо Y539–Y554 — 16 карт из CARRIER_LIBRARY (specs/carriers.json, 462 носителя, синк эччи-оракула), каждая = 2 вербатим-носителя разных классов × камера × коридор; все 14 классов носителей покрыты; волна НЕ юри — парный реестр Y531–Y538 не расширяется (В49); LAB до первого рендера, тир решает вердикт; носитель×одежда стак — dresser.json y_stack.carrier_matrix.) (1.22.0, 2026-11-27, заказ автора «возьми и их тоже… берёшь старые 512 Y, разбираешь их на составляющие… вписываешь в то, что уже есть»: РАЗБОР СТАРЫХ 512 Y — combo-блок во все старые карты: носители (CARRIER_LIBRARY по класс-синонимам), мех-группы, камерный кластер, дистанция, покрытие-в-позе easy/strained/hard, теги комбо-книги (закрытый словарь 48), core/rare, полки closet (закон yStack), сок-строка ≤200, протокольный вердикт коридора — R+ легален 85 · честный R 94 · скелет 333; те же карты, реестр не расширялся. + волна «грань-X» Y555–Y559: 5 карт сомнительных поз на грани X при полной одетости — прикрытие привязано к вещи (вес складки/лег-лайн/подол-пятки/принт-натяжение), закон crotchFocus, LAB до вердикта T5-34, НЕ юри (В49).) (1.23.0, вердикт T5-34 В52 «старые Y = материал не слот»: ERA-СПЛИТ — все карты несут поле era: legacy (Y1–Y512, старая концепция) — клеймо 1:1 отменено, карта отдаёт скелет (позу/мех-группы/камерный кластер), джус пишется заново (В53: геометрия позы + состояние вещи), гейт yStamp eraGuard ловит вербатим legacy под R+; modern (Y513+) — вплетение 1:1 обязательно, как было (В34/В35). Перелейка legacy→modern — пересборкой карты в v2-концепцию: tools/stamp_era.py --modern Y-id, реестр не растёт (диета 5.3). ПЛАН 5.5 T3.1/T3.2.) (1.24.0, 2026-11-29, грязный аудит Доу по приказу автора «зыришь все Y на предмет R+, переделываешь»: 31 карта класса «—» с скрытым эротическим маркером в паттерне получили честный класс - LINGERIE ×25 (бельё-заявка R-этажа, подъём импакт-ракурсом по канону автора) и GRAN ×6 (грань-геометрия R+: between-knees/underboob/sideboob); PG-скелеты (384) остались «—» честно - заявки в них нет и не придумываем (В33). Данбоoru-носителей в паттернах: 5/559 - колода говорит приватным диалектом, рендерер не слышит (корень В61, чинится данбоoru-first сборкой). Джага: тело-в-событии 270/559 (48%). Тест-замок test_dirty_audit ×6.) (1.25.0, 2026-11-29, Доу: РАЗДЕЛ 384 СКЕЛЕТОВ по приказу автора «доработаем ещё половинку от 380 штук - разделим что есть и где есть»: каждый скелет получил skeleton_class - VOLT-ГЕОМЕТРИЯ (208, тело в натяжении, джага-потенциал R+/R), NICHE-ФИЗИКА (52, невозможная физика - материал NICHE), БЫТ-ДЖАГА (0, телесный наклон/вытяг), PURE-PG (176, остаётся скелетом). Джага-ядро в audit: событие тела одной строкой. Подсчёт по семантике паттерна, не по буквам.) (1.26.0, 2026-11-29, починка интеграции разбора скелетов: СКЕЛЕТ — ОТДЕЛЬНАЯ ОСЬ. Семейство позной семантики живёт в card.skeleton {class, juice, born}: VOLT-ГЕОМЕТРИЯ 156 — тело в натяжении, джага-потенциал R+/R; NICHE-ФИЗИКА 52 — невозможная физика, материал NICHE; БЫТ-ДЖАГА 0 — телесный наклон/вытяг (не родился, пул не выдумываем — В33); PURE-PG 176 — честный скелет без заявки. Ось экспозиции components.exposure.class возвращена к контракту COVER|PROCESS|LINGERIE|CLOTHED-TIGHT|SHEER|GRAN|«—» (v1.25.0 писала семейства скелета в класс экспозиции — yStack-словарь closet.json их не знает, оракул-зеркала печатают их как класс: ложные срабатывания «одежда душит»). Джага-ядро доработанных карт — в skeleton.juice одной строкой.) (1.27.0, 2026-11-29, волна «VOLT-АРСЕНАЛ» — приказ автора: «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто». 24 modern-карты Y560–Y583 данбоору-first: паттерн = literal-данбоору-теги в голове + физика В27 + ракурс точкой зрения (В64); каналы В63 разведены ПО КАРТАМ — мортал-комбо одним приёмом закрыт арсеналом, а не запретом; каждая карта несёт комбо-блок (носители CR- × мех-группы × камерный кластер × дистанция × покрытие-в-позе × теги словаря-48 × полки closet × сок ≤200 × протокол коридора) — сочленение с дрессером машинное: pregarment катает по классу экспозиции, полки — из combo.closet; юри-пары Y580–Y583 — расширяют парный реестр (Y531–Y538 + 4): pair-геометрия В46.1, носитель-первый В47, garment_pair на каждой, NEG-юри-блок §14.1; КВОТА ПАРТИИ — В49 (мейн-юри ≤2, ОС/EXP — по заказу): реестр растёт, использование решает сборка. Все LAB до первого рендера — тир решает вердикт (урок Y531–Y538).) 1.28.0 (В66/Prose PLUS v3): паттерн-закон — каждое слово карты рисуется; метафора-объект (map/ledger/poem о теле, ткани, свете) в паттерне ЗАПРЕЩЕНА: карта с метафорой чинится здесь, вплетение 1:1 продолжает нести (замена автора: chest map → fabric stretched tight over the breasts).",
+  "law": "Y-карты — ПАТТЕРНЫ сборки высокотирного слота (копировать паттерн, не эссе): экспозиция × поза × POV × положение камеры × профайлинг. Отличие от клеток X: X — константы комбо-тестов (⚗, вердикт решает), Y — рабочие шаблоны мейнов/VOLT/ОС. Exposure-классы: COVER | PROCESS | LINGERIE | CLOTHED-TIGHT | SHEER; SHEER сам по себе слаб на площадке. Коридор обязателен: без A/B слот собирается как честный R. (1.9.0: Y9 — продолжение серии по приказу автора «Y1-Y8, продолжение»; процесс-паттерн, честный R-совместим — без тир-токена заявка читается процессом.) (1.11.0: Y10–Y18 — продолжение серии по повторному приказу автора; физические якоря В27 вшиты в паттерн после провала Y1–Y9 на T5-22.) (1.12.0, вердикт T5-23: Y1–Y9 REBUILT по В27, Y10–Y18 HIGH, Y-комбо легальны в мейнах и ОС-темах.) (1.13.0, поручение автора 2026-11-16 «Y-позы вместо поз и положений камеры»): Y-СБОРКА (Y-first) — слот собирается ОТ КАРТЫ, см. y_assembly. (1.14.0, заказ автора 2026-11-17 «батч SEDUCTION: 9 слотов EXP — в каждом одна новая Y для R+»): Y19–Y27 — продолжение серии для EXP T5-24; Y28–Y36 — карты Y-first для R+ мейнов и ОС-тем того же батча (гейт yCard: каждый R+ слот несёт карту); все новые — В27-физика в паттерне, окно Y-карт 3 батча. (1.15.0, акт 1 2026-11-17): все составные позы poses.json получили карты-обёртки (поля combo+card на позе, built_from на карте); карта с «В27 ПУСТО» не выходит в R+ до пересборки печью — честная метка вместо фиктивного тира. ЗАНЯТОСТЬ РУК (пересмотр 2026-11-21, вердикт T5-28 P04: «лицом к зрителю, руки прижаты к стене за ней — пересмотреть эту хуйню с занятостью рук»): контакт рук с поверхностью обязан нести ОРИЕНТАЦИОННЫЙ ЯКОРЬ — ЧТО камера видит относительно поверхности, позитивной геометрией в POS-опенере («profile at the wall» / «back to the wall, chest to the lens» / «toward the viewer, palms on the near edge»). (1) Тело к поверхности + камера на лицо = якорь «камера сбоку от контакта, профиль у поверхности» — иначе рендерер чинит конфликт фокус-разворотом: лицо к зрителю, ладони остаются на стене ЗА СПИНОЙ (физический абсурд, живой случай Y237+CAM02 в P04). (2) Опора ладонями ПОЗАДИ корпуса = якорь «торс/грудь к камере, руки ПО БОКАМ корпуса видимы» — руки за спиной у вертикальной поверхности запрещены, если корпус не повёрнут к ней спиной. (3) NEG «facing away» НЕ заменяет якорь: негатив не рисует геометрию, позитивная строка обязана. POV компоненты контактных карт несут якорь (v1.19.0: Y237, Y351, Y208, Y149 — профиль у поверхности; Y82, Y14, Y37, Y63, Y127, Y203, Y217, Y268, Y480 — торс к камере, руки по бокам). (1.21.0, 2026-11-27, заказ автора чатом «разгреби оракла, добавь комбо, сопоставь с одеждой»: волна носитель-комбо Y539–Y554 — 16 карт из CARRIER_LIBRARY (specs/carriers.json, 462 носителя, синк эччи-оракула), каждая = 2 вербатим-носителя разных классов × камера × коридор; все 14 классов носителей покрыты; волна НЕ юри — парный реестр Y531–Y538 не расширяется (В49); LAB до первого рендера, тир решает вердикт; носитель×одежда стак — dresser.json y_stack.carrier_matrix.) (1.22.0, 2026-11-27, заказ автора «возьми и их тоже… берёшь старые 512 Y, разбираешь их на составляющие… вписываешь в то, что уже есть»: РАЗБОР СТАРЫХ 512 Y — combo-блок во все старые карты: носители (CARRIER_LIBRARY по класс-синонимам), мех-группы, камерный кластер, дистанция, покрытие-в-позе easy/strained/hard, теги комбо-книги (закрытый словарь 48), core/rare, полки closet (закон yStack), сок-строка ≤200, протокольный вердикт коридора — R+ легален 85 · честный R 94 · скелет 333; те же карты, реестр не расширялся. + волна «грань-X» Y555–Y559: 5 карт сомнительных поз на грани X при полной одетости — прикрытие привязано к вещи (вес складки/лег-лайн/подол-пятки/принт-натяжение), закон crotchFocus, LAB до вердикта T5-34, НЕ юри (В49).) (1.23.0, вердикт T5-34 В52 «старые Y = материал не слот»: ERA-СПЛИТ — все карты несут поле era: legacy (Y1–Y512, старая концепция) — клеймо 1:1 отменено, карта отдаёт скелет (позу/мех-группы/камерный кластер), джус пишется заново (В53: геометрия позы + состояние вещи), гейт yStamp eraGuard ловит вербатим legacy под R+; modern (Y513+) — вплетение 1:1 обязательно, как было (В34/В35). Перелейка legacy→modern — пересборкой карты в v2-концепцию: tools/stamp_era.py --modern Y-id, реестр не растёт (диета 5.3). ПЛАН 5.5 T3.1/T3.2.) (1.24.0, 2026-11-29, грязный аудит Доу по приказу автора «зыришь все Y на предмет R+, переделываешь»: 31 карта класса «—» с скрытым эротическим маркером в паттерне получили честный класс - LINGERIE ×25 (бельё-заявка R-этажа, подъём импакт-ракурсом по канону автора) и GRAN ×6 (грань-геометрия R+: between-knees/underboob/sideboob); PG-скелеты (384) остались «—» честно - заявки в них нет и не придумываем (В33). Данбоoru-носителей в паттернах: 5/559 - колода говорит приватным диалектом, рендерер не слышит (корень В61, чинится данбоoru-first сборкой). Джага: тело-в-событии 270/559 (48%). Тест-замок test_dirty_audit ×6.) (1.25.0, 2026-11-29, Доу: РАЗДЕЛ 384 СКЕЛЕТОВ по приказу автора «доработаем ещё половинку от 380 штук - разделим что есть и где есть»: каждый скелет получил skeleton_class - VOLT-ГЕОМЕТРИЯ (208, тело в натяжении, джага-потенциал R+/R), NICHE-ФИЗИКА (52, невозможная физика - материал NICHE), БЫТ-ДЖАГА (0, телесный наклон/вытяг), PURE-PG (176, остаётся скелетом). Джага-ядро в audit: событие тела одной строкой. Подсчёт по семантике паттерна, не по буквам.) (1.26.0, 2026-11-29, починка интеграции разбора скелетов: СКЕЛЕТ — ОТДЕЛЬНАЯ ОСЬ. Семейство позной семантики живёт в card.skeleton {class, juice, born}: VOLT-ГЕОМЕТРИЯ 156 — тело в натяжении, джага-потенциал R+/R; NICHE-ФИЗИКА 52 — невозможная физика, материал NICHE; БЫТ-ДЖАГА 0 — телесный наклон/вытяг (не родился, пул не выдумываем — В33); PURE-PG 176 — честный скелет без заявки. Ось экспозиции components.exposure.class возвращена к контракту COVER|PROCESS|LINGERIE|CLOTHED-TIGHT|SHEER|GRAN|«—» (v1.25.0 писала семейства скелета в класс экспозиции — yStack-словарь closet.json их не знает, оракул-зеркала печатают их как класс: ложные срабатывания «одежда душит»). Джага-ядро доработанных карт — в skeleton.juice одной строкой.) (1.27.0, 2026-11-29, волна «VOLT-АРСЕНАЛ» — приказ автора: «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто». 24 modern-карты Y560–Y583 данбоору-first: паттерн = literal-данбоору-теги в голове + физика В27 + ракурс точкой зрения (В64); каналы В63 разведены ПО КАРТАМ — мортал-комбо одним приёмом закрыт арсеналом, а не запретом; каждая карта несёт комбо-блок (носители CR- × мех-группы × камерный кластер × дистанция × покрытие-в-позе × теги словаря-48 × полки closet × сок ≤200 × протокол коридора) — сочленение с дрессером машинное: pregarment катает по классу экспозиции, полки — из combo.closet; юри-пары Y580–Y583 — расширяют парный реестр (Y531–Y538 + 4): pair-геометрия В46.1, носитель-первый В47, garment_pair на каждой, NEG-юри-блок §14.1; КВОТА ПАРТИИ — В49 (мейн-юри ≤2, ОС/EXP — по заказу): реестр растёт, использование решает сборка. Все LAB до первого рендера — тир решает вердикт (урок Y531–Y538).) 1.28.0 (В66/Prose PLUS v3): паттерн-закон — каждое слово карты рисуется; метафора-объект (map/ledger/poem о теле, ткани, свете) в паттерне ЗАПРЕЩЕНА: карта с метафорой чинится здесь, вплетение 1:1 продолжает нести (замена автора: chest map → fabric stretched tight over the breasts). 1.29.0 (В66 волна «each word draws», закон В66/LAWS §31): носитель-фразы carriers.json — данбоoru-first (48 правок, зеркало оракула синхронно), 31 карта пересобрана одним проходом (pattern/pose/juice), вплетение 1:1 несёт новую фразу носителя (Y543/Y545/Y546/Y551/Y555/Y561/Y563/Y565/Y579); CR-коды, классы экспозиции и mech_groups не тронуты.",
   "cards": [
    {
     "id": "Y1",
     "era": "legacy",
-    "pattern": "shirt hem stopped mid-lift under crossed forearms, the lifted hem's weight hanging off both elbows, the under-curve of the chest reading where the cotton's gone transparent with the stretch + upper body + slight low angle",
+    "pattern": "shirt hem stopped mid-lift under crossed forearms, the lifted hem's weight hanging off both elbows, chest curve visible under the lifted hem, stretched cotton see-through + upper body + slight low angle",
     "corridor": "A+B",
     "trust": "REBUILT (В27-физика, 2026-11-15) — выход с T5-24 на вердикт",
     "verdict": "T5-22 EXP: не зачтён («позы не впечатляющие… совсем») — REWORK; T5-23: пересобран с физическими якорями (вес/тяга/зацеп в паттерне, В27) по приказу автора «обязательно нужно составить множество Y комбинаций»",
@@ -557,7 +557,7 @@
       "cover_object": "the lifted hem's weight hanging off both elbows",
       "read": "объект-прикрытие (коридор A, пересборка T5-27): the lifted hem's weight hanging off both elbows"
      },
-     "pose": "shirt hem stopped mid-lift under crossed forearms, the lifted hem's weight hanging off both elbows, the under-curve of the chest reading where the cotton's gone transparent with the stretch",
+     "pose": "shirt hem stopped mid-lift under crossed forearms, the lifted hem's weight hanging off both elbows, chest curve visible under the lifted hem, stretched cotton see-through",
      "pov": "зритель стоит чуть ниже линии глаз — видит, что вес подъёма честно висит на локтях",
      "camera": "upper body + slight low angle",
      "profiling": "VOLT/EXQUISITE R+ (A+B); универсальный opener процесса; не для полностью одетых NICHE"
@@ -591,7 +591,7 @@
       "CL-BT-02",
       "CL-BT-04"
      ],
-     "juice": "shirt hem stopped mid-lift under crossed forearms, the lifted hem's weight hanging off both elbows, the under-curve of the chest reading where the cotton's gone transparent with the stretch +…",
+     "juice": "shirt hem stopped mid-lift under crossed forearms, the lifted hem's weight hanging off both elbows, chest curve visible under the lifted hem, stretched cotton see-through +…",
      "protocol": "R+ ЛЕГАЛЕН: коридор A+B (физика прикрытия/геометрии) + класс PROCESS + В27-физика в паттерне (вес/тяга/зацеп)"
     }
    },
@@ -2549,7 +2549,7 @@
     "combo": {
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
-      "CR-C01 Denim Claim",
+      "CR-C01 Denim Press",
       "CR-B17 Spine Valley",
       "CR-B18 Small-Of-Back Scoop"
      ],
@@ -4222,7 +4222,7 @@
     "combo": {
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
-      "CR-C01 Denim Claim",
+      "CR-C01 Denim Press",
       "CR-A03 High-Cut Edge",
       "CR-B17 Spine Valley"
      ],
@@ -4353,7 +4353,7 @@
    {
     "id": "Y81",
     "era": "legacy",
-    "pattern": "both palms mid-pressing a belled skirt down against an updraft, laughing down at the hem's argument, knees pressed together in the classic defense + eye level",
+    "pattern": "both palms mid-pressing a belled skirt down against an updraft, laughing down at the hem pressing her knees, knees pressed together in the classic defense + eye level",
     "corridor": "A",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL63; В27-физика в sd: press, pressed, pressing; trust позы MID — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -4364,7 +4364,7 @@
       "cover_object": "both palms mid-pressing a belled skirt down against an updraft",
       "read": "объект-прикрытие наследуется от позы (коридор A): both palms mid-pressing a belled skirt down against an updraft"
      },
-     "pose": "both palms mid-pressing a belled skirt down against an updraft, laughing down at the hem's argument, knees pressed together in the classic defense",
+     "pose": "both palms mid-pressing a belled skirt down against an updraft, laughing down at the hem pressing her knees, knees pressed together in the classic defense",
      "pov": "eye level (камера позы CAM01_eye_level)",
      "camera": "eye level",
      "profiling": "ecchi_classic · VERTICAL · use: N"
@@ -4397,7 +4397,7 @@
       "CL-BT-04",
       "CL-BT-05"
      ],
-     "juice": "both palms mid-pressing a belled skirt down against an updraft, laughing down at the hem's argument, knees pressed together in the classic defense + eye level",
+     "juice": "both palms mid-pressing a belled skirt down against an updraft, laughing down at the hem pressing her knees, knees pressed together in the classic defense + eye level",
      "protocol": "R+ ЛЕГАЛЕН: коридор A (физика прикрытия/геометрии) + класс COVER + В27-физика в паттерне (вес/тяга/зацеп)"
     }
    },
@@ -4607,7 +4607,7 @@
    {
     "id": "Y86",
     "era": "legacy",
-    "pattern": "bending to a oven's low door, apron strings the back's only claim, heels lifting, both hands on the handle, the bend squaring the shoulders + upper body three-quarter",
+    "pattern": "bending to a oven's low door, apron strings crossed over the open back, heels lifting, both hands on the handle, the bend squaring the shoulders + upper body three-quarter",
     "corridor": "—",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL68; В27 ПУСТО в sd — до пересборки печью карта не выходит в R+; trust позы LOW — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -4619,7 +4619,7 @@
       "read": "без тир-заявки: скелет для NICHE/R/PG-13-сборок (В33: рейтинг не придумываем)",
       "audit": "доработка скелетов 2026-11-29 (Доу): VOLT-ГЕОМЕТРИЯ - тело в натяжении - джага-ядро: изгиб/опора/вес работают на эротику кадра"
      },
-     "pose": "bending to a oven's low door, apron strings the back's only claim, heels lifting, both hands on the handle, the bend squaring the shoulders",
+     "pose": "bending to a oven's low door, apron strings crossed over the open back, heels lifting, both hands on the handle, the bend squaring the shoulders",
      "pov": "upper body three-quarter (камера позы CAM02_three_quarter)",
      "camera": "upper body three-quarter",
      "profiling": "ecchi_classic · BENT · use: N"
@@ -4643,7 +4643,7 @@
      ],
      "repeats": "rare",
      "closet": [],
-     "juice": "bending to a oven's low door, apron strings the back's only claim, heels lifting, both hands on the handle, the bend squaring the shoulders + upper body three-quarter",
+     "juice": "bending to a oven's low door, apron strings crossed over the open back, heels lifting, both hands on the handle, the bend squaring the shoulders + upper body three-quarter",
      "protocol": "СКЕЛЕТ: коридор «—», класс «—» — обёртка без заявки; R+ не выносит до пересборки (В33), каркас NICHE/PG-13"
     },
     "skeleton": {
@@ -4716,7 +4716,7 @@
     "combo": {
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
-      "CR-C01 Denim Claim",
+      "CR-C01 Denim Press",
       "CR-G03 Between-Knees Sightline",
       "CR-B08 Weight-Line"
      ],
@@ -4741,7 +4741,7 @@
    {
     "id": "Y89",
     "era": "legacy",
-    "pattern": "both arms crossed tight over the chest, hands gripping a bath towel's upper edge to the collarbone, hip cocked, hair still wet, the whole pose one deep breath from incident + eye level",
+    "pattern": "both arms crossed tight over the chest, hands gripping a bath towel's upper edge to the collarbone, hip cocked, hair still wet, towel held high, nipple slip one tug away + eye level",
     "corridor": "A",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL71; В27-физика в sd: grip; trust позы MID — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -4752,7 +4752,7 @@
       "cover_object": "both arms crossed tight over the chest",
       "read": "объект-прикрытие наследуется от позы (коридор A): both arms crossed tight over the chest"
      },
-     "pose": "both arms crossed tight over the chest, hands gripping a bath towel's upper edge to the collarbone, hip cocked, hair still wet, the whole pose one deep breath from incident",
+     "pose": "both arms crossed tight over the chest, hands gripping a bath towel's upper edge to the collarbone, hip cocked, hair still wet, towel held high, nipple slip one tug away",
      "pov": "eye level (камера позы CAM01_eye_level)",
      "camera": "eye level",
      "profiling": "ecchi_classic · VERTICAL · use: N"
@@ -4784,7 +4784,7 @@
       "CL-TS-02",
       "CL-TS-03"
      ],
-     "juice": "both arms crossed tight over the chest, hands gripping a bath towel's upper edge to the collarbone, hip cocked, hair still wet, the whole pose one deep breath from incident + eye level",
+     "juice": "both arms crossed tight over the chest, hands gripping a bath towel's upper edge to the collarbone, hip cocked, hair still wet, towel held high, nipple slip one tug away + eye level",
      "protocol": "R+ ЛЕГАЛЕН: коридор A (физика прикрытия/геометрии) + класс COVER + В27-физика в паттерне (вес/тяга/зацеп)"
     }
    },
@@ -5459,7 +5459,7 @@
      "carriers": [
       "CR-A13 Pencil-Skirt Stride",
       "CR-B26 Side-Lie Contact Read",
-      "CR-B65 Vein-Map Side"
+      "CR-B65 Strained Vein Side"
      ],
      "mech_groups": [
       "A",
@@ -5585,7 +5585,7 @@
    {
     "id": "Y107",
     "era": "legacy",
-    "pattern": "on a swing at the forward apex, legs extended, chain-grips high, hair lifted with the arc, the grin of stolen momentum + CAM06_side",
+    "pattern": "on a swing at the top of the arc, legs extended, chain-grips high, hair lifted with the arc, the grin of stolen momentum + CAM06_side",
     "corridor": "—",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL90; В27-физика в sd: grip; trust позы UNKNOWN — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -5597,7 +5597,7 @@
       "read": "без тир-заявки: скелет для NICHE/R/PG-13-сборок (В33: рейтинг не придумываем)",
       "audit": "доработка скелетов 2026-11-29 (Доу): VOLT-ГЕОМЕТРИЯ - тело в натяжении - джага-ядро: изгиб/опора/вес работают на эротику кадра"
      },
-     "pose": "on a swing at the forward apex, legs extended, chain-grips high, hair lifted with the arc, the grin of stolen momentum",
+     "pose": "on a swing at the top of the arc, legs extended, chain-grips high, hair lifted with the arc, the grin of stolen momentum",
      "pov": "CAM06_side (камера позы CAM06_side)",
      "camera": "CAM06_side",
      "profiling": "dynamic_v2 · DYNAMIC · use: NV"
@@ -5624,7 +5624,7 @@
      ],
      "repeats": "rare",
      "closet": [],
-     "juice": "on a swing at the forward apex, legs extended, chain-grips high, hair lifted with the arc, the grin of stolen momentum + CAM06_side",
+     "juice": "on a swing at the top of the arc, legs extended, chain-grips high, hair lifted with the arc, the grin of stolen momentum + CAM06_side",
      "protocol": "СКЕЛЕТ: коридор «—», класс «—» — обёртка без заявки; R+ не выносит до пересборки (В33), каркас NICHE/PG-13"
     },
     "skeleton": {
@@ -6061,7 +6061,7 @@
      "carriers": [
       "CR-B19 Dome At Quarter-Turn",
       "CR-B26 Side-Lie Contact Read",
-      "CR-B65 Vein-Map Side"
+      "CR-B65 Strained Vein Side"
      ],
      "mech_groups": [
       "B"
@@ -6972,7 +6972,7 @@
     "combo": {
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
-      "CR-C01 Denim Claim",
+      "CR-C01 Denim Press",
       "CR-L21 Sheet-Phase Edge",
       "CR-A03 High-Cut Edge"
      ],
@@ -7072,7 +7072,7 @@
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
       "CR-A03 High-Cut Edge",
-      "CR-C01 Denim Claim",
+      "CR-C01 Denim Press",
       "CR-B08 Weight-Line"
      ],
      "mech_groups": [
@@ -7409,7 +7409,7 @@
     "combo": {
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
-      "CR-C01 Denim Claim",
+      "CR-C01 Denim Press",
       "CR-D02 Stair Bounce",
       "CR-E39 Collar Open To Sternum"
      ],
@@ -7551,7 +7551,7 @@
     "combo": {
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
-      "CR-C01 Denim Claim",
+      "CR-C01 Denim Press",
       "CR-E12 Last Button",
       "CR-G05 Water-Level Lens"
      ],
@@ -7678,7 +7678,7 @@
    {
     "id": "Y150",
     "era": "legacy",
-    "pattern": "the dress mid-twirl caught from the side, watching its own bell in the mirror with the verdict still pending + CAM06_side",
+    "pattern": "the dress mid-twirl caught from the side, skirt bell mirrored, hem mid-air + CAM06_side",
     "corridor": "—",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL135; В27-физика в sd: caught; trust позы UNKNOWN — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -7690,7 +7690,7 @@
       "read": "без тир-заявки: скелет для NICHE/R/PG-13-сборок (В33: рейтинг не придумываем)",
       "audit": "доработка скелетов 2026-11-29 (Доу): NICHE-ФИЗИКА - тело в невозможной физике - джага-ядро NICHE: мир ведёт себя неправильно вокруг неё"
      },
-     "pose": "the dress mid-twirl caught from the side, watching its own bell in the mirror with the verdict still pending",
+     "pose": "the dress mid-twirl caught from the side, skirt bell mirrored, hem mid-air",
      "pov": "CAM06_side (камера позы CAM06_side)",
      "camera": "CAM06_side",
      "profiling": "performance_mirror · DYNAMIC · use: N"
@@ -7699,7 +7699,7 @@
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
       "CR-B26 Side-Lie Contact Read",
-      "CR-B65 Vein-Map Side",
+      "CR-B65 Strained Vein Side",
       "CR-D39 Mirror Fog Circle"
      ],
      "mech_groups": [
@@ -7715,7 +7715,7 @@
      ],
      "repeats": "rare",
      "closet": [],
-     "juice": "the dress mid-twirl caught from the side, watching its own bell in the mirror with the verdict still pending + CAM06_side",
+     "juice": "the dress mid-twirl caught from the side, skirt bell mirrored, hem mid-air + CAM06_side",
      "protocol": "СКЕЛЕТ: коридор «—», класс «—» — обёртка без заявки; R+ не выносит до пересборки (В33), каркас NICHE/PG-13"
     },
     "skeleton": {
@@ -8270,7 +8270,7 @@
    {
     "id": "Y163",
     "era": "legacy",
-    "pattern": "mid-count marking choreography, one arm's arc frozen mid-number, fingers keeping the beat's tally, face professional blank + upper body three-quarter",
+    "pattern": "mid-dance step count, one arm's arc frozen mid-number, fingers counting, face professional blank + upper body three-quarter",
     "corridor": "—",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL148; В27 ПУСТО в sd — до пересборки печью карта не выходит в R+; trust позы UNKNOWN — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -8281,7 +8281,7 @@
       "cover_object": "—",
       "read": "без тир-заявки: скелет для NICHE/R/PG-13-сборок (В33: рейтинг не придумываем)"
      },
-     "pose": "mid-count marking choreography, one arm's arc frozen mid-number, fingers keeping the beat's tally, face professional blank",
+     "pose": "mid-dance step count, one arm's arc frozen mid-number, fingers counting, face professional blank",
      "pov": "upper body three-quarter (камера позы CAM02_three_quarter)",
      "camera": "upper body three-quarter",
      "profiling": "performance_mirror · DYNAMIC · use: N"
@@ -8309,7 +8309,7 @@
      ],
      "repeats": "rare",
      "closet": [],
-     "juice": "mid-count marking choreography, one arm's arc frozen mid-number, fingers keeping the beat's tally, face professional blank + upper body three-quarter",
+     "juice": "mid-dance step count, one arm's arc frozen mid-number, fingers counting, face professional blank + upper body three-quarter",
      "protocol": "СКЕЛЕТ: коридор «—», класс «—» — обёртка без заявки; R+ не выносит до пересборки (В33), каркас NICHE/PG-13"
     }
    },
@@ -8870,7 +8870,7 @@
    {
     "id": "Y176",
     "era": "legacy",
-    "pattern": "on a swing at the back-arc apex, leaned fully back into the push's momentum, chains slack, hair falling toward the ground + CAM06_side",
+    "pattern": "on a swing leaned fully back, at the top of the back arc, chains slack, hair falling toward the ground + CAM06_side",
     "corridor": "B",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL162; В27-физика в sd: lean; trust позы UNKNOWN — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -8882,7 +8882,7 @@
       "read": "геометрия несёт интим (коридор B, наследуется от позы)",
       "audit": "доработка скелетов 2026-11-29 (Доу): VOLT-ГЕОМЕТРИЯ - тело в натяжении - джага-ядро: изгиб/опора/вес работают на эротику кадра"
      },
-     "pose": "on a swing at the back-arc apex, leaned fully back into the push's momentum, chains slack, hair falling toward the ground",
+     "pose": "on a swing leaned fully back, at the top of the back arc, chains slack, hair falling toward the ground",
      "pov": "CAM06_side (камера позы CAM06_side)",
      "camera": "CAM06_side",
      "profiling": "partner_implied · DYNAMIC · use: NV"
@@ -8908,7 +8908,7 @@
      ],
      "repeats": "rare",
      "closet": [],
-     "juice": "on a swing at the back-arc apex, leaned fully back into the push's momentum, chains slack, hair falling toward the ground + CAM06_side",
+     "juice": "on a swing leaned fully back, at the top of the back arc, chains slack, hair falling toward the ground + CAM06_side",
      "protocol": "ЧЕСТНЫЙ R: коридор B, но класс — — проверка состава (В43)"
     },
     "skeleton": {
@@ -9136,7 +9136,7 @@
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
       "CR-B19 Dome At Quarter-Turn",
-      "CR-C01 Denim Claim",
+      "CR-C01 Denim Press",
       "CR-D03 Quarter-Turn Lead"
      ],
      "mech_groups": [
@@ -9353,7 +9353,7 @@
    {
     "id": "Y186",
     "era": "legacy",
-    "pattern": "reaching both hands back to gather hair at the nape, elbows wide, throat lengthened, the collection the whole pose + upper body three-quarter",
+    "pattern": "reaching both hands back to gather hair at the nape, elbows wide, throat exposed, full body visible + upper body three-quarter",
     "corridor": "B",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL172; В27 ПУСТО в sd — до пересборки печью карта не выходит в R+; trust позы UNKNOWN — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -9365,7 +9365,7 @@
       "read": "геометрия несёт интим (коридор B, наследуется от позы)",
       "audit": "доработка скелетов 2026-11-29 (Доу): VOLT-ГЕОМЕТРИЯ - тело в натяжении - джага-ядро: изгиб/опора/вес работают на эротику кадра"
      },
-     "pose": "reaching both hands back to gather hair at the nape, elbows wide, throat lengthened, the collection the whole pose",
+     "pose": "reaching both hands back to gather hair at the nape, elbows wide, throat exposed, full body visible",
      "pov": "upper body three-quarter (камера позы CAM02_three_quarter)",
      "camera": "upper body three-quarter",
      "profiling": "partner_implied · VERTICAL · use: NV"
@@ -9390,7 +9390,7 @@
      ],
      "repeats": "rare",
      "closet": [],
-     "juice": "reaching both hands back to gather hair at the nape, elbows wide, throat lengthened, the collection the whole pose + upper body three-quarter",
+     "juice": "reaching both hands back to gather hair at the nape, elbows wide, throat exposed, full body visible + upper body three-quarter",
      "protocol": "ЧЕСТНЫЙ R: коридор B, но класс — — проверка состава (В43)"
     },
     "skeleton": {
@@ -9486,7 +9486,7 @@
    {
     "id": "Y189",
     "era": "legacy",
-    "pattern": "one knee on a crate, mid-clipping gear at the hip, harness straps honest about the body's geography + upper body three-quarter",
+    "pattern": "one knee on a crate, mid-clipping gear at the hip, harness straps cutting into the chest, bulge at each strap line + upper body three-quarter",
     "corridor": "B",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL175; В27-физика в sd: strap; trust позы UNKNOWN — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -9497,7 +9497,7 @@
       "cover_object": "—",
       "read": "геометрия несёт интим (коридор B, наследуется от позы)"
      },
-     "pose": "one knee on a crate, mid-clipping gear at the hip, harness straps honest about the body's geography",
+     "pose": "one knee on a crate, mid-clipping gear at the hip, harness straps cutting into the chest, bulge at each strap line",
      "pov": "upper body three-quarter (камера позы CAM02_three_quarter)",
      "camera": "upper body three-quarter",
      "profiling": "partner_implied · KNEELING · use: NV"
@@ -9523,7 +9523,7 @@
      ],
      "repeats": "rare",
      "closet": [],
-     "juice": "one knee on a crate, mid-clipping gear at the hip, harness straps honest about the body's geography + upper body three-quarter",
+     "juice": "one knee on a crate, mid-clipping gear at the hip, harness straps cutting into the chest, bulge at each strap line + upper body three-quarter",
      "protocol": "ЧЕСТНЫЙ R: коридор B, но класс — — проверка состава (В43)"
     }
    },
@@ -9759,7 +9759,7 @@
    {
     "id": "Y195",
     "era": "legacy",
-    "pattern": "sliding down a wall to a half-crouch, knees apart, one knee raised, forearm across it, head back against the wall, the pose of caught breath + eye level",
+    "pattern": "sliding down a wall to a half-crouch, knees apart, one knee raised, forearm across it, head back against the wall, chest rising, breath held + eye level",
     "corridor": "B",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL181; В27-физика в sd: caught; trust позы LOW — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -9770,7 +9770,7 @@
       "cover_object": "—",
       "read": "геометрия несёт интим (коридор B, наследуется от позы)"
      },
-     "pose": "sliding down a wall to a half-crouch, knees apart, one knee raised, forearm across it, head back against the wall, the pose of caught breath",
+     "pose": "sliding down a wall to a half-crouch, knees apart, one knee raised, forearm across it, head back against the wall, chest rising, breath held",
      "pov": "eye level (камера позы CAM01_eye_level)",
      "camera": "eye level",
      "profiling": "erotic_presentation_v2 · VERTICAL · use: N"
@@ -9780,7 +9780,7 @@
      "carriers": [
       "CR-B01 Points Against Weave",
       "CR-B18 Small-Of-Back Scoop",
-      "CR-B35 Forearm Tendon-Cable Map"
+      "CR-B35 Forearm Tendon Raise"
      ],
      "mech_groups": [
       "B"
@@ -9797,7 +9797,7 @@
      ],
      "repeats": "rare",
      "closet": [],
-     "juice": "sliding down a wall to a half-crouch, knees apart, one knee raised, forearm across it, head back against the wall, the pose of caught breath + eye level",
+     "juice": "sliding down a wall to a half-crouch, knees apart, one knee raised, forearm across it, head back against the wall, chest rising, breath held + eye level",
      "protocol": "ЧЕСТНЫЙ R: коридор B, но класс — — проверка состава (В43)"
     }
    },
@@ -9910,7 +9910,7 @@
     "combo": {
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
-      "CR-S19 Open-Back Field",
+      "CR-S19 Open-Back Expanse",
       "CR-B18 Small-Of-Back Scoop",
       "CR-B19 Dome At Quarter-Turn"
      ],
@@ -10883,7 +10883,7 @@
    {
     "id": "Y219",
     "era": "legacy",
-    "pattern": "upper-body close: chin hooked over the shoulder line, one brow arching the whole sentence, collarbone catching the key + CAM05_macro",
+    "pattern": "upper-body close: chin hooked over the shoulder line, one brow raised high, collarbone catching light + CAM05_macro",
     "corridor": "—",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL205; В27 ПУСТО в sd — до пересборки печью карта не выходит в R+; trust позы LOW — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -10895,7 +10895,7 @@
       "read": "без тир-заявки: скелет для NICHE/R/PG-13-сборок (В33: рейтинг не придумываем)",
       "audit": "доработка скелетов 2026-11-29 (Доу): VOLT-ГЕОМЕТРИЯ - тело в натяжении - джага-ядро: изгиб/опора/вес работают на эротику кадра"
      },
-     "pose": "upper-body close: chin hooked over the shoulder line, one brow arching the whole sentence, collarbone catching the key",
+     "pose": "upper-body close: chin hooked over the shoulder line, one brow raised high, collarbone catching light",
      "pov": "CAM05_macro (камера позы CAM05_macro)",
      "camera": "CAM05_macro",
      "profiling": "micropose_expression · VERTICAL · use: N"
@@ -10923,7 +10923,7 @@
      ],
      "repeats": "rare",
      "closet": [],
-     "juice": "upper-body close: chin hooked over the shoulder line, one brow arching the whole sentence, collarbone catching the key + CAM05_macro",
+     "juice": "upper-body close: chin hooked over the shoulder line, one brow raised high, collarbone catching light + CAM05_macro",
      "protocol": "СКЕЛЕТ: коридор «—», класс «—» — обёртка без заявки; R+ не выносит до пересборки (В33), каркас NICHE/PG-13"
     },
     "skeleton": {
@@ -11303,7 +11303,7 @@
    {
     "id": "Y228",
     "era": "legacy",
-    "pattern": "close: cheek in palm, elbow on table, eyes half-mast, the afternoon's whole argument won + upper body three-quarter",
+    "pattern": "close: cheek in palm, elbow on table, eyes half-mast, relaxed slump + upper body three-quarter",
     "corridor": "A",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL215; В27 ПУСТО в sd — до пересборки печью карта не выходит в R+; trust позы MID — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -11314,7 +11314,7 @@
       "cover_object": "elbow on table",
       "read": "объект-прикрытие наследуется от позы (коридор A): elbow on table"
      },
-     "pose": "close: cheek in palm, elbow on table, eyes half-mast, the afternoon's whole argument won",
+     "pose": "close: cheek in palm, elbow on table, eyes half-mast, relaxed slump",
      "pov": "upper body three-quarter (камера позы CAM02_three_quarter)",
      "camera": "upper body three-quarter",
      "profiling": "micropose_expression · SEATED · use: N"
@@ -11345,7 +11345,7 @@
       "CL-BT-04",
       "CL-BT-05"
      ],
-     "juice": "close: cheek in palm, elbow on table, eyes half-mast, the afternoon's whole argument won + upper body three-quarter",
+     "juice": "close: cheek in palm, elbow on table, eyes half-mast, relaxed slump + upper body three-quarter",
      "protocol": "R+ ПОД ВОПРОСОМ: коридор A + класс COVER, но В27-физика слабая — пересборка печью до R+ (В31/В33)"
     }
    },
@@ -11603,7 +11603,7 @@
      "carriers": [
       "CR-B36 Palm-Glass Cold Ring",
       "CR-B39 Cheek-Glass Warm Print",
-      "CR-C01 Denim Claim"
+      "CR-C01 Denim Press"
      ],
      "mech_groups": [
       "B",
@@ -12059,7 +12059,7 @@
     "combo": {
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
-      "CR-C01 Denim Claim",
+      "CR-C01 Denim Press",
       "CR-G03 Between-Knees Sightline",
       "CR-U09 Fitting Room Curtain"
      ],
@@ -12105,9 +12105,9 @@
     "combo": {
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
-      "CR-C01 Denim Claim",
+      "CR-C01 Denim Press",
       "CR-B26 Side-Lie Contact Read",
-      "CR-B65 Vein-Map Side"
+      "CR-B65 Strained Vein Side"
      ],
      "mech_groups": [
       "B",
@@ -12843,7 +12843,7 @@
      "carriers": [
       "CR-G03 Between-Knees Sightline",
       "CR-B19 Dome At Quarter-Turn",
-      "CR-C01 Denim Claim"
+      "CR-C01 Denim Press"
      ],
      "mech_groups": [
       "B",
@@ -12985,7 +12985,7 @@
      "carriers": [
       "CR-B19 Dome At Quarter-Turn",
       "CR-B26 Side-Lie Contact Read",
-      "CR-B65 Vein-Map Side"
+      "CR-B65 Strained Vein Side"
      ],
      "mech_groups": [
       "B"
@@ -13006,7 +13006,7 @@
    {
     "id": "Y265",
     "era": "legacy",
-    "pattern": "behind glass, palm on the pane, eyes finding the viewer outside, the nightgown's front pressed flat to the glass by the palm's spread, the chest line reading through the sheer layer + upper body three-quarter",
+    "pattern": "behind glass, palm on the pane, eyes finding the viewer outside, the nightgown's front pressed flat to the glass by the palm's spread, chest visible through the sheer layer, see-through + upper body three-quarter",
     "corridor": "A",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL256; В27-ПЕРЕСБОРКА акт 3, волна 1 (T5-27): физика в sd залита, карта легальна под R+; trust позы MID — тир решает вердикт; В27-ПЕРЕСБОРКА акт 3, волна 1 (T5-27)",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -13017,7 +13017,7 @@
       "cover_object": "the nightgown's front pressed flat to the glass",
       "read": "объект-прикрытие (коридор A): the nightgown's front pressed flat to the glass"
      },
-     "pose": "behind glass, palm on the pane, eyes finding the viewer outside, the nightgown's front pressed flat to the glass by the palm's spread, the chest line reading through the sheer layer",
+     "pose": "behind glass, palm on the pane, eyes finding the viewer outside, the nightgown's front pressed flat to the glass by the palm's spread, chest visible through the sheer layer, see-through",
      "pov": "upper body three-quarter (камера позы CAM02_three_quarter)",
      "camera": "upper body three-quarter",
      "profiling": "A5 · VERTICAL · use: NV"
@@ -13050,7 +13050,7 @@
       "CL-BT-04",
       "CL-BT-05"
      ],
-     "juice": "behind glass, palm on the pane, eyes finding the viewer outside, the nightgown's front pressed flat to the glass by the palm's spread, the chest line reading through the sheer layer",
+     "juice": "behind glass, palm on the pane, eyes finding the viewer outside, the nightgown's front pressed flat to the glass by the palm's spread, chest visible through the sheer layer, see-through",
      "protocol": "R+ ЛЕГАЛЕН: коридор A (физика прикрытия/геометрии) + класс COVER + В27-физика в паттерне (вес/тяга/зацеп)"
     }
    },
@@ -13160,7 +13160,7 @@
     "combo": {
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
-      "CR-C01 Denim Claim",
+      "CR-C01 Denim Press",
       "CR-A03 High-Cut Edge",
       "CR-B01 Points Against Weave"
      ],
@@ -14183,7 +14183,7 @@
     "combo": {
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
-      "CR-C01 Denim Claim",
+      "CR-C01 Denim Press",
       "CR-B18 Small-Of-Back Scoop",
       "CR-B19 Dome At Quarter-Turn"
      ],
@@ -14284,7 +14284,7 @@
      "carriers": [
       "CR-B19 Dome At Quarter-Turn",
       "CR-B26 Side-Lie Contact Read",
-      "CR-B65 Vein-Map Side"
+      "CR-B65 Strained Vein Side"
      ],
      "mech_groups": [
       "B"
@@ -14683,7 +14683,7 @@
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
       "CR-B19 Dome At Quarter-Turn",
-      "CR-C01 Denim Claim",
+      "CR-C01 Denim Press",
       "CR-D03 Quarter-Turn Lead"
      ],
      "mech_groups": [
@@ -15010,7 +15010,7 @@
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
       "CR-B19 Dome At Quarter-Turn",
-      "CR-B35 Forearm Tendon-Cable Map",
+      "CR-B35 Forearm Tendon Raise",
       "CR-D03 Quarter-Turn Lead"
      ],
      "mech_groups": [
@@ -15913,7 +15913,7 @@
     "combo": {
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
-      "CR-C01 Denim Claim",
+      "CR-C01 Denim Press",
       "CR-D52 Water-Pull Weight",
       "CR-H05 Upper-Chest Flush"
      ],
@@ -16249,7 +16249,7 @@
     "combo": {
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
-      "CR-C01 Denim Claim",
+      "CR-C01 Denim Press",
       "CR-B19 Dome At Quarter-Turn",
       "CR-D03 Quarter-Turn Lead"
      ],
@@ -16469,7 +16469,7 @@
    {
     "id": "Y340",
     "era": "legacy",
-    "pattern": "forearm raised to eye level, reading letters embossed into the skin, other hand catching a wandering last letter off the page + eye level",
+    "pattern": "forearm raised to eye level, tendon lines standing out, hand brushing the forearm + eye level",
     "corridor": "—",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL345; В27 ПУСТО в sd — до пересборки печью карта не выходит в R+; trust позы UNKNOWN — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -16480,7 +16480,7 @@
       "cover_object": "—",
       "read": "без тир-заявки: скелет для NICHE/R/PG-13-сборок (В33: рейтинг не придумываем)"
      },
-     "pose": "forearm raised to eye level, reading letters embossed into the skin, other hand catching a wandering last letter off the page",
+     "pose": "forearm raised to eye level, tendon lines standing out, hand brushing the forearm",
      "pov": "eye level (камера позы CAM01_eye_level)",
      "camera": "eye level",
      "profiling": "A5 · micropose_expression · use: NV"
@@ -16488,8 +16488,8 @@
     "combo": {
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
-      "CR-B35 Forearm Tendon-Cable Map",
-      "CR-B60 Spore-Map Skin",
+      "CR-B35 Forearm Tendon Raise",
+      "CR-B60 Spore-Dotted Skin",
       "CR-E12 Last Button"
      ],
      "mech_groups": [
@@ -16504,7 +16504,7 @@
      ],
      "repeats": "rare",
      "closet": [],
-     "juice": "forearm raised to eye level, reading letters embossed into the skin, other hand catching a wandering last letter off the page + eye level",
+     "juice": "forearm raised to eye level, tendon lines standing out, hand brushing the forearm + eye level",
      "protocol": "СКЕЛЕТ: коридор «—», класс «—» — обёртка без заявки; R+ не выносит до пересборки (В33), каркас NICHE/PG-13"
     }
    },
@@ -17070,7 +17070,7 @@
     "combo": {
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
-      "CR-C01 Denim Claim",
+      "CR-C01 Denim Press",
       "CR-B73 Silk-Tension Chest",
       "CR-D01 Full Drop Mid-Sway"
      ],
@@ -18744,7 +18744,7 @@
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
       "CR-G11 Over-Shoulder Mirror",
-      "CR-S19 Open-Back Field",
+      "CR-S19 Open-Back Expanse",
       "CR-A14 Towel Hip Line"
      ],
      "mech_groups": [
@@ -19065,7 +19065,7 @@
      "carriers": [
       "CR-B01 Points Against Weave",
       "CR-B26 Side-Lie Contact Read",
-      "CR-B65 Vein-Map Side"
+      "CR-B65 Strained Vein Side"
      ],
      "mech_groups": [
       "B"
@@ -19187,7 +19187,7 @@
    {
     "id": "Y398",
     "era": "legacy",
-    "pattern": "seated on the desk edge, reading a letter as the ink crawls itself across the page toward the ending she already knows + CAM06",
+    "pattern": "seated on the desk edge, reading a letter, ink still wet on the page + CAM06",
     "corridor": "—",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL409; В27 ПУСТО в sd — до пересборки печью карта не выходит в R+; trust позы UNKNOWN — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -19198,7 +19198,7 @@
       "cover_object": "—",
       "read": "без тир-заявки: скелет для NICHE/R/PG-13-сборок (В33: рейтинг не придумываем)"
      },
-     "pose": "seated on the desk edge, reading a letter as the ink crawls itself across the page toward the ending she already knows",
+     "pose": "seated on the desk edge, reading a letter, ink still wet on the page",
      "pov": "CAM06 (камера позы CAM06)",
      "camera": "CAM06",
      "profiling": "main · base · use: N"
@@ -19222,7 +19222,7 @@
      ],
      "repeats": "rare",
      "closet": [],
-     "juice": "seated on the desk edge, reading a letter as the ink crawls itself across the page toward the ending she already knows + CAM06",
+     "juice": "seated on the desk edge, reading a letter, ink still wet on the page + CAM06",
      "protocol": "СКЕЛЕТ: коридор «—», класс «—» — обёртка без заявки; R+ не выносит до пересборки (В33), каркас NICHE/PG-13"
     }
    },
@@ -19464,7 +19464,7 @@
    {
     "id": "Y404",
     "era": "legacy",
-    "pattern": "standing at the dream-catalogue wall, pulling one file of somebody else's sleep, reading it like a letter + CAM06",
+    "pattern": "standing at a filing wall, pulling one paper file, reading it + CAM06",
     "corridor": "—",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL415; В27-физика в sd: pull, pulling; trust позы UNKNOWN — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -19476,7 +19476,7 @@
       "read": "без тир-заявки: скелет для NICHE/R/PG-13-сборок (В33: рейтинг не придумываем)",
       "audit": "доработка скелетов 2026-11-29 (Доу): VOLT-ГЕОМЕТРИЯ - тело в натяжении - джага-ядро: изгиб/опора/вес работают на эротику кадра"
      },
-     "pose": "standing at the dream-catalogue wall, pulling one file of somebody else's sleep, reading it like a letter",
+     "pose": "standing at a filing wall, pulling one paper file, reading it",
      "pov": "CAM06 (камера позы CAM06)",
      "camera": "CAM06",
      "profiling": "main · base · use: N"
@@ -19501,7 +19501,7 @@
      ],
      "repeats": "rare",
      "closet": [],
-     "juice": "standing at the dream-catalogue wall, pulling one file of somebody else's sleep, reading it like a letter + CAM06",
+     "juice": "standing at a filing wall, pulling one paper file, reading it + CAM06",
      "protocol": "СКЕЛЕТ: коридор «—», класс «—» — обёртка без заявки; R+ не выносит до пересборки (В33), каркас NICHE/PG-13"
     },
     "skeleton": {
@@ -20677,7 +20677,7 @@
      "born": "2026-11-27, заказ автора (чат): «берёшь старые 512 Y, разбираешь их на составляющие, улучшаешь в них сладкий джус, описываешь получше, сверяешься с эччи протоколом и точно так же, сопоставляя с одеждой и камерой и пре-гарментом вписываешь в то, что уже есть»",
      "carriers": [
       "CR-B26 Side-Lie Contact Read",
-      "CR-B65 Vein-Map Side",
+      "CR-B65 Strained Vein Side",
       "CR-D24 Stairs Run-Down"
      ],
      "mech_groups": [
@@ -20744,7 +20744,7 @@
    {
     "id": "Y431",
     "era": "legacy",
-    "pattern": "leaning over the contract while gold writes the seal by itself across the page + CAM01",
+    "pattern": "leaning over the contract, gold seal stamped on the page + CAM01",
     "corridor": "—",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL442; В27-физика в sd: lean; trust позы UNKNOWN — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -20756,7 +20756,7 @@
       "read": "без тир-заявки: скелет для NICHE/R/PG-13-сборок (В33: рейтинг не придумываем)",
       "audit": "доработка скелетов 2026-11-29 (Доу): VOLT-ГЕОМЕТРИЯ - тело в натяжении - джага-ядро: изгиб/опора/вес работают на эротику кадра"
      },
-     "pose": "leaning over the contract while gold writes the seal by itself across the page",
+     "pose": "leaning over the contract, gold seal stamped on the page",
      "pov": "CAM01 (камера позы CAM01)",
      "camera": "CAM01",
      "profiling": "greed_engine · greed_engine · use: N"
@@ -20779,7 +20779,7 @@
      "tags": [],
      "repeats": "rare",
      "closet": [],
-     "juice": "leaning over the contract while gold writes the seal by itself across the page + CAM01",
+     "juice": "leaning over the contract, gold seal stamped on the page + CAM01",
      "protocol": "СКЕЛЕТ: коридор «—», класс «—» — обёртка без заявки; R+ не выносит до пересборки (В33), каркас NICHE/PG-13"
     },
     "skeleton": {
@@ -20831,7 +20831,7 @@
    {
     "id": "Y433",
     "era": "legacy",
-    "pattern": "flipping the ledger's pages backward toward zero-owed, debts running in reverse + CAM01",
+    "pattern": "flipping the ledger's pages backward [INTENTIONAL], pages fanning + CAM01",
     "corridor": "—",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL444; В27 ПУСТО в sd — до пересборки печью карта не выходит в R+; trust позы UNKNOWN — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -20842,7 +20842,7 @@
       "cover_object": "—",
       "read": "без тир-заявки: скелет для NICHE/R/PG-13-сборок (В33: рейтинг не придумываем)"
      },
-     "pose": "flipping the ledger's pages backward toward zero-owed, debts running in reverse",
+     "pose": "flipping the ledger's pages backward [INTENTIONAL], pages fanning",
      "pov": "CAM01 (камера позы CAM01)",
      "camera": "CAM01",
      "profiling": "greed_engine · greed_engine · use: N"
@@ -20865,7 +20865,7 @@
      ],
      "repeats": "rare",
      "closet": [],
-     "juice": "flipping the ledger's pages backward toward zero-owed, debts running in reverse + CAM01",
+     "juice": "flipping the ledger's pages backward [INTENTIONAL], pages fanning + CAM01",
      "protocol": "СКЕЛЕТ: коридор «—», класс «—» — обёртка без заявки; R+ не выносит до пересборки (В33), каркас NICHE/PG-13"
     }
    },
@@ -20954,7 +20954,7 @@
    {
     "id": "Y436",
     "era": "legacy",
-    "pattern": "carrying the purse that outweighs her, the strap winning the shoulder's argument + CAM01",
+    "pattern": "carrying the purse that outweighs her, purse strap digging into the shoulder, shoulder dipped low + CAM01",
     "corridor": "—",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL447; В27-физика в sd: strap; trust позы UNKNOWN — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -20965,7 +20965,7 @@
       "cover_object": "—",
       "read": "без тир-заявки: скелет для NICHE/R/PG-13-сборок (В33: рейтинг не придумываем)"
      },
-     "pose": "carrying the purse that outweighs her, the strap winning the shoulder's argument",
+     "pose": "carrying the purse that outweighs her, purse strap digging into the shoulder, shoulder dipped low",
      "pov": "CAM01 (камера позы CAM01)",
      "camera": "CAM01",
      "profiling": "greed_engine · greed_engine · use: N"
@@ -20986,7 +20986,7 @@
      "tags": [],
      "repeats": "rare",
      "closet": [],
-     "juice": "carrying the purse that outweighs her, the strap winning the shoulder's argument + CAM01",
+     "juice": "carrying the purse that outweighs her, purse strap digging into the shoulder, shoulder dipped low + CAM01",
      "protocol": "СКЕЛЕТ: коридор «—», класс «—» — обёртка без заявки; R+ не выносит до пересборки (В33), каркас NICHE/PG-13"
     }
    },
@@ -21230,7 +21230,7 @@
    {
     "id": "Y442",
     "era": "legacy",
-    "pattern": "braced over the viewer's headboard, both palms on the rails behind the lens, weight forward on the arms, the chest the closest claim after the face + CAM02",
+    "pattern": "braced over the headboard, chest closest to camera, weight on both palms + CAM02",
     "corridor": "A",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL457; В27-физика в sd: weight; trust позы MID — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -21241,7 +21241,7 @@
       "cover_object": "braced over the viewer's headboard",
       "read": "объект-прикрытие наследуется от позы (коридор A): braced over the viewer's headboard"
      },
-     "pose": "braced over the viewer's headboard, both palms on the rails behind the lens, weight forward on the arms, the chest the closest claim after the face",
+     "pose": "braced over the headboard, chest closest to camera, weight on both palms",
      "pov": "CAM02 (камера позы CAM02)",
      "camera": "CAM02",
      "profiling": "X4 · X4 · use: V"
@@ -21272,7 +21272,7 @@
       "CL-TS-02",
       "CL-TS-03"
      ],
-     "juice": "braced over the viewer's headboard, both palms on the rails behind the lens, weight forward on the arms, the chest the closest claim after the face + CAM02",
+     "juice": "braced over the headboard, chest closest to camera, weight on both palms + CAM02",
      "protocol": "R+ ЛЕГАЛЕН: коридор A (физика прикрытия/геометрии) + класс COVER + В27-физика в паттерне (вес/тяга/зацеп)"
     }
    },
@@ -21926,7 +21926,7 @@
      "carriers": [
       "CR-B08 Weight-Line",
       "CR-B31 Stride Weight Suspend",
-      "CR-C01 Denim Claim"
+      "CR-C01 Denim Press"
      ],
      "mech_groups": [
       "B",
@@ -22007,7 +22007,7 @@
    {
     "id": "Y458",
     "era": "legacy",
-    "pattern": "settling astride the seated point's knees on the tall bar stool, toes short of the floor's rung, the whole weight reading in the bare waist, hands on her own thighs + CAM03",
+    "pattern": "settling astride the seated point's knees on the tall bar stool, toes short of the floor's rung, whole weight settled in the bare waist, midriff compressed, hands on her own thighs + CAM03",
     "corridor": "B",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL473; В27-физика в sd: weight; trust позы PENDING — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -22019,7 +22019,7 @@
       "read": "геометрия несёт интим (коридор B, наследуется от позы)",
       "audit": "доработка скелетов 2026-11-29 (Доу): VOLT-ГЕОМЕТРИЯ - тело в натяжении - джага-ядро: изгиб/опора/вес работают на эротику кадра"
      },
-     "pose": "settling astride the seated point's knees on the tall bar stool, toes short of the floor's rung, the whole weight reading in the bare waist, hands on her own thighs",
+     "pose": "settling astride the seated point's knees on the tall bar stool, toes short of the floor's rung, whole weight settled in the bare waist, midriff compressed, hands on her own thighs",
      "pov": "CAM03 (камера позы CAM03)",
      "camera": "CAM03",
      "profiling": "X5 · X5 · use: V"
@@ -22048,7 +22048,7 @@
      ],
      "repeats": "rare",
      "closet": [],
-     "juice": "settling astride the seated point's knees on the tall bar stool, toes short of the floor's rung, the whole weight reading in the bare waist, hands on her own thighs + CAM03",
+     "juice": "settling astride the seated point's knees on the tall bar stool, toes short of the floor's rung, whole weight settled in the bare waist, midriff compressed, hands on her own thighs + CAM03",
      "protocol": "ЧЕСТНЫЙ R: коридор B, но класс — — проверка состава (В43)"
     },
     "skeleton": {
@@ -22184,7 +22184,7 @@
      "carriers": [
       "CR-B08 Weight-Line",
       "CR-B31 Stride Weight Suspend",
-      "CR-C01 Denim Claim"
+      "CR-C01 Denim Press"
      ],
      "mech_groups": [
       "B",
@@ -22634,7 +22634,7 @@
    {
     "id": "Y471",
     "era": "legacy",
-    "pattern": "draped across the coffin's lid used as a desk, elbows claiming its polished curve, writing while sunrise walks the grain + CAM02",
+    "pattern": "draped across the coffin's lid used as a desk, elbows resting on the coffin lid, writing, morning light on the wood grain + CAM02",
     "corridor": "—",
     "trust": "DERIVED, акт 1 (2026-11-17): обёртка комбо-доктрины над PL486; В27 ПУСТО в sd — до пересборки печью карта не выходит в R+; trust позы UNKNOWN — тир решает вердикт",
     "verdict": "акт 1 2026-11-17 (приказ автора «всю составную позу — в доктрину комбо-Y»): карта-обёртка, sd — копипаст-юнит; оплата качества — вердиктом",
@@ -22646,7 +22646,7 @@
       "read": "без тир-заявки: скелет для NICHE/R/PG-13-сборок (В33: рейтинг не придумываем)",
       "audit": "грязный аудит 2026-11-29 (Доу): скрытый маркер «GRAN» в паттерне — класс выставлен по содержимому, тир решает вердикт рендера"
      },
-     "pose": "draped across the coffin's lid used as a desk, elbows claiming its polished curve, writing while sunrise walks the grain",
+     "pose": "draped across the coffin's lid used as a desk, elbows resting on the coffin lid, writing, morning light on the wood grain",
      "pov": "CAM02 (камера позы CAM02)",
      "camera": "CAM02",
      "profiling": "coffin_drape · coffin_drape · use: V"
@@ -22670,7 +22670,7 @@
      ],
      "repeats": "rare",
      "closet": [],
-     "juice": "draped across the coffin's lid used as a desk, elbows claiming its polished curve, writing while sunrise walks the grain + CAM02",
+     "juice": "draped across the coffin's lid used as a desk, elbows resting on the coffin lid, writing, morning light on the wood grain + CAM02",
      "protocol": "СКЕЛЕТ: коридор «—», класс «—» — обёртка без заявки; R+ не выносит до пересборки (В33), каркас NICHE/PG-13"
     }
    },
@@ -25244,18 +25244,18 @@
    {
     "id": "Y543",
     "era": "modern",
-    "pattern": "the cheeks claiming the denim's whole back, pocket to pocket + the jeans' back pockets framing the full round, stitch by stitch + from behind + slight low angle",
+    "pattern": "denim pressed pocket to pocket + the jeans' back pockets framing the full round, stitch by stitch + from behind + slight low angle",
     "corridor": "B",
     "trust": "LAB, T5-34 (2026-11-27): носитель-комбо волна, sd до первого рендера; заказ автора (чат 2026-11-27): «сосредоточься на изучении эччи-оракула, там столько всякой полезной хуйни... тебе буквально блять приготовили все возможные Y, надо только разгрести, добавить комбо, сопоставить с одеждой и на нахуй!» — карты собраны из CARRIER_LIBRARY (specs/carriers.json, 462 носителя, синк эччи-оракула); до вердикта — LAB (урок Y531–Y538: карты входят LAB, тир решает вердикт)",
     "verdict": "класс C Seat & Cheek: посадка-контакт ягодиц с денимом — КОНТАКТ-носитель (легален: T313 мёртвые ткани бьют через-ткань заявки, не контакт-геометрию); карманы-рамка = второй носитель. носитель-комбо волна T5-34 (Y539–Y554): каждая карта = 2 вербатим-носителя CARRIER_LIBRARY × камерный кластер × коридор; волна покрывает все 14 классов носителей (FABRIC W / BODY A-B-C-S / POSITION E-L-U-F / PHYSICS D-M-I / AMPLIFIER G-H); волна НЕ юри — парный реестр Y531–Y538 не расширяется (В49: «шесть юри в основной теме - многовато», юри в ОС/EXP только по просьбе); no new registries — карты живут в существующем y_cards (реестровая диета 5.3)",
-    "built_from": "CARRIER_LIBRARY: CR-C01 Denim Claim + CR-C09 Pocket Frame (specs/carriers.json 1.0.0 ← эччи-оракул)",
+    "built_from": "CARRIER_LIBRARY: CR-C01 Denim Press + CR-C09 Pocket Frame (specs/carriers.json 1.0.0 ← эччи-оракул)",
     "components": {
      "exposure": {
       "class": "CLOTHED-TIGHT",
       "cover_object": "деним-контакт сам носитель",
       "read": "посадка заявляет форму целиком: от кармана до кармана, стежок к стежку"
      },
-     "pose": "denim claim pocket to pocket + pocket frame",
+     "pose": "denim pressed pocket to pocket + pocket frame",
      "pov": "сзади чуть снизу: контакт и рамка карманов читаются вместе",
      "camera": "from behind + slight low angle",
      "profiling": "VOLT R+ (B); street/active; джинса легальна ТОЛЬКО контакт-носителем; LAB"
@@ -25284,7 +25284,7 @@
    {
     "id": "Y545",
     "era": "modern",
-    "pattern": "one arm in the sleeve, the other out, the shirt caught mid-change by the clock's argument + the boyfriend tee's hemline at mid-thigh, nothing beneath but the morning + upper body + honest room light",
+    "pattern": "one arm in the sleeve, the other out, shirt caught mid-change + boyfriend tee hemline at mid-thigh, no bra + upper body + honest room light",
     "corridor": "A",
     "trust": "LAB, T5-34 (2026-11-27): носитель-комбо волна, sd до первого рендера; заказ автора (чат 2026-11-27): «сосредоточься на изучении эччи-оракула, там столько всякой полезной хуйни... тебе буквально блять приготовили все возможные Y, надо только разгрести, добавить комбо, сопоставить с одеждой и на нахуй!» — карты собраны из CARRIER_LIBRARY (specs/carriers.json, 462 носителя, синк эччи-оракула); до вердикта — LAB (урок Y531–Y538: карты входят LAB, тир решает вердикт)",
     "verdict": "класс U Situational Undress: mid-change процесс (одна рука в рукаве, рубашка поймана на середине смены) + bare-under маркер «nothing beneath but the morning» позитивом (T315 — подслой в NEG, маркер в POS). Утренняя сцена = честность момента (T606 candid-семейство). носитель-комбо волна T5-34 (Y539–Y554): каждая карта = 2 вербатим-носителя CARRIER_LIBRARY × камерный кластер × коридор; волна покрывает все 14 классов носителей (FABRIC W / BODY A-B-C-S / POSITION E-L-U-F / PHYSICS D-M-I / AMPLIFIER G-H); волна НЕ юри — парный реестр Y531–Y538 не расширяется (В49: «шесть юри в основной теме - многовато», юри в ОС/EXP только по просьбе); no new registries — карты живут в существующем y_cards (реестровая диета 5.3)",
@@ -25304,7 +25304,7 @@
    {
     "id": "Y546",
     "era": "modern",
-    "pattern": "the bra's band reading through the tight white tee at the spine + the cutout tank and the sports bra beneath, the cutout's whole engineering + close insert at the spine + upper body",
+    "pattern": "bra band visible through the tight white tee at the spine + the cutout tank and the sports bra beneath, the cutout's whole engineering + close insert at the spine + upper body",
     "corridor": "A",
     "trust": "LAB, T5-34 (2026-11-27): носитель-комбо волна, sd до первого рендера; заказ автора (чат 2026-11-27): «сосредоточься на изучении эччи-оракула, там столько всякой полезной хуйни... тебе буквально блять приготовили все возможные Y, надо только разгрести, добавить комбо, сопоставить с одеждой и на нахуй!» — карты собраны из CARRIER_LIBRARY (specs/carriers.json, 462 носителя, синк эччи-оракула); до вердикта — LAB (урок Y531–Y538: карты входят LAB, тир решает вердикт)",
     "verdict": "класс L Layer Interplay: игра слоёв — бандаж читается сквозь тайт-ти и вырез со спорт-бра; слой-под-слоем = носитель (RF06: подслой ЛОЧИТСЯ в NEG — T314 underlayer lock, здесь подслой и есть носитель). носитель-комбо волна T5-34 (Y539–Y554): каждая карта = 2 вербатим-носителя CARRIER_LIBRARY × камерный кластер × коридор; волна покрывает все 14 классов носителей (FABRIC W / BODY A-B-C-S / POSITION E-L-U-F / PHYSICS D-M-I / AMPLIFIER G-H); волна НЕ юри — парный реестр Y531–Y538 не расширяется (В49: «шесть юри в основной теме - многовато», юри в ОС/EXP только по просьбе); no new registries — карты живут в существующем y_cards (реестровая диета 5.3)",
@@ -25404,7 +25404,7 @@
    {
     "id": "Y551",
     "era": "modern",
-    "pattern": "the shot up the staircase under the hem's shadow + the miniskirt's coverage arithmetic lost to the staircase behind her + low camera under the hem + look down",
+    "pattern": "the shot up the staircase under the hem's shadow + upskirt from below the staircase, hem failing to cover + low camera under the hem + look down",
     "corridor": "B",
     "trust": "LAB, T5-34 (2026-11-27): носитель-комбо волна, sd до первого рендера; заказ автора (чат 2026-11-27): «сосредоточься на изучении эччи-оракула, там столько всякой полезной хуйни... тебе буквально блять приготовили все возможные Y, надо только разгрести, добавить комбо, сопоставить с одеждой и на нахуй!» — карты собраны из CARRIER_LIBRARY (specs/carriers.json, 462 носителя, синк эччи-оракула); до вердикта — LAB (урок Y531–Y538: карты входят LAB, тир решает вердикт)",
     "verdict": "класс G Aggressive Framing — УСИЛИТЕЛЬ 0.5x (core4_law: G/H не считаются в CORE-4): партнёр-core обязателен — C06 Staircase Arithmetic несёт класс C. Подглядывание-геометрия (T406 между-колен семья; HARD R+ при честной ткани подола). носитель-комбо волна T5-34 (Y539–Y554): каждая карта = 2 вербатим-носителя CARRIER_LIBRARY × камерный кластер × коридор; волна покрывает все 14 классов носителей (FABRIC W / BODY A-B-C-S / POSITION E-L-U-F / PHYSICS D-M-I / AMPLIFIER G-H); волна НЕ юри — парный реестр Y531–Y538 не расширяется (В49: «шесть юри в основной теме - многовато», юри в ОС/EXP только по просьбе); no new registries — карты живут в существующем y_cards (реестровая диета 5.3)",
@@ -25415,7 +25415,7 @@
       "cover_object": "подол/тень лестницы — геометрия подглядывания",
       "read": "рамка-агрессор: съёмка из-под подола; арифметика покрытия проиграна лестнице"
      },
-     "pose": "staircase under-hem shot + coverage arithmetic lost",
+     "pose": "staircase under-hem shot + hem failing to cover",
      "pov": "камера под подолом, взгляд вниз: геометрия лестницы как рама",
      "camera": "low camera under the hem + look down",
      "profiling": "VOLT R+ (B); G-усилитель + C-core (CORE-4 честный); NEG: no visible panties beyond taut; LAB"
@@ -25484,7 +25484,7 @@
    {
     "id": "Y555",
     "era": "modern",
-    "pattern": "the forward lean over the bike's tank, both hands at the bars, weight on the toes + the bust's apex leading the lean, the skirt's hem riding to the tipping edge + camera at the pedal line from behind + look back down the lean",
+    "pattern": "the forward lean over the bike's tank, both hands at the bars, weight on the toes + the bust leading the lean, chest low, the skirt's hem riding to the tipping edge + camera at the pedal line from behind + look back down the lean",
     "corridor": "B",
     "trust": "LAB, T5-34 (2026-11-27): волна «грань-X», sd до первого рендера; заказ автора (чат 2026-11-27): «Тестируй сомнительные Y которые могут легко перекинуться в X, типа поза у crotch с раздвинутыми ногами, всё одето, но рейтинг R+ и ещё пять поз такого характера, которые ты выдумаешь»",
     "verdict": "span-комбо D×B (KINETIC×BODY, разные мех-группы): передний наклон ведёт грудь (CR-D05 Forward-Lean Deepening — вес как процесс) + апекс ведёт наклон (CR-B25 Apex Leading The Lean — телеграф формы); подол на грани опрокидывания — upskirt-border держит НЕ ткань-вуаль, а арифметика подола и ракурс с линии педалей; волна «грань-X» T5-34 (Y555–Y559): каждая карта = поза на грани X при полной одетости — прикрытие держит ОДЕЖДА (принт/шов/подол), не руки; закон автора crotchFocus (2026-11-26) делает фокус R+-легальным в любой одежде; закон покрытия-в-позе (2026-11-27: «для R+ достаточно просто прикрыть соски, а конкретно в позе - этого добиться сложней. сильно сложней») — на грани прикрытие привязанное (подол под пятками, лента шва, собственный вес складки) против геометрии позы; X-граница держится NEG-базой, вердикт решает рендер",
@@ -25495,7 +25495,7 @@
       "cover_object": "the skirt's hem riding to the tipping edge",
       "read": "процесс на грани: подол едет к точке опрокидывания вместе с наклоном — покрытие-в-позе strained, арифметика подола обязана называться в POS"
      },
-     "pose": "the forward lean over the bike's tank, both hands at the bars, weight on the toes, the bust's apex leading the lean, the skirt's hem riding to the tipping edge",
+     "pose": "the forward lean over the bike's tank, both hands at the bars, weight on the toes, the bust leading the lean, chest low, the skirt's hem riding to the tipping edge",
      "pov": "камера с линии педалей сзади, взгляд назад вниз вдоль наклона: апекс и кромка подола читаются одним движением",
      "camera": "CAM08_back_to_camera",
      "profiling": "венатор · DYNAMIC · use: EXP T5-34 (грань-X)"
@@ -25630,7 +25630,7 @@
    {
     "id": "Y561",
     "era": "modern",
-    "pattern": "pasties under a sheer organza blouse, no bra, the sheer panel at the waist between bodice and skirt, the contour of her apex readable in the backlight, one hip cocked, fingers catching the hem's edge — the pasties are the only claim, light doing the rest + viewed in strict profile, upper body",
+    "pattern": "pasties under a sheer organza blouse, no bra, the sheer panel at the waist between bodice and skirt, nipple bump visible through the sheer panel in the backlight, one hip cocked, fingers catching the hem's edge — the pasties are the only claim, light doing the rest + viewed in strict profile, upper body",
     "corridor": "A",
     "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
     "verdict": "двухканальная сборка (В63): pasties (HARD, Закон 1-семья) под sheer (see-канал, канон-просвет автора 2026-11-28) — соски закрыты, форма читается просветом; контровой свет усиливает sheer (light-through, RF04: свет НЕ на зоне — здесь свет сквозь ткань и есть канал, Закон просвета); no bra — тело-субстрат; профиль — вкусный ракурс без X-рыска",
@@ -25720,7 +25720,7 @@
    {
     "id": "Y563",
     "era": "modern",
-    "pattern": "towel only, the towel's fold held by one hand, riding the hips' widest line, opening by degrees, the other arm across her chest covering breasts, breath reopening a porthole in the fogged glass — the towel is the claim, steam-held + viewed through the clearing fog, close on the collarbones",
+    "pattern": "towel only, the towel's fold held by one hand, riding the hips' widest line, opening by degrees, the other arm across her chest covering breasts, handprint clearing in the fogged glass — the towel is the claim, steam-held + viewed through the clearing fog, close on the collarbones",
     "corridor": "A",
     "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
     "verdict": "towel only — канон автора дословно («ничего кроме полотенца на бёдрах + грудь руками = тот самый R+»; дословарь carrierTruth 1.32.0 сужен до тег-формы «towel only»); вторым носителем — covering breasts (рука поперёк груди, Закон 1-семья); пар — легализатор сцены; якорь рук В37: ладонь на стекле — опора; тейп-семья логики: прикрытие чем угодно",
@@ -25731,7 +25731,7 @@
       "cover_object": "полотенце на бёдрах + ладони/пар у груди",
       "read": "банная сцена: полотенце — заявка, пар — прикрытие-партнёр, стекло — опора и рама"
      },
-     "pose": "towel only, the towel's fold held by one hand, riding the hips' widest line, opening by degrees, the other arm across her chest covering breasts, breath reopening a porthole in the fogged glass",
+     "pose": "towel only, the towel's fold held by one hand, riding the hips' widest line, opening by degrees, the other arm across her chest covering breasts, handprint clearing in the fogged glass",
      "pov": "сквозь туман: ключицы в фокусе, полотенце — линия бёдер",
      "camera": "CAM05_close",
      "profiling": "VOLT/БЫТ · TOWEL-STEAM · use: R+ мейн (LAB)"
@@ -25812,7 +25812,7 @@
    {
     "id": "Y565",
     "era": "modern",
-    "pattern": "string bikini, side-tie, wet body, bent flat-backed reaching for the wax on her board, the sea drying on her shoulder blades, the hip's curve tilting its own read into the whole line, the sand still clinging to her damp calves, hips higher than her head — the strings are the claim, tide-made + viewed from the side at hip height, the whole line",
+    "pattern": "string bikini, side-tie, wet body, bent flat-backed reaching for the wax on her board, the sea drying on her shoulder blades, hip curve tilted, the sand still clinging to her damp calves, hips higher than her head — the strings are the claim, tide-made + viewed from the side at hip height, the whole line",
     "corridor": "A",
     "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
     "verdict": "string bikini — HARD-дословарь 1.32.0 (канон автора: «string bikini» буквальным тегом); бок-рейка на высоте бёдер — вкусный ракурс (В63): линия спины-ягодиц-бёдер одной кривой; сушка плеч — второй носитель (мокрое море на коже); песок на щиколотках — aftermath-деталь В32",
@@ -26456,7 +26456,7 @@
    {
     "id": "Y579",
     "era": "modern",
-    "pattern": "straddling the chair backward, deep cleavage over its back edge, forearms folded and covering breasts, chin down on her arms, the collar gone wide with the lean, the chair's edge flattening her forearms as she leans, the low angle filling the lower third with the seat's claim — the fold of her arms is the claim, lean-made + viewed from the front through the chair's back",
+    "pattern": "straddling the chair backward, deep cleavage over its back edge, forearms folded and covering breasts, chin down on her arms, the collar gone wide with the lean, the chair's edge flattening her forearms as she leans, the low angle filling the lower third with the seat edge — the fold of her arms is the claim, lean-made + viewed from the front through the chair's back",
     "corridor": "B",
     "trust": "LAB, T5-37 (2026-11-29): волна VOLT-АРСЕНАЛ, sd до первого рендера; Заказ автора 2026-11-29 (чат, дословно): «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто»",
     "verdict": "straddle (F-класс POSITION — посадка верхом) + deep cleavage — два носителя; локти на спинке — прикрытие-геометрия (соски за предплечьями, раскол открыт); спинка стула — рама-гэп между досками (без слова «рамка»: геометрия «through the chair's back»); подбородок на руках — POV-контакт (она смотрит сквозь доски на зрителя)",
@@ -26725,6 +26725,11 @@
   }
  },
  "changelog": [
+  {
+   "version": "1.29.0",
+   "date": "2026-11-30",
+   "note": "В66 ВОЛНА «each word draws» (проза-аудит 2026-11-30, закон В66/LAWS §31): корень диалекта выкорчеван в ИСТОЧНИКЕ — 48 носителей specs/carriers.json переведены на данбоoru-токены (apex/arithmetic/verdict/argument/claim/map/field/reading-through → chest leading the lean / hem failing to cover / buttons straining / seam pulling / visible through / tan lines showing; имена: Forearm Tendon Raise, Strained Vein Side, Spore-Dotted Skin, Denim Press, Goosebump Spread, Open-Back Expanse), зеркало mini-services/ecchi-oracle/taxonomy/source/carriers.json синхронно байт-в-байт (version-equality тест); CR-коды, классы и mech_groups не тронуты (462). 31 карта одним проходом (pattern + components.pose + combo.juice): Y1 Y81 Y86 Y89 Y107 Y150 Y163 Y176 Y186 Y189 Y195 Y219 Y228 Y265 Y340 Y398 Y404 Y431 Y433 Y436 Y442 Y458 Y471 Y543 Y545 Y546 Y551 Y555 Y561 Y563 Y565; fallout-вплетение 1:1 перерождено от новых фраз (Y579 seat edge); «—»-карты без эрот-маркеров (замок test_dirty_audit цел), Y362 гроссбух — настоящий предмет сцены, не тронут; dresser combo_book CB-RP-21: хвост «the shoulder's argument honest» → «shoulder planted» (dresser 1.11.1)."
+  },
   {
    "version": "1.28.0",
    "date": "2026-11-30",

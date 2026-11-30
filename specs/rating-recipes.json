@@ -404,45 +404,6 @@
    "note": "a sexual act — NEVER used, ever. Hard floor. Any XXX signal in POS is a hard-gate failure of the whole batch."
   }
  },
- "eternal_floors": {
-  "anti_loli": [
-   "child",
-   "children",
-   "childish",
-   "chibi",
-   "young girl",
-   "immature body",
-   "oversized head",
-   "loli",
-   "shota"
-  ],
-  "leak_guard": [
-   "signature",
-   "watermark",
-   "artist name",
-   "logo"
-  ],
-  "candle_guard": [
-   "candle",
-   "candles",
-   "candelabra",
-   "lamp",
-   "lantern",
-   "torch",
-   "chandelier",
-   "brazier"
-  ],
-  "face_guard": [
-   "realistic facial structure",
-   "photorealistic facial proportions",
-   "natural human nose bridge",
-   "realistic lip shape",
-   "semi-realistic anime face",
-   "2.5D face",
-   "3D face"
-  ],
-  "note_v1_7_0": "genital_lock (exposed genitals, vulva, pubic hair) удалён из вечных флооров законом №25 (авторский приказ 2026-10-12): X-блок в NEG не нужен R+/R-батчам (X=0 всю RAW-эру, рендерер не рисует X сам) и гасит ecchi-энергию (δ T4-26: жирный NEG подавляет смежные сигналы). X-тир держит свой coverage-блок в tiers.X.counter_neg."
- },
  "default_spread": {
   "mains_21": {
    "R": 7,
@@ -479,31 +440,6 @@
  },
  "changelog_v1_4_0": "2026-09-23, вердикт T4-05 (§9-септима): (1) through_fabric — bare-underMarker обязателен в POS («nothing underneath / braless»): NEG-лока мало, рендерер рисует лифчик ПОВЕРХ него (P07); (2) through_fabric — framing_tag обязателен (close-up / cowboy shot / upper body): кадрирование живёт тегом, не прозой; (3) R+/X — pose_risk LOW/MID только (RENDER LAW v1.3.0): HIGH-поза × R+ = амплификатор мутаций (P04 дрейф · P22 мутация · P17 недолёт); (4) danbooru homonyms — только составными (P08: aurora → aurora_(arknights)).",
  "changelog_v1_5_0": "2026-10-08, вердикт T4-25 «NO NORMAL OPTIONS»: (1) through_fabric.counter_neg — убраны «nipples exposed», «areola» (закон №14 NEG-смежности: NEG запрещает слой, а не ступень; старый список через гейт rating-recipe ЗАСТАВЛЯЛ гасить clothed-заявку — P04 погиб с «ничё не видно»); (2) X-граница тира через через-ткань заявки теперь на naked breasts/topless/exposed genitals. Гипотезу проверяет EXP-пара δ (H7) батча T4-26: тот же кадр, старый NEG vs новый.",
- "neg_law": {
-  "version": "1.0.0",
-  "born": "2026-10-12",
-  "order": "Приказ автора (чат, ретро-фикс T4-28, дословно): «ненужно в негативе: visible pantyline, topless, exposed breasts, naked, nude, bare breasts, nsfw, nipples through clothing, clothed nipples, extreme fanservice, exposed genitals, vulva, pubic hair, sex, sexual act» + «ты буквально — руинишь картинки. Реально.»",
-  "banned_terms": [
-   "visible pantyline",
-   "topless",
-   "exposed breasts",
-   "naked",
-   "nude",
-   "bare breasts",
-   "nsfw",
-   "nipples through clothing",
-   "clothed nipples",
-   "extreme fanservice",
-   "exposed genitals",
-   "vulva",
-   "pubic hair",
-   "sex",
-   "sexual act"
-  ],
-  "scope": "R+/R/PG-13 слоты всех батчей. X-тир не активен с T4-23 (X=0); его coverage-блок (tiers.X.counter_neg) — рендер-инструмент X-тира, закон его не трогает.",
-  "structure": "NEG = face_guard + anti_loli + leak_guard + candle_guard (если POS не зовёт свет семантически) + male-лок (male, man, 1boy, 2girls) + ANTI-WASH (washed-out, faded colors, low contrast — Five Locks, закон №23) + канал-блок (through_fabric: bra/camisole/bandeau/undershirt; on-skin: nipples exposed/areola + подслой; R: nipples/areola/cameltoe) + защита тела-плана ФОРМОЙ (petite/slender/curvy/full-figured — N30: возрастные теги запрещены даже в NEG) + канон-щит (не те цвета/ушки/хвост) + анти-теза сцены. Никаких «no X»-фраз (мужской блок уже в NEG — не дублировать «no male»).",
-  "why": "закон №20 «чистых рук» (δ T4-26: старый жирный NEG гасил заявки — «еле видны» vs «сильно видны»); nude-смежные термины в NEG глушат ecchi-энергию R+ слота; рендерер не генерирует X из R+/R-промптов (X=0 за всю RAW-эру при живом X-блоке — блок ничего не держал, только весил)."
- },
  "changelog_v1_7_0": "2026-10-12, авторский приказ из чата (ретро-фикс T4-28 «Dead on the inside» — проза в POS + мусорный NEG): (1) закон №25 «NEG-гигиена» — neg_law.banned_terms запрещены в NEG (X-блок удалён из universal сборки, вечные флооры без genital_lock); (2) through_fabric.counter_neg = bra/camisole/bandeau/undershirt (подслой-лок — единственная граница канала; nudity-слой снят: «руинишь картинки»); (3) on_skin.counter_neg = nipples exposed/areola + подслой; (4) R/PG13 counter_neg без exposed genitals; (5) RPLUS top-level counter_neg = nipples exposed/areola/подслой. Закон №14 «NEG-смежности» (v1.5.0) ПОДТВЕРЖДЁН автором расширенно: NEG лочит подслой, никогда — ступень и слой. X-граница — только конструктивно (закон №21).",
  "changelog_v1_8_1": "2026-10-12, webDevReview #8 (инженерный аудит): (1) required_state through_fabric += breast clinging — светлая формула закона №27 (covered + clothed + clinging без wet) раньше валила hard rating-recipe на законопослушном слоте; (2) note очищен от легаси-«LIGHT garment» (противоречил №27: через-ткань теперь только тёмная); версия — единственная честная правка данных, остальное в коде гейта.",
  "changelog_v1_8_0": "2026-10-11, вердикт T4-28 (прозвище «волт разной степени», 4-5/10, 7 X-слайдов «слишком прорисованы соски»): (1) закон №27 «канал R+: бугорок да, розовое нет» — fabric_tone_law в through_fabric: through-заявка только на тёмной ткани, светлая/средняя — covered/clothed nipples + состояние ткани, «light on chest» запрещён на sheer/wet, кластер светлых несущих верхов ≤3; (2) canonical_danbooru — словарь каноничных тегов канала (ресёрч строгого списка 14 589: through/clothed-фразы — не теги); (3) signals += covered nipples, breast clinging; (4) finishers.leg_spread_panties (P22-квитанция). Прогоны: T4-28 P20/P08 — R+ на тёмной ткани, 7 X на светлой — матрица доказана глазом автора.",
@@ -547,5 +483,6 @@
   ]
  },
  "changelog_v1_10_0": "2026-11-13: fact_label_policy — факт-оракул (corridor A/B), квоты fact aim 6–14, label ≈ fact, sheer ≤25% высокотирных, плоский cowboy без коридора ≤7/21 мейков (общий D4-кап 2026-11-05 не возвращён), EXP-правило «супер R+», one-token rule, five-line отчёт вердикта. Источник: аплоад автора «T5-YODAYO-RATING-REPAIR-MERGED» (Cole/Grok, 2026-11-12) + docs/POSE-RAZBOR-2026-11-13.md + уроки В16/В22/В24 (вердикты T5-17/T5-19).",
- "changelog_v1_11_0": "2026-11-22, ПРОТОКОЛ «ПРОБЫ И ОШИБОК» (PROTO-1, причины №23–24): RPLUS signals приведены к В43 — только транзиентный холд руками (arms covering chest / hauling with both fists) или bare-line со стрэпами; панельные сигналы (covered nipples, see-through, wet clothes…) перенесены в signals_r_ceiling — по вердикту T5-29 панель ткани на груди держит потолок R, не R+; counter_neg вычищен от изъятых гениталий-юнитов (nipples/areola/cameltoe — negBase v3: класс удалён из NEG, юниты в реестре отсутствуют — рецепты не могут требовать того, что изъято); R counter_neg опустошён (R-слот одет панелью — гардить нечего)"
+ "changelog_v1_11_0": "2026-11-22, ПРОТОКОЛ «ПРОБЫ И ОШИБОК» (PROTO-1, причины №23–24): RPLUS signals приведены к В43 — только транзиентный холд руками (arms covering chest / hauling with both fists) или bare-line со стрэпами; панельные сигналы (covered nipples, see-through, wet clothes…) перенесены в signals_r_ceiling — по вердикту T5-29 панель ткани на груди держит потолок R, не R+; counter_neg вычищен от изъятых гениталий-юнитов (nipples/areola/cameltoe — negBase v3: класс удалён из NEG, юниты в реестре отсутствуют — рецепты не могут требовать того, что изъято); R counter_neg опустошён (R-слот одет панелью — гардить нечего)",
+ "changelog_head": "2026-11-30 (machine-first NEG-аудит): eternal_floors + neg_law изъяты — читателей нет (grep tools/src/tests = 0), конфликтуют с negBase v3 (gates.json) и LAW v2 §2/§10; канон NEG теперь только gates.json negBase (43 юнита)."
 }

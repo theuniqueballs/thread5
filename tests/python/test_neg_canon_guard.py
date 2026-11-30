@@ -69,8 +69,8 @@ class TestNegCanonSpec(unittest.TestCase):
         self.assertEqual(er["order_invariants"], {"SO-09": ["pink glasses"]})
 
     def test_registry_chain(self):
-        self.assertEqual(self.reg["version"], "1.11.0")  # 1.11.0 — label секций (тикет #10); 1.10.0 — specialCharter (тикеты #8/#9); 1.9.0 — carrierTruth (тикет #7/В61)
-        self.assertEqual(len(self.reg["gates"]), 42)  # 42 — +specialCharter (тикеты #8/#9); 41 — carrierTruth (тикет #7/В61)
+        self.assertEqual(self.reg["version"], "1.12.0")  # 1.12.0 — skinCast в замок (NEG-аудит 2026-11-30); 1.11.0 — label секций (тикет #10)
+        self.assertEqual(len(self.reg["gates"]), 43)  # 43 — +skinCast в замок (NEG-аудит 2026-11-30); 42 — +specialCharter (тикеты #8/#9)
         row = next(g for g in self.reg["gates"]
                    if g["section"] == "negCanonGuard")
         self.assertEqual(row["impl"],

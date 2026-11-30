@@ -78,8 +78,8 @@ class TestVoltRunSpec(unittest.TestCase):
         self.assertEqual(g["groupMin"], 2)
 
     def test_registry(self):
-        self.assertEqual(self.reg["version"], "1.11.0")  # 1.11.0 — label секций (тикет #10); 1.10.0 — specialCharter (тикеты #8/#9); 1.9.0 — carrierTruth (тикет #7/В61)
-        self.assertEqual(len(self.reg["gates"]), 42)  # 42 — +specialCharter (тикеты #8/#9); 41 — carrierTruth (тикет #7/В61)
+        self.assertEqual(self.reg["version"], "1.12.0")  # 1.12.0 — skinCast в замок (NEG-аудит 2026-11-30); 1.11.0 — label секций (тикет #10)
+        self.assertEqual(len(self.reg["gates"]), 43)  # 43 — +skinCast в замок (NEG-аудит 2026-11-30); 42 — +specialCharter (тикеты #8/#9)
         row = next(g for g in self.reg["gates"] if g["section"] == "voltRun")
         self.assertEqual(row["impl"], ["check_volt_run"])
         self.assertEqual(row["receiptField"], "volt_run")

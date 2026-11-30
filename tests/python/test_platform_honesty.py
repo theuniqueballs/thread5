@@ -31,7 +31,7 @@ sys.path.insert(0, str(REPO / "tools"))
 
 GATES_PY = REPO / "tools" / "gates.py"
 T5_27 = REPO / "batches" / "T5-27.md"
-T5_27_RECEIPT = REPO / "specs" / "gate-receipts" / "2026-11-20-T5-27-v1.json"
+T5_27_RECEIPT = REPO / "specs" / "gate-receipts" / "2026-11-30-T5-27-v2.json"
 GITATTR = REPO / ".gitattributes"
 
 

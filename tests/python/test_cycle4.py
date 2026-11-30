@@ -186,7 +186,7 @@ class TestTagOrderV(unittest.TestCase):
 
     def test_section(self):
         d = load("raw-plus.json")
-        self.assertEqual(d["version"], "3.0.0")  # 3.0.0 — закон языка В66; tag_order жив
+        self.assertEqual(d["version"], "3.1.0")  # 3.1.0 — миграция ARS V1.1 (PROSE PLUS v3 единственный стандарт, RAW+ изъято); В66/tag_order живы
         self.assertIn("tag_order", d)
         self.assertIn("primary_registers", d["tag_order"])
         self.assertIn("secondary_registers", d["tag_order"])
@@ -306,7 +306,7 @@ class TestPregarmentJ(unittest.TestCase):
 
     def test_dresser_law_section(self):
         d = load("dresser.json")
-        self.assertEqual(d["version"], "1.11.0")  # 1.11.0 — niche_volt (T5.2); 1.10.0 — two_carrier В52/В53; 1.9.0 — комбо-книга (диета 40)
+        self.assertEqual(d["version"], "1.11.1")  # 1.11.1 — В66 точечная (CB-RP-21 сок); 1.11.0 — niche_volt (T5.2); 1.10.0 — two_carrier В52/В53; 1.9.0 — комбо-книга (диета 40)
         self.assertIn("pregarderobe", d)
         self.assertIn("КУЛДАУНЕ", d["pregarderobe"]["law"])
         self.assertIn("вечного бана нет", d["pregarderobe"]["law"])

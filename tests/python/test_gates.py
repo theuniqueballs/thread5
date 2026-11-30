@@ -116,7 +116,7 @@ class TestCorridor(unittest.TestCase):
 
 class TestYRange(unittest.TestCase):
     def test_range_from_live_registry(self):
-        ycards = gates.load_y_cards()  # живой camera.json (521 карта)
+        ycards = gates.load_y_cards()  # живой camera.json (583 карты)
         self.assertGreaterEqual(len(ycards), 500)
         r = gates.y_range(ycards)
         self.assertTrue(r.startswith("Y1–Y"), r)

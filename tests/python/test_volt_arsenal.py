@@ -69,9 +69,9 @@ class TestVoltArsenalSpec(unittest.TestCase):
         cls.vocab = set(cls.dresser["y_stack"]["combo_book"]["tag_vocab"])
 
     def test_versions(self):
-        self.assertEqual(self.cam["version"], "1.28.0")
-        self.assertIn("1.28.0", self.cam["y_cards"]["law"])  # 1.28.0 — В66 паттерн-закон
-        self.assertIn("1.28.0", json.dumps(self.cam["changelog"][0]))  # 1.28.0 — В66 (chest map искоренён в Y24)
+        self.assertEqual(self.cam["version"], "1.29.0")  # 1.29.0 — В66 волна «each word draws»
+        self.assertIn("1.29.0", self.cam["y_cards"]["law"])  # 1.29.0 — В66 волна (носители-фразы данбоoru-first)
+        self.assertIn("1.29.0", json.dumps(self.cam["changelog"][0]))  # 1.29.0 — В66 волна (48 носителей + 31 карта)
         self.assertEqual(len(self.cam["y_cards"]["cards"]), 583)  # 559 + 24
 
     def test_wave_exists_and_lab(self):

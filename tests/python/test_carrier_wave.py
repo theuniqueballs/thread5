@@ -69,8 +69,8 @@ class TestCarrierWave(unittest.TestCase):
 
     # ------------------------------------------------------------ версии
     def test_versions(self):
-        self.assertEqual(self.cam["version"], "1.28.0")  # 1.27.0 — волна VOLT-АРСЕНАЛ; 1.23.0 — era-сплит (В52); 1.28.0 — В66/Prose PLUS v3
-        self.assertEqual(self.dr["version"], "1.11.0")  # 1.11.0 — niche_volt (ПЛАН 5.5 T5.2); 1.10.0 — two_carrier (В52/В53)
+        self.assertEqual(self.cam["version"], "1.29.0")  # 1.28.0 — В66/Prose PLUS v3; 1.29.0 — В66 волна «each word draws» (48 носителей + 31 карта)
+        self.assertEqual(self.dr["version"], "1.11.1")  # 1.11.1 — В66 точечная (CB-RP-21 сок); 1.11.0 — niche_volt (ПЛАН 5.5 T5.2); 1.10.0 — two_carrier (В52/В53)
 
     def test_registry_size_and_law_note(self):
         self.assertEqual(len(self.cam["y_cards"]["cards"]), 583)  # 559 + волна VOLT-АРСЕНАЛ Y560–Y583 (1.27.0)
