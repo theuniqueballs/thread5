@@ -181,11 +181,12 @@ class TestRacesZ(unittest.TestCase):
 
 
 class TestTagOrderV(unittest.TestCase):
-    """пункт В: закон тег-порядка в raw-plus v2.3.0."""
+    """пункт В: закон тег-порядка в raw-plus v2.3.0 (жив в v3.0.0 —
+    Prose PLUS v3 меняет ЗАКОН ЯЗЫКА, не порядок регистров)."""
 
     def test_section(self):
         d = load("raw-plus.json")
-        self.assertEqual(d["version"], "2.3.0")
+        self.assertEqual(d["version"], "3.0.0")  # 3.0.0 — закон языка В66; tag_order жив
         self.assertIn("tag_order", d)
         self.assertIn("primary_registers", d["tag_order"])
         self.assertIn("secondary_registers", d["tag_order"])

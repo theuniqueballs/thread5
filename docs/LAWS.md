@@ -29,7 +29,8 @@ A + B нахуй хуйня всякая». Код — внутренний id �
   В56 fact-слой заявки R+ · В57 прямой ню-токен ·
   В58 NEG не глушит носитель · В59 гравитационный якорь ·
   В60 лестница носителей R+ · В61 данбоору-носители · В62 устав SO-дорожки ·
-  В63 арсенал, не приём · В64 литералистика · В65 комбо-реализация
+  В63 арсенал, не приём · В64 литералистика · В65 комбо-реализация ·
+  В66 каждое слово рисуется (Prose PLUS v3)
 
 **Волны поз** (семейство → имя; полный реестр — `family_labels` в
 specs/poses.json, 64 семейства):
@@ -223,8 +224,9 @@ Tier-таблица автора:
 RAW+ = доказанный Danbooru-скелет + PH-наработки тегами. **БЕЗ прозы в POS.**
 Шаблон POS:
 
-PROSE PLUS (raw-plus.json v2.2.0, 2026-11-16 + вердикт 2026-11-19; практика
-T5-12…T5-25 закодирована) — POS ≥4 семантических строк, строка ≤200 знаков:
+PROSE PLUS (raw-plus.json v3.0.0, 2026-11-16 + вердикты 2026-11-19/21 +
+закон языка v3 2026-11-30; практика T5-12…T5-37 закодирована) — POS ≥4
+семантических строк, строка ≤200 знаков: (язык строк — В66, §31)
 
 ```
 [OPENER — строка 1] masterpiece, best quality, absurdres, intricate details,
@@ -1007,4 +1009,56 @@ wet clothes / underboob…) — 0.05. 19/20 R+ слотов без единог�
    стема); разнообразие ИСПОЛНЕНИЯ — на писце, критерий зрячий:
    первый взгляд автора (AGENTS №8). camera.json 1.13.0+ y_assembly
    несёт правило combo_realization.
+
+## 31. КАЖДОЕ СЛОВО РИСУЕТСЯ — В66 · PROSE PLUS v3 (срыв T5-37, 2026-11-30)
+
+Приговор автора по рендеру T5-37: в POS ушла стеснительная/
+шекспировская проза — модель нарисовала КАРТУ на груди от «fabric
+stretched taut across the **chest map**» (Y24 → P19, вплетение 1:1).
+Батч был крут ВОВРЕКИ этой прозе, не благодаря ей: удача ≠ разрешение
+на мусор. Возвращён в полную силу старый закон T4: **в промпт — в
+основном только рисуемое**; вайб, настроение, палитра доезжают вещью,
+светом, жестом, цветом — не стихами.
+
+**В66 — каждое слово рисуется:**
+
+1. Каждое слово POS отвечает на вопрос «что модель нарисует?». Не
+   отвечает — вон из POS (шапка/THESIS/метаданные). Модель литеральна
+   (В64): назвал предмет — получи предмет; ПОЭТИЧЕСКИЙ СИНОНИМ =
+   ложный объект на теле/в сцене. Класс бага, зафиксированный глобально:
+   метафора → карта на коже.
+2. Метафоры-объекты запрещены: map/atlas/ledger/poem/verse/hymn/
+   psalm/field в переносном смысле о теле, ткани, свете, сцене.
+   Было/стало (формула автора): chest map → «fabric stretched tight
+   over the breasts» / «tight fabric on chest»; «elbow's map» → «the
+   sheet's fold holding the elbow's shape»; «her footprints keeping
+   her ledger» → «wet footprints drying on the flagstones». Настоящий
+   предмет сцены (карта на стене, гроссбух на столе) — легален
+   пометкой [INTENTIONAL].
+3. NL — короткий present action, один главный жест. Литературные
+   периоды — мусор в промпте: «no claim carried — the dress is only
+   cloth in the moving warmth» (T5-37, ×7) → «thin sundress printed
+   close by the walk, no bra, the cloth clinging with each step».
+   Подпись «— the X is the claim, Y-made» — установленный формат, не
+   поэтизируется; служебные слова (claim/corridor/carrier) прозой в
+   POS не пересказываются.
+4. R+ — якорь, не эвфемизм (В63/В64): handbra / taped nipples /
+   pasties / underboob / sideboob / see-through / deep cleavage /
+   string bikini / towel only / covering breasts / between the knees
+   — буквальными токенами в первых ~40 («хочешь канал — пиши его
+   буквальным данбоору-токеном, без поэзии и без стеснения»,
+   rating-techniques 1.11.0). Стеснение рождает эвфемизм, эвфемизм
+   рождает ложный объект.
+5. Y-карта вплетается 1:1 только drawable-clean: карта с метафорой
+   чинится В ИСТОЧНИКЕ (camera.json), слот её не «украшает» и не
+   пересказывает — правка промпта мимо карты запрещена (§17;
+   прецедент Y24 «chest map» → 1.28.0 «fabric stretched tight over
+   the breasts»).
+6. Машина: gates.json 1.33.0 posFloors.metaphorObjects — фразы
+   (chest map, elbow's map, no claim carried…) и предметные
+   метафоры (map/atlas/ledger/poem/verse/hymn/psalm/field), WARN,
+   [INTENTIONAL]-освобождение, applyFrom 38. Писец: raw-plus.json
+   3.0.0 (закон + примеры «было/стало»), EARTH §1 + чеклисты,
+   bans.json (Tsubaki-банк «chest map» — рядом с «camera [a-z]+»).
+
 

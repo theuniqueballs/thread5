@@ -223,6 +223,21 @@ SO-13…21 — легаси, история заперта. Носители В6
         # перегенерация MD из JSON без перегона батча (версия гейтов/ша/
         # вердикт — ровно те, что зафикированы, проверка №13 валидатора)
 Выход: 0 = PASS · 1 = FAIL · 2 = битый вызов · 3 = краш инструмента.
+
+v1.33.0 (2026-11-30, Prose PLUS v3 / В66 «каждое слово рисуется», срыв
+T5-37 P19: «fabric stretched taut across the chest map» → модель
+нарисовала КАРТУ на груди, Y24 вплетением 1:1; автор: «Одно дело —
+предложение про картинку, другое — засорять POS стихами»):
+posFloors.metaphorObjects — фразы-метафоры (chest map / elbow's map /
+map's every letter / no claim carried / no claim riding) и предметные
+метафоры (map/atlas/ledger/poem/verse/hymn/psalm/field о теле/ткани/
+свете) в POS → WARN: поэтический синоним = ложный объект в кадре;
+[INTENTIONAL] освобождает (настоящий предмет сцены); applyFrom 38 —
+T5-37 сдана до закона, история не бьётся (AGENTS №3). Замена —
+физикой, не поэзией (формула автора: chest map → fabric stretched
+tight over the breasts / tight fabric on chest). Писец-слой: raw-plus.json
+3.0.0 (закон языка + примеры «было/стало»), LAWS §31, EARTH §1 +
+чеклисты, bans.json (Tsubaki-банк). Тест tests/python/test_metaphor_floor.py.
 """
 
 import hashlib
@@ -3340,6 +3355,43 @@ def check_pos_floors(slots, text, oc_names, warns, batch_no=-1):
                          "Camera→камеры, вердикт T5-36); ракурс — точкой "
                          "зрения (from below/over-shoulder/close on X), "
                          "предмет — [INTENTIONAL] или буквальным тегом"))
+
+    # v1.33.0 В66 (Prose PLUS v3, срыв T5-37 P19/Y24 «chest map» →
+    # модель нарисовала карту на груди): поэтический синоним = ложный
+    # объект на теле/в сцене. Два словаря posFloors.metaphorObjects:
+    # phrases — готовые метафоры и системная проза («no claim carried —
+    # …»), nouns — предметные слова, чей переносный смысл рисуется как
+    # предмет (map/atlas/ledger/poem/verse/hymn/psalm/field);
+    # [INTENTIONAL] освобождает (настоящий предмет сцены легален —
+    # карта на стене, гроссбух на столе); applyFrom 38.
+    mo = cfg.get("metaphorObjects") or {}
+    mo_phrases = mo.get("phrases") or []
+    mo_nouns = mo.get("nouns") or []
+    mo_from = int(mo.get("applyFrom", 10 ** 9))
+    if (mo_phrases or mo_nouns) and not (0 <= batch_no < mo_from):
+        for s in slots:
+            pos_l = (s.pos or "").lower()
+            if not pos_l or "[intentional]" in pos_l:
+                continue
+            for ph in mo_phrases:
+                if re.search(rf"\b{re.escape(ph)}\b", pos_l):
+                    warns.append(
+                        (s.sid, "pos-floors",
+                         f"метафора-объект «{ph}» в POS — модель литеральна "
+                         "(В66, Prose PLUS v3): поэтический синоним = "
+                         "ложный объект в кадре (chest map → fabric "
+                         "stretched tight over the breasts); замена — "
+                         "физикой, не поэзией; настоящий предмет сцены — "
+                         "[INTENTIONAL]"))
+            for noun in mo_nouns:
+                if re.search(rf"\b{re.escape(noun)}\b", pos_l):
+                    warns.append(
+                        (s.sid, "pos-floors",
+                         f"слово-предмет «{noun}» в POS — метафора-объект? "
+                         "(В66, Prose PLUS v3): переносный смысл рисуется "
+                         "как предмет (map → карта на коже, ledger → "
+                         "гроссбух в кадре); настоящий предмет сцены — "
+                         "[INTENTIONAL], метафора — физической заменой"))
 
 
 def check_race_cast(header, slots, statuses, warns, fails, batch_no=-1, oc_names=(), retro=False):

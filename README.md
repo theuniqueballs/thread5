@@ -59,7 +59,8 @@ Batch-Prompt Conveyer Belt
   палитры ×305 — palettes 1.19.0 (волны 11–13 приняты автором в
   canon 2026-11-26 «Да забери ты уже эти палитры ебаные»; волна 17 «носители»
   P297–P305, trial до вердикта T5-33); **Y-множество ×583 — camera.json
-  1.27.0, Y-first + Y-STAMP (вплетение 1:1) + POV-якоря В37 + траст-слой +
+  1.28.0 (1.27.0 — волна VOLT-АРСЕНАЛ; 1.28.0 — В66 паттерн-закон:
+  chest map → fabric stretched tight over the breasts), Y-first + Y-STAMP (вплетение 1:1) + POV-якоря В37 + траст-слой +
   юри-домен Y531–Y538 + Y580–Y583 (пара-геометрия, garment_pair) +
   волна VOLT-АРСЕНАЛ Y560–Y583 (2026-11-29, приказ «осваивай арсенал наглых
   lewd тегов… как будто дышишь»: 24 modern-карты данбоору-first — каналы В63
@@ -76,7 +77,9 @@ Batch-Prompt Conveyer Belt
   **marks.json 1.0.0 — 42 метки, рейтинг-нейтральные (пункт И)**;
   **oc-candidates.json 1.4.0 — кандидаты в ОС: 27 trial (статусы
   passed/promoted/pending), вердикт только автора (пункт Д)**; `gates.json`
-  1.32.0 (вердикт T5-36 «прыжок для VOLT» 2026-11-29: В63 арсенал —
+  1.33.0 (2026-11-30, Prose PLUS v3 / В66 «каждое слово рисуется»:
+  posFloors.metaphorObjects — метафора-объект = ложный предмет в кадре,
+  WARN, applyFrom 38; 1.32.0 — вердикт T5-36 «прыжок для VOLT»: В63 арсенал —
   carrierTruth дословарь deep cleavage/string bikini/covering breasts/
   towel only + портфель каналов-носителей по R+-слотам, WARN applyFrom 37;
   В64 литералистика — posFloors.metaWords, техника-слова-предметы
@@ -119,8 +122,9 @@ Batch-Prompt Conveyer Belt
   + `gate-registry.json` 1.11.0
   (реестр «гейт → код → тест → квитанция», 42 секции — 42-я specialCharter
   В62, тикеты #8/#9; 1.11.0 — `label`: человеческое название у каждой
-  секции — «carrierTruth данбоору-носители», тикет #10); `raw-plus.json` 2.3.0
-  (PROSE PLUS + закон ТЕГ-ПОРЯДКА, LAWS §20); `delivery-stats.json` 0.16.0
+  секции — «carrierTruth данбоору-носители», тикет #10); `raw-plus.json` 3.0.0
+  (PROSE PLUS + закон ТЕГ-ПОРЯДКА LAWS §20 + ЗАКОН ЯЗЫКА v3 / В66: каждое
+  слово POS рисуется — метафора-объект = ложный предмет, LAWS §31); `delivery-stats.json` 0.16.0
   (101 канал, волна 16); **`delivery-index.json` 1.4.0 — статус сдачи
   draft/ready/delivered/superseded + поле mode (CLOCK-дисциплина Коула §4),
   единственный вход окна/жребия/CI; SO-записи (mode SPECIAL) — страж
@@ -216,11 +220,13 @@ Batch-Prompt Conveyer Belt
 
 ## Законы кратко
 
-- Формат: **PROSE PLUS** (raw-plus.json 2.3.0: Danbooru-скелет в OPENER +
-  NL-ядро заявки строкой «— the X is the claim, Y-made»; без метафор),
+- Формат: **PROSE PLUS** (raw-plus.json 3.0.0: Danbooru-скелет в OPENER +
+  NL-ядро заявки строкой «— the X is the claim, Y-made»; ЗАКОН ЯЗЫКА v3
+  / В66 — каждое слово рисуется: chest map → fabric stretched tight over
+  the breasts, NL — present action, R+ — якорями, не эвфемизмами),
   24 слота = 3 OC + 21 мейн + EXP-оверлей
 - **Y-first**: слот с заявкой собирается ОТ Y-карты (активный диапазон —
-  из живого `specs/camera.json`, сейчас 1.27.0 / 583 карт; статические
+  из живого `specs/camera.json`, сейчас 1.28.0 / 583 карт; статические
   диапазоны эпохи Y1–Y18 изъяты из доков — двойной аудит P0-03) — комбо
   экспозиция+поза+POV+камера+профайлинг; PL-каталог — слой поддержки;
   В31: коридор = физика в POS, не поле; R-спред несёт класс раскрытия;
