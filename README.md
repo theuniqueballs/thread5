@@ -4,7 +4,7 @@ Batch-Prompt Conveyer Belt
 Конвейер промпт-батчей для аниме-рендеров (Tsubaki.2 Pro → Yodayo).
 Наследник THREAD 4 — на новом ядре, без посредников.
 
-> **Статус: 5.2 BETA** (счётчики пересчитаны из живых реестров 2026-11-23 —
+> **Статус: 5.3 BETA — machine-first** (оверол 2026-11-30: LAWS v2 machine-first, ARS NOVEAU V1.1, PROSE PLUS v3 = единственный стандарт (имя RAW+ изъято), В66-волна danbooru-first по carriers/camera 1.29.0, skinCast в тройной замок registry 1.12.0; предыстория: счётчики 2026-11-23 —
 > «хирургия тройного вердикта»: три внешних ИИ-аудита от 2026-11-22, вербатим
 > `archive/2026-11-29-rules-diet/docs/CONSILIUM-TRIPLE-VERDICT-2026-11-22.md`, разбор — `docs/CONSILIUM.md`).
 > Гигиена: 2026-11-02 (винтаж T4 → `archive/`) и **2026-11-23** — вычищены
@@ -33,16 +33,16 @@ Batch-Prompt Conveyer Belt
   (бриф — по `_BRIEF-TEMPLATE.md`, с обязательным MODE: CLOCK/LAB/SURGERY/SPECIAL)
 - `special/` — SPECIAL ORDERS: штучки вне цикла (заказы автора: подарки, приколы, одна сцена) — SO-NN.md, тот же RAW+ формат, без раскрытия темы; SO-13…SO-18 + SO-22/SO-23 — синк заказов ботов FORGE (нумерация с конца наших, мост `specs/forge-bridge.json`)
 - `bot-forge/` — **FORGE: конвейер ботов Yodayo Tavern** (ростер, копировалки `tools/tokens.mjs`/`render-preview.ts`, шаблоны); вход и статус — `bot-forge/INDEX.md`; **запущен в пределах T5 2026-11-28 (дорожка картинок): вкладка FORGE в прилавке, заказы ботов на полке special/ под теми же гейтами**
-- `docs/ars/` — **ARS NOVEAU v2, солнечная система**: `00-OVERVIEW` (карта),
+- `docs/ars/` — **ARS NOVEAU V1.1, солнечная система (machine-first)**: `00-OVERVIEW` (карта, режимы, стыки L1–L4),
   `01-SOL` (ядро: идея, HEAT, истории, ЛУНА, фасеты до жребия) → `02-MERCURY` (каст, ULTIMATE
   DICE, Дрессер) → `03-VENUS` (сцена) → `04-EARTH` (сборка POS/NEG, slot budget) →
-  `05-FURNACE` (ревью, блокнот `specs/furnace-ledger.json`)
-- `docs/` — LAWS.md (физика системы), **AGENTS.md (правила агента: запреты,
+  `05-FURNACE` (ревью + СЕЛЕНИЙ-петля самообучения: ledger/moves/hypotheses/LEARNINGS, блокнот `specs/furnace-ledger.json`)
+- `docs/` — LAWS.md v2 (физика системы, machine-first §0–§31), **AGENTS.md (правила агента machine-first: запреты,
   прогон перед коммитом, режимы цеха — замена HANDOVER)**, TASTE,
   RENDERER_FACTS, NICHE, RENDER-TROUBLES (каталог проблем рендера +
   АНТИ-МОУВЗ §Е — библиотека гарантированного трупа),
   LIVING-NOTES (индекс; архив по месяцам — `archive/living-notes/`),
-  **TROUBLESHOOTING (топ-ошибок цеха)**, **ENGINEERING**
+  **TROUBLESHOOTING (топ-ошибок цеха)**, **VOLT.md (модуль VOLT-системы: ядро/носители/арсенал/гейты)**, **ENGINEERING**
   (инженерная карта: архитектура, контракты формата, тесты/CI, модель
   безопасности, реестр фиксов), CONSILIUM (внешние пакеты + вердикты),
   DIRTY-AUDIT (квитанция Y-аудита 2026-11-29 — в архив после вердикта
@@ -59,8 +59,9 @@ Batch-Prompt Conveyer Belt
   палитры ×305 — palettes 1.19.0 (волны 11–13 приняты автором в
   canon 2026-11-26 «Да забери ты уже эти палитры ебаные»; волна 17 «носители»
   P297–P305, trial до вердикта T5-33); **Y-множество ×583 — camera.json
-  1.28.0 (1.27.0 — волна VOLT-АРСЕНАЛ; 1.28.0 — В66 паттерн-закон:
-  chest map → fabric stretched tight over the breasts), Y-first + Y-STAMP (вплетение 1:1) + POV-якоря В37 + траст-слой +
+  1.29.0 (1.27.0 — волна VOLT-АРСЕНАЛ; 1.28.0 — В66 паттерн-закон:
+  chest map → fabric stretched tight over the breasts; 1.29.0 — В66 волна
+  «each word draws»: 48 носителей carriers.json + 31 карта данбоoru-first), Y-first + Y-STAMP (вплетение 1:1) + POV-якоря В37 + траст-слой +
   юри-домен Y531–Y538 + Y580–Y583 (пара-геометрия, garment_pair) +
   волна VOLT-АРСЕНАЛ Y560–Y583 (2026-11-29, приказ «осваивай арсенал наглых
   lewd тегов… как будто дышишь»: 24 modern-карты данбоору-first — каналы В63
@@ -119,12 +120,11 @@ Batch-Prompt Conveyer Belt
   R+: named object в тег-ране + зона грудь/низ + материал/холд носитель,
   процесс — только второй (two-carrier), WARN с T5-35; калибровка: ретро
   T5-34 ловит 13 из 15 ложных R+, P04/P13 чисто (тикет #5)**)
-  + `gate-registry.json` 1.11.0
-  (реестр «гейт → код → тест → квитанция», 42 секции — 42-я specialCharter
+  + `gate-registry.json` 1.12.0
+  (реестр «гейт → код → тест → квитанция», 43 секции — 43-я skinCast в тройной замок (P0-находка NEG-аудита 2026-11-30), 42-я specialCharter
   В62, тикеты #8/#9; 1.11.0 — `label`: человеческое название у каждой
-  секции — «carrierTruth данбоору-носители», тикет #10); `raw-plus.json` 3.0.0
-  (PROSE PLUS + закон ТЕГ-ПОРЯДКА LAWS §20 + ЗАКОН ЯЗЫКА v3 / В66: каждое
-  слово POS рисуется — метафора-объект = ложный предмет, LAWS §31); `delivery-stats.json` 0.16.0
+  секции — «carrierTruth данбоору-носители», тикет #10); `raw-plus.json` 3.1.0
+  (PROSE PLUS v3 = ЕДИНСТВЕННЫЙ стандарт, имя RAW+ изъято; закон ТЕГ-ПОРЯДКА LAWS §20 + ЗАКОН ЯЗЫКА v3 / В66: каждое слово POS рисуется — метафора-объект = ложный предмет, LAWS §31; NEG-канон минимальности: только то, что реально ломалось); `delivery-stats.json` 0.16.0
   (101 канал, волна 16); **`delivery-index.json` 1.4.0 — статус сдачи
   draft/ready/delivered/superseded + поле mode (CLOCK-дисциплина Коула §4),
   единственный вход окна/жребия/CI; SO-записи (mode SPECIAL) — страж
@@ -141,8 +141,7 @@ Batch-Prompt Conveyer Belt
   считает данбоору-носители; импорт из базового таксонома
   эччи-оракла + законы автора 2026-11-26 в principle.laws_author,
   sum_rules.hard_carriers),
-  `dresser.json` 1.5.0 (y_stack + **carrier-first В47** + ПРЕ-ГАРДЕРОБ с
-  кулдауном наборов 3 партии —
+  `dresser.json` 1.11.1 (y_stack + **carrier-first В47** + ПРЕ-ГАРДЕРОБ с кулдауном наборов 3 партии + В66 точечная CB-RP-21 —
   вердикт автора 2026-11-23 «комбо не должны навсегда баниться», LAWS §22);
   `salon.json`, `furnace-ledger.json`, `moves-ledger.json`, …)
 - `verdicts/` — вербатим-вердикты автора по батчам; **новая эра (двойной
@@ -220,13 +219,13 @@ Batch-Prompt Conveyer Belt
 
 ## Законы кратко
 
-- Формат: **PROSE PLUS** (raw-plus.json 3.0.0: Danbooru-скелет в OPENER +
+- Формат: **PROSE PLUS v3** (raw-plus.json 3.1.0 — единственный стандарт, имя RAW+ изъято: Danbooru-скелет в OPENER +
   NL-ядро заявки строкой «— the X is the claim, Y-made»; ЗАКОН ЯЗЫКА v3
   / В66 — каждое слово рисуется: chest map → fabric stretched tight over
   the breasts, NL — present action, R+ — якорями, не эвфемизмами),
   24 слота = 3 OC + 21 мейн + EXP-оверлей
 - **Y-first**: слот с заявкой собирается ОТ Y-карты (активный диапазон —
-  из живого `specs/camera.json`, сейчас 1.28.0 / 583 карт; статические
+  из живого `specs/camera.json`, сейчас 1.29.0 / 583 карт; статические
   диапазоны эпохи Y1–Y18 изъяты из доков — двойной аудит P0-03) — комбо
   экспозиция+поза+POV+камера+профайлинг; PL-каталог — слой поддержки;
   В31: коридор = физика в POS, не поле; R-спред несёт класс раскрытия;
@@ -247,4 +246,4 @@ Batch-Prompt Conveyer Belt
   · SPECIAL; счётчик CLOCK подряд — `t5delivery.py status`
 - Единственный законодатель — вердикт автора после рендера
 
-Полная версия законов: `docs/LAWS.md`. Правила для агентов: `docs/AGENTS.md`.
+Полная версия законов: `docs/LAWS.md` v2 (machine-first). Правила агента: `docs/AGENTS.md`. Модули: `docs/VOLT.md` (VOLT-система), `docs/NICHE.md` (machine-first).
