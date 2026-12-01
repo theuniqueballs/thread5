@@ -1,4 +1,4 @@
-"""Юнит-тесты posFloors.metaphorObjects (gates.json 1.33.0) — В66
+"""Юнит-тесты posFloors.metaphorObjects (gates.json 1.34.0 — пин обновлён с 1.33.0 — В66
 «КАЖДОЕ СЛОВО РИСУЕТСЯ» / Prose PLUS v3 (срыв T5-37, 2026-11-30).
 
 Инцидент: «fabric stretched taut across the chest map» (Y24 → P19,
@@ -50,7 +50,7 @@ class TestMetaphorObjects(unittest.TestCase):
         return [w for w in warns if "В66" in w[2]]
 
     def test_spec_pin(self):
-        self.assertEqual(gates.GATES.get("version"), "1.33.0")
+        self.assertEqual(gates.GATES.get("version"), "1.34.0")
         mo = self.cfg["metaphorObjects"]
         for ph in ("chest map", "elbow's map", "map's every letter",
                    "no claim carried", "no claim riding"):

@@ -24,7 +24,7 @@
 │   ├── lib/t5/guard.ts      опциональный T5_WRITE_TOKEN на пишущие эндпоинты
 │   └── app/api/t5/**        тонкие JSON-роуты над либами
 │
-├── tools/              ← печь (python, stdlib-only): gates.py (specs/gates.json v1.33.0),
+├── tools/              ← печь (python, stdlib-only): gates.py (specs/gates.json v1.34.0),
 │                         validate.py, window.py, taste.py, oracle.py, t5delivery.py,
 │                         testforge.py, renderqc.py, pregarment.py (см. docstring каждого)
 │

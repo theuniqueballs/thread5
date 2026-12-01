@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Anvil, ArrowUpRight, BookOpenText, Gift, Inbox, Layers, RefreshCw, Search, Sparkles, Wand2 } from 'lucide-react';
+import { Anvil, ArrowUpRight, BookOpenText, ClipboardList, Gift, Inbox, Layers, RefreshCw, Search, Sparkles, Wand2 } from 'lucide-react';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
@@ -12,11 +12,12 @@ import { CommandPalette } from '@/components/t5/command-palette';
 import { ForgeView } from '@/components/t5/forge-view';
 import { InboxView } from '@/components/t5/inbox-view';
 import { OraclePanel } from '@/components/t5/oracle-panel';
+import { QuizView } from '@/components/t5/quiz-view';
 import { FartBadge, GoldenThread, LongPressable, SoundToggle, burstConfetti, fartAt, startDisco, useKonami } from '@/components/t5/juice';
 import type { BatchListItem, ForgeBot, T5DocMeta } from '@/lib/t5/types';
 import { FORGE_BOT_SLUG_RE, T5_DOCS } from '@/lib/t5/types';
 
-type Tab = 'batches' | 'special' | 'inbox' | 'docs' | 'oracle' | 'forge';
+type Tab = 'batches' | 'special' | 'inbox' | 'docs' | 'oracle' | 'forge' | 'quiz';
 type View = { kind: 'list' } | { kind: 'batch'; slug: string } | { kind: 'special'; slug: string } | { kind: 'bot'; slug: string };
 
 const DEFAULT_DOC = 'LAWS';
@@ -31,6 +32,7 @@ const TAB_ACCENT: Record<Tab, string> = {
   docs: 'var(--t5-violet)',
   oracle: 'var(--t5-oracle)',
   forge: 'var(--t5-forge)',
+  quiz: 'var(--t5-quiz)',
 };
 
 interface HashState {
@@ -56,6 +58,7 @@ function parseHash(): HashState {
   if (raw === 'inbox') return { tab: 'inbox', view: { kind: 'list' }, doc: DEFAULT_DOC };
   if (raw === 'oracle') return { tab: 'oracle', view: { kind: 'list' }, doc: DEFAULT_DOC };
   if (raw === 'forge') return { tab: 'forge', view: { kind: 'list' }, doc: DEFAULT_DOC };
+  if (raw === 'quiz') return { tab: 'quiz', view: { kind: 'list' }, doc: DEFAULT_DOC };
   if (FORGE_BOT_SLUG_RE.test(raw)) {
     return { tab: 'forge', view: { kind: 'bot', slug: raw }, doc: DEFAULT_DOC };
   }
@@ -632,8 +635,8 @@ export default function Home() {
         if (view.kind !== 'list') backToList();
         return;
       }
-      if (/^[1-6]$/.test(e.key)) {
-        const order: Tab[] = ['batches', 'special', 'inbox', 'docs', 'oracle', 'forge'];
+      if (/^[1-7]$/.test(e.key)) {
+        const order: Tab[] = ['batches', 'special', 'inbox', 'docs', 'oracle', 'forge', 'quiz'];
         openTab(order[Number(e.key) - 1]);
         return;
       }
@@ -686,6 +689,7 @@ export default function Home() {
     { id: 'docs', label: 'Память', icon: <BookOpenText className="size-4" /> },
     { id: 'oracle', label: 'Оракул', icon: <Wand2 className="size-4" /> },
     { id: 'forge', label: 'FORGE', icon: <Anvil className="size-4" /> },
+    { id: 'quiz', label: 'Квиз', icon: <ClipboardList className="size-4" /> },
   ];
 
   return (
@@ -840,6 +844,7 @@ export default function Home() {
             onBack={backToList}
           />
         )}
+        {tab === 'quiz' && <QuizView />}
       </main>
 
       {/* подвал — прилипает к низу */}
@@ -856,7 +861,7 @@ export default function Home() {
             </p>
             <p className="mt-1.5">Thread 5 · наследие Thread 4 (45 батчей, 28 законов вкуса) · чат — двигатель, файлы — память</p>
             <p className="mt-1.5 font-mono text-[10px] tracking-wide text-zinc-600">
-              клавиши: 1–6 разделы · ⌘K палитра · [ ] соседний батч · Esc список · секрет: долгий тап на «5» или номер слота
+              клавиши: 1–7 разделы · ⌘K палитра · [ ] соседний батч · Esc список · секрет: долгий тап на «5» или номер слота
             </p>
           </div>
           <div className="flex flex-col items-end gap-2">

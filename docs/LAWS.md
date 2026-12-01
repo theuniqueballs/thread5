@@ -120,7 +120,7 @@ RAW+ → PROSE PLUS v3 (raw-plus.json; закон языка — В66, §31): Da
 ## 10. NEG-дисциплина v3 (вердикт 2026-11-03 «Чистка негатива»)
 
 NEG несёт ТОЛЬКО то, что реально ломалось или реально угрожает. Машина: gates.json § negBase, прогон negHygiene — WARN с T5-12.
-- **База (negBase.always, 30 юнитов)**: подпись/дежурные (`signature, watermark, artist name, logo`) + `1boy` + прибор-минимум (`candle, lamp`) + качество (`photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands`) + ANTI-WASH v2 (17 юнитов хромы).
+- **База (negBase.always, 43 юнита: 5 safety + 4 подписи + 1boy + 2 прибора + 6 качества + 17 ANTI-WASH + 4 безделушки + кожа/соски)**: подпись/дежурные (`signature, watermark, artist name, logo`) + `1boy` + прибор-минимум (`candle, lamp`) + качество (`photorealistic, 3d face, realistic facial structure, bad anatomy, extra fingers, bad hands`) + ANTI-WASH v2 (17 юнитов хромы).
 - **Изъято навсегда**: гениталии, возраст-стек (child…milf/mature female), `male, man`. Цветовые гарды волос — только canon-lock ОС (≤2 юнита); у рандомных девиц — никогда.
 - **Условные гарды** (`2girls`, `see-through`, `wet clothes`, `topless`…): только при референсе в POS (зеркало/мокрота/bare-state), иначе паразит.
 - **Семантические гарды ≤4/слот**: wrong-варианты и канон-локи с живой угрозой; больше — WARN.

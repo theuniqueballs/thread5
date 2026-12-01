@@ -85,15 +85,19 @@
   {
    "file": "T5-36.json",
    "batch": "T5-36"
+  },
+  {
+   "file": "T5-38.json",
+   "batch": "T5-38"
   }
  ],
  "stats": {
-  "high": 64,
-  "mid": 5,
-  "low": 144,
-  "judged_batches": 18,
-  "fact_hits": 15,
-  "fact_drifts": 68
+  "high": 73,
+  "mid": 7,
+  "low": 155,
+  "judged_batches": 19,
+  "fact_hits": 23,
+  "fact_drifts": 71
  },
  "cards": {
   "Y1": {
@@ -653,7 +657,7 @@
   "Y30": {
    "trust": "HIGH",
    "hits": 2,
-   "misses": 0,
+   "misses": 1,
    "neutral": 0,
    "fact_hits": 1,
    "fact_drifts": 0,
@@ -668,6 +672,11 @@
      "slot": "P13",
      "kind": "loved",
      "fact": "fact_ok"
+    },
+    {
+     "batch": "T5-38",
+     "slot": "P11",
+     "kind": "miss"
     }
    ]
   },
@@ -800,7 +809,7 @@
   "Y37": {
    "trust": "HIGH",
    "hits": 1,
-   "misses": 0,
+   "misses": 1,
    "neutral": 1,
    "fact_hits": 0,
    "fact_drifts": 0,
@@ -814,6 +823,11 @@
      "batch": "T5-29",
      "slot": "P11",
      "kind": "ok_with_issues"
+    },
+    {
+     "batch": "T5-38",
+     "slot": "P10",
+     "kind": "miss"
     }
    ]
   },
@@ -828,6 +842,21 @@
     {
      "batch": "T5-36",
      "slot": "P22",
+     "kind": "miss"
+    }
+   ]
+  },
+  "Y39": {
+   "trust": "LOW",
+   "hits": 0,
+   "misses": 1,
+   "neutral": 0,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P21",
      "kind": "miss"
     }
    ]
@@ -888,6 +917,21 @@
     }
    ]
   },
+  "Y46": {
+   "trust": "LOW",
+   "hits": 0,
+   "misses": 1,
+   "neutral": 0,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P34",
+     "kind": "miss"
+    }
+   ]
+  },
   "Y47": {
    "trust": "HIGH",
    "hits": 1,
@@ -906,6 +950,21 @@
      "slot": "P10",
      "kind": "fact_drift",
      "fact": "fact_drift"
+    }
+   ]
+  },
+  "Y49": {
+   "trust": "LOW",
+   "hits": 0,
+   "misses": 1,
+   "neutral": 0,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P32",
+     "kind": "miss"
     }
    ]
   },
@@ -969,6 +1028,51 @@
     }
    ]
   },
+  "Y55": {
+   "trust": "LOW",
+   "hits": 0,
+   "misses": 1,
+   "neutral": 0,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P26",
+     "kind": "miss"
+    }
+   ]
+  },
+  "Y57": {
+   "trust": "LOW",
+   "hits": 0,
+   "misses": 1,
+   "neutral": 0,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P09",
+     "kind": "miss"
+    }
+   ]
+  },
+  "Y59": {
+   "trust": "LOW",
+   "hits": 0,
+   "misses": 1,
+   "neutral": 0,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P27",
+     "kind": "miss"
+    }
+   ]
+  },
   "Y60": {
    "trust": "HIGH",
    "hits": 1,
@@ -989,6 +1093,21 @@
     }
    ]
   },
+  "Y61": {
+   "trust": "LOW",
+   "hits": 0,
+   "misses": 1,
+   "neutral": 0,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P23",
+     "kind": "miss"
+    }
+   ]
+  },
   "Y62": {
    "trust": "LOW",
    "hits": 0,
@@ -1000,6 +1119,36 @@
     {
      "batch": "T5-31",
      "slot": "P17",
+     "kind": "miss"
+    }
+   ]
+  },
+  "Y63": {
+   "trust": "MID",
+   "hits": 0,
+   "misses": 0,
+   "neutral": 1,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P22",
+     "kind": "ok_with_issues"
+    }
+   ]
+  },
+  "Y64": {
+   "trust": "LOW",
+   "hits": 0,
+   "misses": 1,
+   "neutral": 0,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P06",
      "kind": "miss"
     }
    ]
@@ -1129,6 +1278,21 @@
     }
    ]
   },
+  "Y80": {
+   "trust": "LOW",
+   "hits": 0,
+   "misses": 1,
+   "neutral": 0,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P17",
+     "kind": "miss"
+    }
+   ]
+  },
   "Y81": {
    "trust": "HIGH",
    "hits": 1,
@@ -1167,6 +1331,21 @@
      "slot": "P17",
      "kind": "fact_drift",
      "fact": "fact_drift"
+    }
+   ]
+  },
+  "Y83": {
+   "trust": "LOW",
+   "hits": 0,
+   "misses": 1,
+   "neutral": 0,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P19",
+     "kind": "miss"
     }
    ]
   },
@@ -1235,6 +1414,21 @@
     }
    ]
   },
+  "Y91": {
+   "trust": "LOW",
+   "hits": 0,
+   "misses": 1,
+   "neutral": 0,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P18",
+     "kind": "miss"
+    }
+   ]
+  },
   "Y92": {
    "trust": "LOW",
    "hits": 0,
@@ -1279,14 +1473,34 @@
    "trust": "LOW",
    "hits": 0,
    "misses": 1,
+   "neutral": 1,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P31",
+     "kind": "ok_with_issues"
+    },
+    {
+     "batch": "T5-31",
+     "slot": "P14",
+     "kind": "miss"
+    }
+   ]
+  },
+  "Y95": {
+   "trust": "HIGH",
+   "hits": 1,
+   "misses": 0,
    "neutral": 0,
    "fact_hits": 0,
    "fact_drifts": 0,
    "evidence": [
     {
-     "batch": "T5-31",
-     "slot": "P14",
-     "kind": "miss"
+     "batch": "T5-38",
+     "slot": "P15",
+     "kind": "loved"
     }
    ]
   },
@@ -1512,6 +1726,21 @@
     }
    ]
   },
+  "Y121": {
+   "trust": "LOW",
+   "hits": 0,
+   "misses": 1,
+   "neutral": 0,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P20",
+     "kind": "miss"
+    }
+   ]
+  },
   "Y122": {
    "trust": "LOW",
    "hits": 0,
@@ -1523,6 +1752,21 @@
     {
      "batch": "T5-35",
      "slot": "P30",
+     "kind": "miss"
+    }
+   ]
+  },
+  "Y126": {
+   "trust": "LOW",
+   "hits": 0,
+   "misses": 1,
+   "neutral": 0,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P16",
      "kind": "miss"
     }
    ]
@@ -1587,6 +1831,21 @@
     }
    ]
   },
+  "Y132": {
+   "trust": "LOW",
+   "hits": 0,
+   "misses": 1,
+   "neutral": 0,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P12",
+     "kind": "miss"
+    }
+   ]
+  },
   "Y133": {
    "trust": "LOW",
    "hits": 0,
@@ -1598,6 +1857,21 @@
     {
      "batch": "T5-35",
      "slot": "P28",
+     "kind": "miss"
+    }
+   ]
+  },
+  "Y135": {
+   "trust": "LOW",
+   "hits": 0,
+   "misses": 1,
+   "neutral": 0,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P30",
      "kind": "miss"
     }
    ]
@@ -1643,6 +1917,21 @@
     {
      "batch": "T5-35",
      "slot": "P23",
+     "kind": "miss"
+    }
+   ]
+  },
+  "Y144": {
+   "trust": "LOW",
+   "hits": 0,
+   "misses": 1,
+   "neutral": 0,
+   "fact_hits": 0,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P28",
      "kind": "miss"
     }
    ]
@@ -2096,7 +2385,7 @@
   },
   "Y302": {
    "trust": "HIGH",
-   "hits": 1,
+   "hits": 2,
    "misses": 1,
    "neutral": 0,
    "fact_hits": 0,
@@ -2105,6 +2394,11 @@
     {
      "batch": "T5-31",
      "slot": "P18",
+     "kind": "loved"
+    },
+    {
+     "batch": "T5-38",
+     "slot": "P14",
      "kind": "loved"
     },
     {
@@ -2654,7 +2948,7 @@
   },
   "Y442": {
    "trust": "HIGH",
-   "hits": 2,
+   "hits": 3,
    "misses": 0,
    "neutral": 0,
    "fact_hits": 0,
@@ -2670,6 +2964,11 @@
      "slot": "P17",
      "kind": "loved",
      "fact": "fact_drift"
+    },
+    {
+     "batch": "T5-38",
+     "slot": "P24",
+     "kind": "loved"
     }
    ]
   },
@@ -2894,10 +3193,10 @@
   "Y496": {
    "trust": "HIGH",
    "hits": 2,
-   "misses": 0,
+   "misses": 1,
    "neutral": 0,
    "fact_hits": 0,
-   "fact_drifts": 1,
+   "fact_drifts": 2,
    "evidence": [
     {
      "batch": "T5-31",
@@ -2908,6 +3207,12 @@
      "batch": "T5-33",
      "slot": "P03",
      "kind": "loved",
+     "fact": "fact_drift"
+    },
+    {
+     "batch": "T5-38",
+     "slot": "P13",
+     "kind": "fact_drift",
      "fact": "fact_drift"
     }
    ]
@@ -2992,13 +3297,19 @@
    ]
   },
   "Y515": {
-   "trust": "LOW",
-   "hits": 0,
+   "trust": "HIGH",
+   "hits": 1,
    "misses": 1,
    "neutral": 0,
-   "fact_hits": 0,
+   "fact_hits": 1,
    "fact_drifts": 0,
    "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P05",
+     "kind": "fact_hit",
+     "fact": "fact_ok"
+    },
     {
      "batch": "T5-31",
      "slot": "P31",
@@ -3028,13 +3339,19 @@
    ]
   },
   "Y517": {
-   "trust": "LOW",
-   "hits": 0,
+   "trust": "HIGH",
+   "hits": 1,
    "misses": 1,
    "neutral": 0,
-   "fact_hits": 0,
+   "fact_hits": 1,
    "fact_drifts": 1,
    "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P29",
+     "kind": "fact_hit",
+     "fact": "fact_ok"
+    },
     {
      "batch": "T5-32",
      "slot": "P15",
@@ -3075,13 +3392,19 @@
    ]
   },
   "Y520": {
-   "trust": "LOW",
-   "hits": 0,
+   "trust": "HIGH",
+   "hits": 1,
    "misses": 1,
    "neutral": 0,
-   "fact_hits": 0,
+   "fact_hits": 1,
    "fact_drifts": 1,
    "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P08",
+     "kind": "loved",
+     "fact": "fact_ok"
+    },
     {
      "batch": "T5-32",
      "slot": "P27",
@@ -3093,26 +3416,38 @@
   "Y521": {
    "trust": "LOW",
    "hits": 0,
-   "misses": 1,
+   "misses": 2,
    "neutral": 0,
    "fact_hits": 0,
-   "fact_drifts": 0,
+   "fact_drifts": 1,
    "evidence": [
     {
      "batch": "T5-31",
      "slot": "P33",
      "kind": "miss"
+    },
+    {
+     "batch": "T5-38",
+     "slot": "P25",
+     "kind": "fact_drift",
+     "fact": "fact_drift"
     }
    ]
   },
   "Y522": {
-   "trust": "LOW",
-   "hits": 0,
+   "trust": "HIGH",
+   "hits": 1,
    "misses": 1,
    "neutral": 0,
-   "fact_hits": 0,
+   "fact_hits": 1,
    "fact_drifts": 0,
    "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P04",
+     "kind": "loved",
+     "fact": "fact_ok"
+    },
     {
      "batch": "T5-27",
      "slot": "P25",
@@ -3224,13 +3559,19 @@
    ]
   },
   "Y528": {
-   "trust": "LOW",
-   "hits": 0,
+   "trust": "HIGH",
+   "hits": 1,
    "misses": 1,
    "neutral": 0,
-   "fact_hits": 0,
+   "fact_hits": 1,
    "fact_drifts": 0,
    "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P01",
+     "kind": "loved",
+     "fact": "fact_ok"
+    },
     {
      "batch": "T5-27",
      "slot": "P31",
@@ -3756,6 +4097,70 @@
      "slot": "P30",
      "kind": "loved",
      "fact": "fact_drift"
+    }
+   ]
+  },
+  "Y562": {
+   "trust": "HIGH",
+   "hits": 1,
+   "misses": 0,
+   "neutral": 0,
+   "fact_hits": 1,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P07",
+     "kind": "fact_hit",
+     "fact": "fact_ok"
+    }
+   ]
+  },
+  "Y565": {
+   "trust": "HIGH",
+   "hits": 1,
+   "misses": 0,
+   "neutral": 0,
+   "fact_hits": 1,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P03",
+     "kind": "fact_hit",
+     "fact": "fact_ok"
+    }
+   ]
+  },
+  "Y572": {
+   "trust": "MID",
+   "hits": 0,
+   "misses": 0,
+   "neutral": 1,
+   "fact_hits": 0,
+   "fact_drifts": 1,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P02",
+     "kind": "ok_with_issues",
+     "fact": "fact_drift"
+    }
+   ]
+  },
+  "Y582": {
+   "trust": "HIGH",
+   "hits": 1,
+   "misses": 0,
+   "neutral": 0,
+   "fact_hits": 1,
+   "fact_drifts": 0,
+   "evidence": [
+    {
+     "batch": "T5-38",
+     "slot": "P33",
+     "kind": "fact_hit",
+     "fact": "fact_ok"
     }
    ]
   }

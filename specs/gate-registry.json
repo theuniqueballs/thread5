@@ -1,7 +1,7 @@
 {
  "id": "gate-registry",
  "name": "Реестр гейтов: секция gates.json → реализация в gates.py → поле квитанции",
- "version": "1.11.0",
+ "version": "1.12.0",
  "born": "2026-11-21",
  "born_from": "Двойной аудит 2026-11-20 (внешний P0-05 «нет реестра gate → code → test»; живой прецедент: paletteSkin был объявлен в gates.json v1.16.0, но отсутствовал в обязательном списке валидатора — объявленный гейт ≠ работающий гейт). Реестр замыкает цепочку: валидатор сверяет каждую секцию gates.json с реализацией в tools/gates.py и полем в квитанции; test — прямой юнит-тест (null = долги перечислены явно, не спрятаны); end-to-end страховка всего конвейера — tests/python/test_gate_registry.py (золотой прогон T5-27 PASS 0F/2W + тамперы: изъятая hard-флора → FAIL, изъятое вплетение → FAIL). · 1.1.0 (2026-11-22, вердикт T5-29): пять секций урока В39–В43 (voltCore/raceCast v2.0/exquisiteMain/expHypothesis/ratingTruth) + закрыта дыра 1.17.0 (yStack жил в gates.json без строки реестра) · 1.2.0 (2026-11-27, вердикт T5-34): секция В51 ratingMass (R+-масса мейнов ≥ 14, PG-13 = 0, FAIL с T5-35) — 34 секции · 1.10.0 (2026-11-28, тикеты #8/#9): секция В62 specialCharter (устав SO-дорожки: жанр из словаря T5 + вербатим заказа, SO-22+) — 42 секции · 1.11.0 (2026-11-29, тикет #10): label — человеческое название у каждой секции (автор читает реестр/квитанции без шпаргалки: «carrierTruth данбоору-носители»); машинные поля не тронуты",
  "rules": {
@@ -477,6 +477,28 @@
    "test": "tests/python/test_special_charter.py",
    "owner": "EARTH",
    "note": "Тикет #9 (В62 устав SO-дорожки, анти-фриланс): SO-NN ≥ applyFromSo 22 — жанр из словаря T5 (EXQUISITE/OC/EXP/VOLT/NICHE; ICON и прочие спец-жанры запрещены — иконка бота = EXQUISITE · канон-ран) + вербатим заказа в шапке (SPECIAL ORDER + «…» ≥ 20 знаков до разделителя ORDER); носители В61 делегированы carrierTruth (SO — актуальная эра, тикет #8). SO-13…21 легаси, история заперта. FAIL с рождения (класс «запрещено»; баловство — FORGE SO-06 Mora: выдуманный жанр, свой движок, R+ без носителей)"
+  },
+  {
+   "section": "ocCanonGate",
+   "label": "OC-канон гейт",
+   "impl": [
+    "check_oc_canon"
+   ],
+   "receiptField": "oc_canon",
+   "test": "tests/python/test_oc_canon_gate.py",
+   "owner": "EARTH",
+   "note": "слот с OC-персоной обязан матчить активный oc-canon.json (applyFrom 39, born: вердикт T5-38 P01-P03); гости SO-ростера и расы - по allow-списку"
+  },
+  {
+   "section": "skinCast",
+   "label": "кожа-не-палитра-каст",
+   "impl": [
+    "check_skin_cast"
+   ],
+   "receiptField": "skin_cast",
+   "test": null,
+   "owner": "EARTH",
+   "note": "В48: теги кожи не тянут палитру-класс (WARN, applyFrom 34)"
   }
  ]
 }

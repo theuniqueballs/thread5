@@ -52,7 +52,7 @@ class TestCarrierTruthGate(unittest.TestCase):
         return stats, warns, fails
 
     def test_spec_pin(self):
-        self.assertEqual(gates.GATES.get("version"), "1.33.0")  # 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)
+        self.assertEqual(gates.GATES.get("version"), "1.34.0")  # 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)
         self.assertEqual(self.cfg["applyFrom"], 36)
         self.assertEqual(self.cfg["failFrom"], 36)
         self.assertEqual(self.cfg["minCarriers"], 2)

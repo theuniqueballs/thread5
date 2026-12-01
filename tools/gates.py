@@ -214,6 +214,19 @@ SO-13…21 — легаси, история заперта. Носители В6
 через маппинг эры (см. п.1). FAIL с рождения — класс «запрещено»
 (прецедент: FORGE SO-06 Mora, тикет #9 «прецедент баловства»).
 
+v1.34.0 (2026-12-01, вердикт T5-38 «JOURNEY TO THE NEVERLAND»): ocCanonGate —
+OC-слоты обязаны опираться на ДЕЙСТВУЮЩИЙ канон oc-canon.json (активные +
+резерв); имя в OC-позиции скобок, не числящееся в каноне/ростере гостей/
+реестре рас, — нарушение: новый OC без прямого приказа автора запрещён,
+рендер персонажа не канонизирует (P01–P03 Serenity/E-Girl/Purple Bitch
+собраны вне канона — партия осталась как есть). FAIL с T5-39 (класс
+«запрещено», прецедент жанрового гейта SO v1.7.2), --retro — WARN.
+Одновременно вердикт фиксирует: заявленные в шапке T5-38 «гейты 1.34.0
+faceLock/nlQuota/registers» и «PASS 0F/112W (квитанция sha b24c944f…)»
+подтверждения не имели — кода/квитанции в репо не существовало; настоящий
+прогон v1.33.0 (до этого гейта) — FAIL 8 / WARN 99, квитанция
+2026-12-01-T5-38-v1.json.
+
 Прогон:
     python3 tools/gates.py batches/T5-08.md \
         --json specs/gate-receipts/2026-10-30-T5-08-v12.json \
@@ -2169,6 +2182,112 @@ def check_special_neg_canon(path, warns, fails, retro=False):
     return st
 
 
+def check_oc_canon(slots, warns, fails, batch_no=-1, retro=False, oc_names=()):
+    """v1.34.0 ocCanonGate — вердикт T5-38 (2026-12-01, «JOURNEY TO THE
+    NEVERLAND»): OC-слоты обязаны опираться на ДЕЙСТВУЮЩИЕ записи канона
+    (specs/oc-canon.json); новый OC создаётся только прямым приказом
+    автора, рендер персонажа НЕ канонизирует (P01–P03 Serenity/E-Girl/
+    Purple Bitch собраны вне канона — партия оставлена как есть, канон
+    НЕ пополнен). Имя в OC-позиции скобок слота (EXQUISITE · ИМЯ · R+ …),
+    не числящееся в каноне (активные + резерв), ростере гостей
+    special-roster.json, реестре рас и служебных словах формата —
+    нарушение: НЕ придумывать нового персонажа — зафиксировать проблему
+    и запросить уточнение у автора. Эра: FAIL с T5-39 (класс «запрещено»,
+    прецедент — жанровый гейт SO v1.7.2, FAIL с рождения); --retro и
+    партии ≤38 — WARN, история не переписывается (AGENTS №3)."""
+    cfg = GATES.get("ocCanonGate")
+    zero = {"mode": "silent", "name_claims": 0, "unknown": 0}
+    if not cfg:
+        return zero
+    live = (not retro) and (0 <= batch_no >= int(cfg.get("applyFrom", 10 ** 9)))
+    if not live and not retro:
+        return zero
+    zero["mode"] = "FAIL" if live else "RETRO-WARN"
+    st = dict(zero)
+    known = set(oc_names)          # активные (load_oc_names)
+    dormant = set()                # канон есть, но не активна (reserve/спит)
+    try:
+        canon = json.loads(
+            (ROOT / "specs/oc-canon.json").read_text(encoding="utf-8")
+        )
+        known |= {k for k, v in canon.get("ocs", {}).items()
+                  if v.get("active", True)}
+        dormant |= {k for k, v in canon.get("ocs", {}).items()
+                    if not v.get("active", True)}
+        dormant |= set(canon.get("inactive_reserve", {}))
+    except Exception:
+        pass
+    guests = set()
+    try:
+        roster = json.loads(
+            (ROOT / "specs/special-roster.json").read_text(encoding="utf-8")
+        )
+        guests = {str(g.get("name")) for g in roster.get("guests", [])
+                  if g.get("name")}
+    except Exception:
+        pass
+    # SO-боты FORGE (bot-forge/bots/B-NN-name) — синх-заказы SO-13+
+    for d in (ROOT / "bot-forge" / "bots").glob("B-*"):
+        parts = d.name.split("-", 2)
+        if len(parts) == 3 and parts[2]:
+            guests.add(parts[2].capitalize())
+    guests.add("Rook")  # B-02, архивный
+    race_lower = {"human", "human pair", "merfolk", "elf", "kitsune",
+                  "cecaelia", "flame-salamander", "succubus"}
+    try:
+        for r in json.loads(
+            (ROOT / "specs/races.json").read_text(encoding="utf-8")
+        ).get("races", []):
+            if r.get("name"):
+                race_lower.add(str(r["name"]).lower())
+    except Exception:
+        pass
+    keywords = {"CONTROL", "NICHE", "VOLT", "EXP", "OC", "LAB",
+                "REGRESSION", "SO", "ultra-NICHE", "ultra-VOLT", "⚗"}
+    for s in slots:
+        toks = [t.strip() for t in s.paren.split("·")]
+        # имя живёт во ВТОРОЙ позиции скобок (после жанра); рейтинги,
+        # Y-карты и коды после имени — конец именной зоны
+        for t in toks[1:]:
+            if (not t or t in {"R+", "R", "PG-13", "—"}
+                    or re.match(r"^(Y\d|P\d{1,3}_|R\d|PL\d|CR-|H-|K\d|D\d)", t)):
+                break
+            base = t.split("/OC")[0].strip()
+            # раса с хвостовым кодом («elf R02», «Merfolk-adapt R13»)
+            core = re.sub(r"\s+R\d{1,2}\b.*$", "", base).strip()
+            # составная ссылка («Sue × Azy», «Sue + 5 стерильных копий»)
+            first = re.split(r"\s*[×+]\s*", base)[0].strip()
+            if (not core or core in keywords
+                    or "-kin" in core.lower()
+                    or core.lower() in race_lower
+                    or core.islower()):
+                continue
+            st["name_claims"] += 1
+            if (core in known or first in known
+                    or core in guests or first in guests):
+                continue
+            if core in dormant or first in dormant:
+                st["dormant"] = st.get("dormant", 0) + 1
+                warns.append(
+                    (s.sid, "oc-canon",
+                     f"имя «{core}» есть в каноне, но запись НЕ активна — "
+                     "OC-слот обязан использовать действующую запись "
+                     "(вердикт T5-38); вернуть запись в active может "
+                     "только автор"))
+                break
+            st["unknown"] += 1
+            (fails if live else warns).append(
+                (s.sid, "oc-canon",
+                 f"имя «{core}» в OC-позиции не числится в каноне "
+                 "(oc-canon.json актив+резерв, special-roster, реестр рас): "
+                 "новый OC без прямого приказа автора запрещён — НЕ "
+                 "придумывать персонажа: зафиксировать проблему и "
+                 "запросить уточнение (вердикт T5-38, P01–P03; рендер "
+                 "OC не канонизирует)"))
+            break  # одно имя на слот
+    return st
+
+
 def check_special_charter(batch_path, slots, warns, fails, batch_no=-1,
                           retro=False):
     """v1.31.0 specialCharter — В62 УСТАВ SO-ДОРОЖКИ (тикет #9, анти-фриланс).
@@ -3773,6 +3892,7 @@ def main():
     race_stats = check_race_cast(header, slots, race_statuses, warns, fails, batch_no, oc_names, retro)  # v1.18.0: v2.0 + В40
     check_slot_format(slots, warns)
     check_oc_class_floor(slots, fails, warns, batch_no, oc_names)
+    occanon_stats = check_oc_canon(slots, warns, fails, batch_no, retro, oc_names)  # v1.34.0 вердикт T5-38: OC без приказа запрещён
     check_char_spec(slots, fails, warns, batch_no)
     # v1.18.0: уроки T5-29 (В39–В43) — FAIL-эра с T5-30, T5-29 и старше
     # задним числом не бьются (эра applyFrom 30); --retro показывает WARN-ами
@@ -3929,6 +4049,12 @@ def main():
             "special": bool(negcanon_stats.get("special")),
             "guest": negcanon_stats.get("guest"),
             "invariant_hits": negcanon_stats.get("invariant_hits", 0),
+            "retro": bool(retro),
+        },
+        "oc_canon": {  # v1.34.0 вердикт T5-38: OC = действующий канон
+            "mode": occanon_stats.get("mode", "silent"),
+            "name_claims": occanon_stats.get("name_claims", 0),
+            "unknown": occanon_stats.get("unknown", 0),
             "retro": bool(retro),
         },
         "special_charter": {  # v1.31.0 В62 (тикет #9): устав SO-дорожки
@@ -4147,6 +4273,12 @@ def main():
             f"raceCast [В40]: кин {rc['kin']} · human {rc['human']} · "
             f"окно {rc['policy']} {rc['window'][0]}–{rc['window'][1]}"
             + (" (человек — основа)" if rc.get("policy") == "v2.0" else "")
+        )
+    if receipt["oc_canon"].get("mode") != "silent":
+        occ = receipt["oc_canon"]
+        print(
+            f"ocCanon [вердикт T5-38]: имя-заявок {occ['name_claims']} · "
+            f"вне канона {occ['unknown']} · режим {occ['mode']}"
         )
     for a, b, c in fails:
         print(f"  FAIL [{a}] {b}: {c}")

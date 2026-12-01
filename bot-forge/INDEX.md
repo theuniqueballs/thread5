@@ -31,20 +31,22 @@
 | `tools/render-preview.ts` | Копировалка-превью: рендер пробного кадра через z-ai-web-dev-sdk (`bun bot-forge/tools/render-preview.ts "<prompt>" <size> <out.png>`) |
 | `_archive/` | Архив форжа |
 
-## Ростер ботов (2026-11-28)
+## Ростер ботов (2026-12-02)
 
 | Код | Ник | Карточка | Статус |
 |---|---|---|---|
-| B-01 | Mora | 💀Death got laid off (she's your problem now) | **live** — опубликована; прогресс слабый, вердикт 2026-10-31 |
-| B-03 | Niko | 🚪So.. Are you home alone? | draft |
-| B-04 | Mona | 🍷Her date canceled (you live across the hall) | prototype |
-| B-05 | Agnes | 🩸You didn't stay dead. They didn't stay whole. | prototype |
-| B-06 | Ophelia | 🎂Nobody came to her birthday (you did) | prototype |
-| B-07 | Sylvaine | ⚔️Three dead parties, zero curses (you walked in anyway) | prototype |
-| B-08 | Sable | 🐺Broke your door, ate your fridge, staying. (feed her first) | prototype **v1.3** — пилот закона «простой рот» (текстовый слой пересобран, ждёт живого прогона) |
-| B-09 | Wick | 🕯Your familiar says the ward is 'for the door.' (it's for you) | prototype **v1** — первый бот, собранный под закон «простой рот» С РОЖДЕНИЯ (древняя мотылёк-фамильяр, яндере; SO-24 на полке, ждёт первого взгляда автора на превью) |
+| B-01 | Mora | 💀Death got laid off (she's your problem now) | **live** **v1.5** — retrofit «простой рот» R1–R7 (2026-12-02); прогресс слабый, вердикт 2026-10-31 |
+| B-03 | Niko | 🚪So.. Are you home alone? | draft **v1.3** — retrofit R1–R7 (2026-12-02) |
+| B-04 | Mona | 🍷Her date canceled (you live across the hall) | prototype **v0.7** — retrofit R1–R7 (2026-12-02) |
+| B-05 | Agnes | 🩸You didn't stay dead. They didn't stay whole. | prototype **v1.7** — retrofit R1–R7 (2026-12-02) |
+| B-06 | Ophelia | 🎂Nobody came to her birthday (you did) | prototype **v1.4** — retrofit R1–R7 (2026-12-02); G-03 — открытый слот автора |
+| B-07 | Sylvaine | ⚔️Three dead parties, zero curses (you walked in anyway) | prototype **v1.4** — retrofit R1–R7 (2026-12-02); G-03 — открытый слот автора |
+| B-08 | Sable | 🐺Broke your door, ate your fridge, staying. (feed her first) | prototype **v1.3.1** — пилот закона «простой рот» (остаточная чистка 2026-12-02; ждёт живого прогона) |
+| B-09 | Wick | 🕯Your familiar says the ward is 'for the door.' (it's for you) | prototype **v2.1** — собран под закон «простой рот» С РОЖДЕНИЯ (остаточная чистка 2026-12-02; ждёт живого прогона) |
 
-(B-02 не существует — номер пропущен при синке, не занимать без слова автора.)
+Аудит и scorecards всех восьми — `audits/2026-12-02-BOT-REVIEW/` (INDEX.md внутри).
+
+(B-02 Rook — в `_archive/` (архив, решение автора); реактивация — только по прямому приказу. Номер B-02 не занимать.)
 
 ## SO-синк (нумерация «с конца наших»)
 

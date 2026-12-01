@@ -91,8 +91,8 @@ class GateRegistryLabelsTest(unittest.TestCase):
         cls.reg = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
 
     def test_version_and_rows(self):
-        self.assertEqual(self.reg["version"], "1.11.0")  # 1.11.0 — label секций (тикет #10)
-        self.assertEqual(len(self.reg["gates"]), 42)
+        self.assertEqual(self.reg["version"], "1.12.0")  # 1.11.0 — label секций (тикет #10)
+        self.assertEqual(len(self.reg["gates"]), 44)
 
     def test_every_section_has_label(self):
         for row in self.reg["gates"]:
