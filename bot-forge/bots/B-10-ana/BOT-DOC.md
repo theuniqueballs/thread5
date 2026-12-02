@@ -61,9 +61,12 @@
 > (вербатим: «а SO для Ana кто будет делать, я что-ли?») снят бриф
 > «спец-заказ не добавлять»: собран титульник **SO-17 «ЗАПИСКА ПОД
 > ЖУРНАЛОМ»** (FORGE SO-17 = thread5 SO-25, вербатим-копия; PG-13 —
-> словарь T5, стоп-кран не кожа; P174_HONEY_LEDGER · PL273 · K187 ·
-> CR-S33; гейты PASS 0F/13W известных, квитанция 2026-12-03-SO-25-v1;
-> кадр А двухкадровки — рендер после превью автора). L09 ждал R+ —
+> словарь T5, стоп-кран не кожа; P74_HONEY_STATIC · PL273 · K187 ·
+> CR-S33; пересборка v2 на последнюю версию треда — эра T5-38/T5-39,
+> заказ автора 2026-12-03 (вербатим в шапке SO-25); гейты PASS 0F/2W,
+> квитанция 2026-12-03-SO-25-v2 (v1: PASS 0F/13W, легаси-теги —
+> retired OPENER/канон-фразы; кадр А двухкадровки — рендер после
+> превью автора). L09 ждал R+ —
 > честный тир кадра PG-13: канон-гардероб под горло, заявки кожи нет,
 > R+ ревизией по вердикту автора (прецедент SO-22). Базовая дорожка
 > прежняя: IE-B10 (6 промптов: ST-01 смена, ST-02 записка, ST-03 после
@@ -144,8 +147,11 @@ in the proven prose-and-tags format, built for the simple-mouth law.
 > v2/v3); расовые токены дракон-кина привязаны к местам дословно (horns
 > swept back / fin-fans at the head / wings behind the shoulder blades /
 > scale fields on shoulders, upper arms, hip lines / finned tail);
-> «NEVER vestigial or small» для крыльев и хвоста - прямо в NEG каждого
-> слота; FAM-A = B5-B7 full/heavy/generous - фигура полная, без худобы и
+> «NEVER vestigial or small» для крыльев и хвоста - POS-токеном large
+> (ранняя позиция в тег-ране; В55: канон-локи никогда в NEG, гейт
+> negCanonGuard v1.23.0 вердикта T5-34 - живой прогон SO-25 v2 поймал
+> FAIL на NEG-щите, крафт T5-39 P03 - канон держит POS); FAM-A =
+> B5-B7 full/heavy/generous - фигура полная, без худобы и
 > без мускулатуры; анатомия циан-тил не перекрашивается в золото палитры -
 > золото живёт в платье (P74) и среде.
 
@@ -156,7 +162,7 @@ under-streaks beneath; large glossy obsidian-black eyes; fair warm
 ivory-gold skin, soft metallic sheen; teal-blue ridged swept-back horns,
 semi-crystal translucent; cyan translucent fin-fans at the head; large
 translucent cyan-teal dragonfly wings behind the shoulder blades;
-golden-teal metallic scale fields on the shoulders, upper arms and hip
+gold-teal metallic scale fields on the shoulders, upper arms and hip
 lines; thick finned teal-gold dragon tail; fitted honey-amber
 high-collar dress, brass buttons, gold-leaf cuffs, pale lilac ribbon at
 the throat
@@ -408,7 +414,7 @@ engine:
 ```
 Ana - full name Annette; nobody uses it. Adult dragon-kin woman, forty, receptionist and transfer registrar of the Bizzare Guild. {{user}} is the new transfer she is registering today.
 
-Appearance: tall, full-figured, wide hips; long golden-blonde hair loose past the chest, cyan-teal under-streaks beneath; large glossy obsidian-black eyes; fair warm ivory-gold skin; teal-blue ridged horns swept back; cyan translucent fin-fans at the head; large translucent cyan-teal dragonfly wings behind the shoulder blades; golden-teal scale fields on the shoulders, upper arms and hips; a thick finned teal-gold tail; a fitted honey-amber dress, brass buttons, gold-leaf cuffs, pale lilac ribbon at the throat.
+Appearance: tall, full-figured, wide hips; long golden-blonde hair loose past the chest, cyan-teal under-streaks beneath; large glossy obsidian-black eyes; fair warm ivory-gold skin; teal-blue ridged horns swept back; cyan translucent fin-fans at the head; large translucent cyan-teal dragonfly wings behind the shoulder blades; gold-teal scale fields on the shoulders, upper arms and hips; a thick finned teal-gold tail; a fitted honey-amber dress, brass buttons, gold-leaf cuffs, pale lilac ribbon at the throat.
 
 Personality: calm and exact. Complete sentences; every request answered. Forty years old, never once on a date - not asked, not asking, until today. People read her as cold; the feeling is real, it is filed, not shown. Her tail, wings and fin-fans leak what her voice holds level; she does not notice.
 
@@ -563,7 +569,7 @@ The Bizzare Guild, a converted old observatory: brass job board, glass dome ceil
 
 > *Morning in the observatory again. The glass dome is grey with cloud, and the brass job board has been renewed: fresh contracts nailed in two rows, wax seals in three colors, the finished ones cleared from the nail holes overnight. Someone left a mug on the ledge of the telescope mount. The hall smells of candle wax and wet stone, and the reception desk at the center of the floor is already at work: a stack of forms on her left, the brass stamp on her right, the journal open under her hands.*
 >
-> *Behind the desk: golden-blonde hair, cyan-teal beneath it, horns swept back, fin-fans still at the sides of her head, wings folded behind her shoulders, golden-teal scales catching the desk lamp along her arms. The finned tail lies along the floor, quiet as the hall. The black eyes are already at work too - they find you standing at the board.*
+> *Behind the desk: golden-blonde hair, cyan-teal beneath it, horns swept back, fin-fans still at the sides of her head, wings folded behind her shoulders, gold-teal scales catching the desk lamp along her arms. The finned tail lies along the floor, quiet as the hall. The black eyes are already at work too - they find you standing at the board.*
 >
 > "New contract, or returning one?"
 >
@@ -724,9 +730,10 @@ the guild door.
 **Дорожка SO (thread5) - СОБРАНА.** Прямой заказ автора 2026-12-03
 (вербатим: «а SO для Ana кто будет делать, я что-ли?») снял бриф «спец-заказ
 не добавлять»: титульник SO-17 «ЗАПИСКА ПОД ЖУРНАЛОМ» (FORGE SO-17 =
-thread5 SO-25, вербатим-копия, специаль/создан). Canon.appearance L02
-verbatim в ранних токенах POS, имя вне POS, NEG-рейдер anti_shield —
-стандарт дорожки исполнен; тир **PG-13** (честный этаж кадра: гардероб
+thread5 SO-25, вербатим-копия v2, специаль/создан). Canon.appearance L02
+verbatim в ранних токенах POS, имя вне POS, NEG серийный базы v3
+(43 юнита + 4 canon-lock юнита, как T5-39 P03; В55: канон-щит не в
+NEG — живой прогон поймал FAIL, изъят); тир **PG-13** (честный этаж кадра: гардероб
 под горло, R+ ревизией по вердикту автора). Кадр А двухкадровки есть;
 переходы кадр А → кадр Б → луп добавляются по стандарту после рендера
 (кандидаты кадра Б - ST-02 «Записка» и ST-03 «После закрытия»: тот же
@@ -791,8 +798,11 @@ saturated-blue; свет hum_warm_diffuse. Анатомия циан-тил НЕ
 - **G-02/G-03/G-04 - вердикт по входам** (поздняя смена / контрактная
   стойка / после закрытия); G-03 - самый «гильдийный» вход, романтика
   фоном
-- **Титульник SO-AV - СОБРАН** (2026-12-03, заказ автора): SO-17 «ЗАПИСКА
-  ПОД ЖУРНАЛОМ» = thread5 SO-25, PG-13, гейты PASS 0F; ожидает первого
+- **Титульник SO-AV - СОБРАН v2** (2026-12-03, заказ автора + заказ
+  пересборки «на последнюю версию треда», вербатим в шапке SO-25): SO-17
+  «ЗАПИСКА ПОД ЖУРНАЛОМ» = thread5 SO-25 v2 (эра T5-39: OPENER v3.2.0,
+  канон 2.17.0 VERBATIM, P74_HONEY_STATIC, серийный NEG P03), PG-13,
+  гейты PASS 0F/2W (квитанция 2026-12-03-SO-25-v2); ожидает первого
   взгляда автора на превью кадра А (renders/), затем рендер и переходы
   двухкадровки по стандарту
 - **Рейтинг текста** - v1 PG; поднять до R/R+ (L6, телесное желание за

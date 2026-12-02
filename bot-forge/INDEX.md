@@ -43,7 +43,7 @@
 | B-07 | Sylvaine | ⚔️Three dead parties, zero curses (you walked in anyway) | prototype **v1.4** — retrofit R1–R7 (2026-12-02); G-03 — открытый слот автора |
 | B-08 | Sable | 🐺Broke your door, ate your fridge, staying. (feed her first) | prototype **v1.3.1** — пилот закона «простой рот» (остаточная чистка 2026-12-02; ждёт живого прогона) |
 | B-09 | Wick | 🕯Your familiar says the ward is 'for the door.' (it's for you) | prototype **v2.1** — собран под закон «простой рот» С РОЖДЕНИЯ (остаточная чистка 2026-12-02; ждёт живого прогона) |
-| B-10 | Ana | 🍯Zero dates in forty years. She wrote you a note. (she'd rather say it herself) | prototype **v1.0** — собран под закон «простой рот» с рождения (2026-12-03; ждёт живого прогона); титульник SO-17 собран (2026-12-03, гейты PASS 0F) |
+| B-10 | Ana | 🍯Zero dates in forty years. She wrote you a note. (she'd rather say it herself) | prototype **v1.0** — собран под закон «простой рот» с рождения (2026-12-03; ждёт живого прогона); титульник SO-17 v2 - пересборка на эру T5-39 (2026-12-03, гейты PASS 0F/2W, квитанция SO-25-v2) |
 
 Аудит и scorecards всех восьми — `audits/2026-12-02-BOT-REVIEW/` (INDEX.md внутри).
 
@@ -72,7 +72,7 @@ FORGE) и синкаются в thread5 `special/` сквозной нумера
 | `special/SO-22.md` | SO-14 | B-07 Sylvaine | «ТРИ ПАТИ, НОЛЬ ПРОКЛЯТИЙ» (v2, готов к рендеру) |
 | `special/SO-23.md` | SO-15 | B-08 Sable | «СБЕЖАЛА ДВАЖДЫ, СЪЕЛА ВСЁ» (v3.1, готов к рендеру) |
 | `special/SO-24.md` | SO-16 | B-09 Wick | «ОТ ВОРОВ, КОНЕЧНО» (v1, готов к рендеру после первого взгляда автора на превью) |
-| `special/SO-25.md` | SO-17 | B-10 Ana | «ЗАПИСКА ПОД ЖУРНАЛОМ» (v1, готов к рендеру после первого взгляда автора на превью) |
+| `special/SO-25.md` | SO-17 | B-10 Ana | «ЗАПИСКА ПОД ЖУРНАЛОМ» (v2 — пересборка на последнюю версию треда: OPENER v3.2.0, канон 2.17.0 VERBATIM, P74_HONEY_STATIC, серийный NEG P03; PASS 0F/2W, готов к рендеру после первого взгляда автора на превью) |
 
 (2026-11-28, запуск: исправлены две ошибки атрибуции — SO-14 принадлежит
 архивному B-02 Rook, SO-18 — Ophelia B-06, а не Mora; обе строки подтверждены

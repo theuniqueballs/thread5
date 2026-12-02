@@ -86,9 +86,13 @@
    карточку как информационный постер/досье.
 4. Сброс к базе - заново открой базовый портрет в редакторе.
 5. BG и PP - отдельные слоты: фон и профильная не смешиваются со ST.
-6. Переходов двухкадровки нет: кадра А (SO-AV) не существует - дорожка SO
-   не заказана. Если автор закажет титульник - ST-01 кандидат кадра Б,
-   порядок «кадр А → кадр Б → луп» по стандарту.
+6. Двухкадровка: кадр А (SO-AV) СОБРАН — SO-17 «ЗАПИСКА ПОД
+   ЖУРНАЛОМ» (thread5 SO-25 v2, заказ автора 2026-12-03: OPENER v3.2.0,
+   канон 2.17.0 VERBATIM, P74_HONEY_STATIC, серийный NEG P03; гейты
+   PASS 0F/2W, квитанция 2026-12-03-SO-25-v2). Кадры Б — ST-02
+   «Записка» и ST-03 «После закрытия»: тот же свет/палитра/канон-ран,
+   минимальная дельта; порядок «кадр А → кадр Б → луп» по стандарту,
+   после первого взгляда автора на превью (renders/).
 
 ---
 
@@ -142,7 +146,7 @@ SO); бюджет ≤ 200 (полный кадр). Крылья здесь ра�
 постер демонстрирует канон, в сценах чата они сложены.
 
 ```
-vertical character info card, full body, centered, large serif typography ANNETTE behind her silhouette, smaller ANNA below, thin brass-framed dossier panels with blank forms, amber-honey-deep and hum-gold background, pale gold hum glow, pale lilac accent lines, faint electric lilac flicker, adult dragon-kin woman, tall full-figured, wide hips, heavy chest; long golden-blonde hair loose past the chest, cyan-teal under-streaks; large glossy obsidian-black eyes; fair ivory-gold skin; teal-blue ridged swept-back horns; cyan fin-fans at the head; large translucent cyan-teal dragonfly wings open behind her shoulders; golden-teal scale fields on shoulders, upper arms, hips; thick finned teal-gold tail; honey-amber high-collar dress, brass buttons, pale lilac ribbon at the throat; hands folded, calm direct gaze
+vertical character info card, full body, centered, large serif typography ANNETTE behind her silhouette, smaller ANNA below, thin brass-framed dossier panels with blank forms, amber-honey-deep and hum-gold background, pale gold hum glow, pale lilac accent lines, faint electric lilac flicker, adult dragon-kin woman, tall full-figured, wide hips, heavy chest; long golden-blonde hair loose past the chest, cyan-teal under-streaks; large glossy obsidian-black eyes; fair ivory-gold skin; teal-blue ridged swept-back horns; cyan fin-fans at the head; large translucent cyan-teal dragonfly wings open behind her shoulders; gold-teal scale fields on shoulders, upper arms, hips; thick finned teal-gold tail; honey-amber high-collar dress, brass buttons, pale lilac ribbon at the throat; hands folded, calm direct gaze
 ```
 
 **NEG ST-04 (полный кадр - нег обязателен, адаптивен к типографике):**
@@ -178,7 +182,7 @@ anime background, no humans, converted observatory guild hall, tall glass dome c
 бельё-константа - золотистое кружево (цвет волос + акцент pale-gold).
 
 ```
-plain pure-white background, full body, golden lace underwear, teal-blue ridged horns, cyan head fin-fans, cyan-teal wings folded, golden-teal scales on shoulders and hips, finned teal-gold tail around one leg, blushing, one arm across her chest, bare feet
+plain pure-white background, full body, golden lace underwear, teal-blue ridged horns, cyan head fin-fans, cyan-teal wings folded, gold-teal scales on shoulders and hips, finned teal-gold tail around one leg, blushing, one arm across her chest, bare feet
 ```
 
 ---
