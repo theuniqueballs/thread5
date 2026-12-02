@@ -67,7 +67,7 @@ class TestK1Specs(unittest.TestCase):
         self.assertEqual(cfg.get("applyFrom"), 35, "К-1 обязателен с T5-35 (AGENTS:137)")
         self.assertEqual(cfg.get("mode"), "WARN", "закон 8.6: WARN-старт")
         re.compile(cfg.get("pattern", ""))
-        self.assertEqual(gates.GATES.get("version"), "1.34.0")  # 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)  # 1.31.0 — specialCharter (тикеты #8/#9); 1.30.0 — carrierTruth (тикет #7/В61); 1.29.0 — nudeTruth (вердикт T5-35)
+        self.assertEqual(gates.GATES.get("version"), "1.35.0")  # 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)  # 1.31.0 — specialCharter (тикеты #8/#9); 1.30.0 — carrierTruth (тикет #7/В61); 1.29.0 — nudeTruth (вердикт T5-35)
 
     def test_registry_row(self):
         reg = json.loads((REPO / "specs" / "gate-registry.json").read_text(encoding="utf-8"))

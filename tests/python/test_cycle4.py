@@ -189,7 +189,7 @@ class TestTagOrderV(unittest.TestCase):
 
     def test_section(self):
         d = load("raw-plus.json")
-        self.assertEqual(d["version"], "3.1.0")  # 3.1.0 — данбоoru-first везде (приказ автора 2026-12-01); tag_order жив
+        self.assertEqual(d["version"], "3.2.0")  # 3.1.0 — данбоoru-first везде (приказ автора 2026-12-01); tag_order жив
         self.assertIn("tag_order", d)
         self.assertIn("primary_registers", d["tag_order"])
         self.assertIn("secondary_registers", d["tag_order"])
@@ -214,7 +214,7 @@ class TestProsePlusV31(unittest.TestCase):
         self.pp = self.d["prose_plus"]
 
     def test_version_and_born(self):
-        self.assertEqual(self.d["version"], "3.1.0")
+        self.assertEqual(self.d["version"], "3.2.0")
         self.assertIn("v3.1.0", self.d["born"])
         self.assertIn("v3.1.0", self.pp["born"])
 

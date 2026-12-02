@@ -214,6 +214,12 @@ SO-13…21 — легаси, история заперта. Носители В6
 через маппинг эры (см. п.1). FAIL с рождения — класс «запрещено»
 (прецедент: FORGE SO-06 Mora, тикет #9 «прецедент баловства»).
 
+v1.35.0 (2026-12-02, T5-39 preflight, quiz Q21): copypaste.boilerplateStrip +
+«extremely detailed, absurdly detailed» — новый квалити-пул OPENER
+(raw-plus.json 3.2.0, law_quality_pool) — батч-константа по приказу автора
+(прецедент D15 «absurdres, intricate details»). Без strip батч проваливался
+бы анти-копипастом на законном бойлерплейте.
+
 v1.34.0 (2026-12-01, вердикт T5-38 «JOURNEY TO THE NEVERLAND»): ocCanonGate —
 OC-слоты обязаны опираться на ДЕЙСТВУЮЩИЙ канон oc-canon.json (активные +
 резерв); имя в OC-позиции скобок, не числящееся в каноне/ростере гостей/

@@ -45,7 +45,7 @@ class TestLiteralMetaWords(unittest.TestCase):
         return [w for w in warns if "модель литеральна" in w[2]]
 
     def test_spec_pin(self):
-        self.assertEqual(gates.GATES.get("version"), "1.34.0")
+        self.assertEqual(gates.GATES.get("version"), "1.35.0")
         for w in ("camera", "brush", "lens", "film", "photograph", "frame",
                   "vignette", "canvas", "easel"):
             self.assertIn(w, self.cfg["metaWords"],
