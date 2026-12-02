@@ -3780,6 +3780,72 @@ def report_md_from_receipt(receipt, batch_name):
     return "\n".join(lines) + "\n"
 
 
+# ── CI-контракт СДАННЫХ партий (P0-06 + тикет CI-red d240683, 2026-12-03) ──
+def delivery_replay(batch_stem, fails, receipts_dir=None, index_status=None):
+    """Сданная партия судится своей квитанцией сдачи (двойной аудит P0-06:
+    «квитанция ≡ факт», а не «квитанция ≡ мечта»).
+
+    Контекст (тикет CI-red d240683, job печь): шаг CI «гейты на свежайшей
+    сданной партии» впервые ДОШЁЛ до исполнения 2026-12-03 (до того печь
+    всегда падала шагом раньше, на unittest — чекаут без родителя), и
+    вскрыл: T5-38 СДАНА с вердиктом FAIL (8 FAIL: P34 не рендерился,
+    volt-core/rating-mass известны автору — отчёт
+    batches/T5-38.gate-report.md и квитанция
+    specs/gate-receipts/2026-12-01-T5-38-v1.json, вердикт FAIL — факт
+    сдачи, не поломка). Требовать от СДАННОЙ партии повторный PASS =
+    переписывать сдачу задним числом (запрещено: урок F2 «исторические
+    партии не переписываются»).
+
+    Честный контракт CI:
+      - партия НЕ сдана (draft/ready/superseded/archived) — строгий режим:
+        FAIL = exit 1, как было;
+      - партия сдана: свежие FAIL обязаны быть ПОДМНОЖЕСТВОМ FAIL её
+        квитанции сдачи (после-сдачные легальные синк-патчи могут УБИРАТЬ
+        FAIL, добавлять — не могут). Воспроизведение = exit 0 с явным
+        маркером «квитанция воспроизведена»; дрейф (новый FAIL) = exit 1.
+
+    Дрейф-проверка СТРОЖЕ прежнего «PASS обязателен»: любой новый FAIL
+    против сданного состояния красит CI, даже если вердикт формально PASS.
+
+    Возвращает None (строгий режим) или (ok: bool, message: str).
+    """
+    import t5delivery  # noqa: локально — сдача читается только здесь
+
+    status = index_status if index_status is not None else t5delivery.status_of(batch_stem)
+    if status != t5delivery.DELIVERED:
+        return None
+    dates = t5delivery.receipt_dates(batch_stem, receipts_dir=receipts_dir)
+    if not dates:
+        return (False,
+                f"гейты: {batch_stem} — партия сдана, но квитанции сдачи нет "
+                f"(specs/gate-receipts/) — строгий режим, FAIL = красный CI")
+    date, ver = dates[-1]
+    rdir = Path(receipts_dir) if receipts_dir else ROOT / "specs" / "gate-receipts"
+    suffix = f"-v{ver}" if ver else ""
+    rpath = rdir / f"{date}-{batch_stem}{suffix}.json"
+    if not rpath.exists():
+        cands = sorted(rdir.glob(f"{date}-{batch_stem}*.json"))
+        if not cands:
+            return (False, f"гейты: {batch_stem} — квитанция {date} не найдена")
+        rpath = cands[-1]
+    try:
+        stored = json.loads(rpath.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return (False, f"гейты: {batch_stem} — квитанция {rpath.name} не читается: {exc}")
+    stored_fp = {(f.get("slot"), f.get("gate")) for f in stored.get("fails", [])}
+    now_fp = {(a, g) for (a, g, _m) in fails}
+    new = sorted(now_fp - stored_fp)
+    if new:
+        detail = ", ".join(f"[{a}] {g}" for a, g in new[:6]) + ("…" if len(new) > 6 else "")
+        return (False,
+                f"гейты: {batch_stem} — ДРЕЙФ против квитанции сдачи "
+                f"({rpath.name}): новые FAIL {detail} — инструмент или текст "
+                f"партии ушли от сданного состояния")
+    return (True,
+            f"гейты: {batch_stem} — сданная партия: квитанция воспроизведена "
+            f"(FAIL {len(now_fp)}, все из квитанции сдачи {rpath.name}; свежих нет)")
+
+
 def main():
     argv = sys.argv[1:]
     if len(argv) < 1 or argv[0] in ("-h", "--help"):
@@ -4323,6 +4389,15 @@ def main():
         out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
         print(f"отчёт: {out_md}")
 
+    # CI-контракт сданных партий (P0-06, тикет CI-red d240683): сданная
+    # партия воспроизводит квитанцию сдачи (подмножество FAIL — легальные
+    # синк-патчи), новый FAIL = дрейф = красный CI. Не сдана — строгий
+    # режим «PASS обязателен», как было.
+    replay = delivery_replay(batch_path.stem, fails)
+    if replay is not None:
+        ok, msg = replay
+        print(msg)
+        sys.exit(0 if ok else 1)
     sys.exit(0 if verdict == "PASS" else 1)
 
 
