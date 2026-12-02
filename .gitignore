@@ -82,3 +82,9 @@ mini-services-dist/
 scripts/
 __pycache__/
 *.dow-*.py
+
+# T5-39 (2026-12-02, секция 0 приказа): ответы автора на QUIZ·100 — личные
+# данные, живут только локально; в Git не публикуются (приват-фикс вердикта
+# T5-39: файлы изъяты из индекса, git rm --cached)
+/quiz/author-quiz-answers.json
+/upload/quiz-100-answers-*.md

@@ -61,7 +61,7 @@ class TestVoltRunSpec(unittest.TestCase):
         cls.reg = load("gate-registry.json")
 
     def test_dictionary(self):
-        self.assertEqual(self.rt["version"], "1.11.0")  # 1.10.0 — arsenal_law (В63/В64/В65, вердикт T5-36); 1.9.0 — volt_run.groups
+        self.assertEqual(self.rt["version"], "1.12.0")  # 1.10.0 — arsenal_law (В63/В64/В65, вердикт T5-36); 1.9.0 — volt_run.groups
         vr = self.rt["volt_run"]
         self.assertEqual(set(vr["groups"]),
                          {"breast", "hands", "hips_ass_skin", "carriers"})

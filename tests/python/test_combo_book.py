@@ -41,7 +41,7 @@ ANTI = GROUPS["ANTI"]["patterns"]
 class TestPins(unittest.TestCase):
     def test_versions(self):
         self.assertEqual(DR["version"], "1.11.0")  # 1.11.0 — niche_volt (T5.2); 1.10.0 — two_carrier В52/В53
-        self.assertEqual(RT["version"], "1.11.0")  # 1.11.0 — arsenal.danbooru_lewd (волна VOLT-АРСЕНАЛ); 1.10.0 — arsenal_law (В63/В64/В65); 1.9.0 — carrier_tokens В61
+        self.assertEqual(RT["version"], "1.12.0")  # 1.11.0 — arsenal.danbooru_lewd (волна VOLT-АРСЕНАЛ); 1.10.0 — arsenal_law (В63/В64/В65); 1.9.0 — carrier_tokens В61
         self.assertIn("combo_book", DR["y_stack"])
         self.assertIn("combo_book", DR["y_stack"]["order"][:200])  # шаг 0 стака
 

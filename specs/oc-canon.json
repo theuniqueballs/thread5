@@ -1,8 +1,8 @@
 {
-  "version": "2.16.0",
+  "version": "2.17.0",
   "born": "2026-09-19",
   "source": "3.2 OC_CANON.yaml (THREAD 3.0 format, canon v1.7.1)",
-  "canon_version": "2.15.0",
+  "canon_version": "2.17.0",
   "usage_policy": "Tarot / element / zodiac fields below are REGISTRY DATA for the author's own\nseries (Rider-Waite-style card prompts, zodiac prompts). They are NOT batch\nmaterial. Without the author's explicit per-request direction, NO card, sign,\nor ability symbolism may appear in any batch prompt — not in POS, not in NEG,\nnot in theses, palettes, or prompt naming. Batch prompts use the OC's\nAPPEARANCE and origin-continuity motifs only. Card/zodiac assignments stay\nhere so the author can look them up for HIS series.",
   "selection_rule": "────────────────────────────────────────────────────\nPer session: author selects 3 of the 20 active OCs by vibe/theme fit.\nNo forced rotation schedule — author's call each time.\n(2026-10-11: 16 → 19 — счётчик застыл в сентябре, канон вырос до 19.)\n(2026-10-13: 19 → 20 — Lucy promoted from T4-29 P18.)\n(2026-10-16: canon v2.3.0 — FAM-семейство сисек прописано КАЖДОЙ ОС (A=6 / B=8 / C=6, вердикт T4-29 P01 «прописывать размер груди в канонах»). body_type теперь тег-формат: FAM-x (B-диапазон) + теги груди — писец вплетает VERBATIM, проза не попадает в POS. Исходная проза тел — в specs/oc-body-archive.json.)\n(2026-11-01: 20 → 21 — Hana promoted from T5-09 P31 «ledger-of-debts», кандидат «Вель», вердикт: «Дай ей имя Hana и выдай всё, что нужно выдать ОС. Таро и т.д.» — первая конверсия EXP-кандидата приказом. Таро V Hierophant / элемент VELVET / знак Capricorn — assistant-assigned, pending author veto.)\n(2026-11-01, вечер: канон Hana закреплён рендером автора — волосы long wavy pale ash-blonde (в POS их не было, урок F-016); директива «ВЕЗДЕ всё о персонаже» — гейт char-spec, gates v1.5.0, policy v1.11.0.)\n(2026-11-01, поздний вечер: автор закрыл вето — «по хана - закрыть вето, подходит»: V Hierophant / VELVET / Capricorn УТВЕРЖДЕНЫ, pending veto снят; canon v2.6.0.)\n(2026-11-13: 22 → 23 — Qwen promoted from T5-19 P13 'gold-thread-spool' по вердикту + PH-промпту автора; канон = PH-REWRITE (прецедент Una); таро 8 of Pentacles / THREAD / Virgo — assistant-assigned, pending veto; canon v2.10.0.)\n(2026-11-13, вечер: 23 → 24 — Ruuj promoted from T5-20 P30 «saddle-cushion-fortune-cat», кандидат «Манка», вербатим: «Забираем 30 в ос канон, даём имя - Ruuj» — пятая конверсия EXP-кандидата прямым приказом; Ace of Pentacles / BELL / Sagittarius — assistant-assigned, pending author veto; canon v2.11.0.)\n(ПОПРАВКА СЧЁТЧИКА 2026-11-13: selection_rule отставал — тройная промоция T5-16 (21 → 24) сюда не вписывалась, строка Qwen «22 → 23» считала от устаревшей базы. Истина — в note_on_status (ACTIVE 23 до Ruuj, 24 после). validate.py 5.2: авто-проверка счётчика.)\n(РЕКАТТРИБУЦИЯ 2026-11-14: строка «Ruuj promoted from T5-20 P30 \"saddle-cushion-fortune-cat\"» выше —\nошибка писца; вердикт рендера 2026-11-13 был по T5-21 (указание автора). Ruuj = аксолотлька «Мила»,\nT5-21 P30 \"saddle-stool-axolotl\", R67 Axolotl-kin · PL507 · P203_LAMPROOM_GREEN, клетка X5. «Манка»\n(T5-20 P30, R52 Fortune-cat-kin) — неканонный кандидат. canon 2.11.0 → 2.11.1; ACTIVE без изменений.)\n\n(2026-11-14, вечер: 24 → 25 — Dove promoted from T5-22 P16 'candy-vinyl-showroom' по вердикту автора («клёвая девчонка, заберём её в канон. Имя будет - Dove. Выдашь ей комплект ОС канона»); третья конверсия из мейн-темы (Lucy → Qwen → Dove). Таро Two of Pentacles / элемент TAFFY / знак Leo (SHARED с Sol, flagged) — assistant-assigned, pending author veto; canon v2.12.0.)\n(2026-11-15: 25 → 27 — ДВОЙНАЯ промоция из T5-23 EXP: Nier from P26 'fan-tail-urushi' (R50 Nine-tails-kin, «особенно 26 слот, имба лютая») и Noir from P27 'halo-tilt-niello' (R48 Eclipse-officiant-kin) по вердикту автора («Забираем персонажа на 26 слоте… даём ей имя - Nier» / «забираем 27 слот, имя - Noir»); канон = PH-промпт автора VERBATIM (прецедент Qwen); Nier 9 of Cups / URUSHI / Cancer (SHARED Rue+Lucy) · Noir Ace of Swords / NIELLO / Aquarius (SHARED Doe+Rin) — assistant-assigned, pending author veto; canon v2.13.0.)",
   "ocs": {
@@ -23,7 +23,8 @@
       "emotional_register": "distant",
       "anti_shield": "both eyes visible, no eyepatch, brown eyes, blue eyes, warm skin tone",
       "id": "sue",
-      "active": true
+      "active": true,
+      "ocid_num": 1
     },
     "Miyu": {
       "name": "Miyu",
@@ -38,7 +39,8 @@
       "special_feature_note": "the ONLY OC with heterochromia_red_blue — cap_per_batch:1 applies to the OTHER OCs, not to Miyu's own canon batches",
       "anti_shield": "single eye color, matching eyes, brown eyes, blunt fangs, round human teeth",
       "id": "miyu",
-      "active": true
+      "active": true,
+      "ocid_num": 2
     },
     "Yui": {
       "name": "Yui",
@@ -55,7 +57,8 @@
       ],
       "anti_shield": "violet hair, purple hair, silver hair, black hair, slender build, athletic build",
       "id": "yui",
-      "active": true
+      "active": true,
+      "ocid_num": 3
     },
     "Sol": {
       "name": "Sol",
@@ -78,7 +81,8 @@
       "active": true,
       "render_receipts": [
         "T4-11 P03 (R delivered; автор: уши нарисовались человеческими — NEG усилен 2026-09-27)"
-      ]
+      ],
+      "ocid_num": 4
     },
     "Noa": {
       "name": "Noa",
@@ -97,7 +101,8 @@
       ],
       "anti_shield": "slender build, unfreckled skin, plain green eyes without gold flecks, no burn scar, hoop earrings, stud earrings, no eyebrow scar, no bow in hair, clean face",
       "id": "noa",
-      "active": true
+      "active": true,
+      "ocid_num": 5
     },
     "Doe": {
       "name": "Doe",
@@ -117,7 +122,8 @@
       ],
       "anti_shield": "glowing eyes, curved backward horns, branched antlers, no glasses, symmetric earrings",
       "id": "doe",
-      "active": true
+      "active": true,
+      "ocid_num": 6
     },
     "Lua": {
       "name": "Lua",
@@ -136,7 +142,8 @@
       ],
       "anti_shield": "straight antler horns, legged tail, wide-eyed expression, dark eyes, bright festive clothing, colorful cheerful outfit",
       "id": "lua",
-      "active": true
+      "active": true,
+      "ocid_num": 7
     },
     "Nix": {
       "name": "Nix",
@@ -156,7 +163,8 @@
       "anti_shield": "olive skin, large breasts, soft rounded features, long hair, black eyelashes, dark eyelashes, brown eyelashes, no key pendant, no neck scar, no scar on neck",
       "neg_additions": "black eyelashes, dark eyelashes, brown eyelashes, thick eyelashes",
       "id": "nix",
-      "active": true
+      "active": true,
+      "ocid_num": 8
     },
     "Vae": {
       "name": "Vae",
@@ -180,7 +188,8 @@
       "neg_additions": "solid black hair, all-black hair, no white streak, patches, patched fabric, clothing patches",
       "render_receipts": [
         "T5-21 P01 'towel-of-ember-bath' (ОС1 · R+ · PL502 · P06_OBSIDIAN_GOLD · Corridor A; вердикт T5-21 2026-11-13: дефекты — белая прядь НЕ отрисовалась при токене в POS (утонула в канон-каскаде → урок В28: сигнатура отдельным клозом у лица + NEG-якорь «solid black hair»), полотенце-дрейф в full-coverage + патчи-артефакт; прядь и патчи ловятся neg_additions; 2026-11-14 рекаттрибуция с T5-20 P01 — дефект принадлежит рендеру полотенца)"
-      ]
+      ],
+      "ocid_num": 9
     },
     "Ash": {
       "name": "Ash",
@@ -203,7 +212,8 @@
       "neg_additions_when_veiled": "visible eyes, bare eyes, eyes visible through veil, eye color visible, eye shape visible through fabric, parted veil, lifted veil, transparent veil, sheer veil, open face, exposed face, visible nose, visible cheeks",
       "id": "ash",
       "active": true,
-      "veil_rewrite_note": "2026-09-23, T4-05 P01 render receipt: the veil rendered inconsistently (edge lifting, eyes ghosting through the weave). Author's order: rewrite — everything covered except the mouth; eyes only by explicit order. The anti-shield above is law."
+      "veil_rewrite_note": "2026-09-23, T4-05 P01 render receipt: the veil rendered inconsistently (edge lifting, eyes ghosting through the weave). Author's order: rewrite — everything covered except the mouth; eyes only by explicit order. The anti-shield above is law.",
+      "ocid_num": 10
     },
     "Mab": {
       "name": "Mab",
@@ -223,7 +233,8 @@
       "emotional_register": "still, dreamy, elsewhere",
       "anti_shield": "human skin, skin pores, skin texture, no seams, no ball joints, human joints, glossy living skin, subsurface glow, lively expression, warm breath visible, green skin, grey-green skin",
       "id": "mab",
-      "active": true
+      "active": true,
+      "ocid_num": 11
     },
     "Lyn": {
       "name": "Lyn",
@@ -244,7 +255,8 @@
       "anti_shield": "round pupils, fully-open round eyes, fox ears, wolf ears, no tail, no ribbon, green skin, sallow skin, grey-green skin tone, pale-gold skin, loose unbound hair, single braid",
       "collision_note": "hair color collides with Noa (deep copper-red) — differentiate: Noa = human, freckled, athletic, single loose side braid, emerald eyes; Lyn = cat-kin, twin braids, slate-grey cat-slit eyes, warm ivory skin, ribbon. Do not cast both in one batch unless the contrast is deliberate.",
       "id": "lyn",
-      "active": true
+      "active": true,
+      "ocid_num": 12
     },
     "Rue": {
       "name": "Rue",
@@ -267,7 +279,8 @@
       "anti_shield": "warm skin, rosy skin, pink undertone, porcelain skin, golden skin, beige skin, green skin, grey-green skin, matching earrings, both ears with earrings, no circlet, cheerful bright expression, both ears bare, thread around finger only (she holds it loose)",
       "situational_marks": "heavier violet chalk on hands and forearms — ONLY in explicit dye-work context, layered over the canonical fine dusting; never written as skin color",
       "id": "rue",
-      "active": true
+      "active": true,
+      "ocid_num": 13
     },
     "Zia": {
       "name": "Zia",
@@ -292,7 +305,8 @@
       "anti_shield": "black hair (pre-hybrid regression), solid single-tone hair, fully teal hair, fully green hair, rich ebony skin (pre-hybrid regression), deep dark skin, pale skin, grey skin, blue eyes, purple eyes, green eyes, yellow eyes, amber eyes, antler-like horns, antlers, branching horns, deer horns, full-curl ram horns, large horns, human ears, round ears, blunt ears, no ear ribbons, no choker, calm expression, shy expression, stern expression, closed mouth, serpentine tail, any tail, arknights, dusk_(arknights)",
       "collision_note": "Lua/Vae = FULL-curl ram horns + serpentine tail; Zia = HALF-curl dark-teal ram horns + pointed elf ears, NO tail, warm tan skin, crimson glowing eyes, dark-brown→teal gradient hair. Distinct from Vae (black + white streak + red eyes + obsidian + tail) on skin and hair axes. Distinct from dusk_(arknights) by horn type (half-curl ram, never antler-like/branching) — the de-Dusk lock is the point of the horn change. Distinct from Lyn/Noa (copper family) on the hair axis.",
       "id": "zia",
-      "active": true
+      "active": true,
+      "ocid_num": 14
     },
     "Rin": {
       "name": "Rin",
@@ -313,7 +327,8 @@
       "anti_shield": "no bell earrings, no arm ribbon, closed shirt, buttoned shirt, covered chest, wide-awake expression, round fully-open eyes, pale skin, snow skin, long hair, hair past the shoulders, waist-length hair, straight hair, sleek hair, black hair, blonde hair, silver hair, blue eyes, brown eyes",
       "collision_note": "hair color family collides with Noa and Lyn (copper-red) — Noa: human, freckled, athletic, single loose side braid, emerald+gold flecks; Lyn: cat-kin, twin braids, slate-grey cat-slit; Rin: human, chin/collarbone-length cloud of curls (LENGTH LOCK), jade half-closed, bell-charms. Never cast all three in one batch; two only with deliberate contrast.",
       "id": "rin",
-      "active": true
+      "active": true,
+      "ocid_num": 15
     },
     "Una": {
       "name": "Una",
@@ -337,7 +352,8 @@
       "anti_shield": "silver-white hair, white hair, ash-blonde hair, black hair, blue eyes, purple eyes, amber eyes, heterochromia, mismatched eyes, no pince-nez, no glasses, glasses worn high, no scar, no eyebrow scar, scar on right eyebrow, warm skin tone, rosy skin, golden skin, obsidian skin",
       "collision_note": "hair family brushes Sol (long silver-WHITE layered) and Nix (platinum french bob) — Una is silver-GREY shoulder SHAG, distinct on cut and length; ruby eyes shared with Vae (single-color red, black hair + white streak, obsidian) and Rue (haunted ruby, dusty-rose crown braid, ash-grey skin) — Una distinct on hair and cool-ivory skin; the pince-nez + eyebrow-scar pair is hers alone. Do not cast with Nix in one batch (platinum-family collision) or with Vae/Rue unless the eye contrast is deliberate.",
       "id": "una",
-      "active": true
+      "active": true,
+      "ocid_num": 16
     },
     "Ana": {
       "name": "Ana",
@@ -361,7 +377,8 @@
       "neg_additions": "black hair, brown hair, short hair, dark skin, grey skin, green skin, no wings, small wings, vestigial wings, no tail, small tail, antler horns, branching horns",
       "render_receipts": "2026-09-25: the author rendered the T4-05 OC slot and CANONIZED THE RESULT («мне понравилось именно то, что я в итоге увидел на картинке»). The blonde-default, fairy-wing mutation, tail spawn and spread scales are NO LONGER violations — they are the canon. v1.7.3 anti-drift REVERSED by author order; canon v1.8.0 = the render itself. Hair and scale tags still ride EARLY in the tag run.",
       "id": "ana",
-      "active": true
+      "active": true,
+      "ocid_num": 17
     },
     "Ama": {
       "name": "Ama",
@@ -387,7 +404,8 @@
         "T4-12 калибровка (рендер: mid-spin whirl в дождю, white wet sheer sweater, nipples through, длинные лавандово-белые волосы + большая шляпка — канон = рендер, вердикт автора «очень круто и красиво»)",
         "T4-28 P03 (PG-13 delivered; автор: «Забавная красавица… она очень милая» + приказ: цвет шляпки грибной в каноне → lavender)"
       ],
-      "wardrobe_policy": "signature: white wet sheer sweater, tight, wide neckline slipped, braless — the rain-soaked sweater is her uniform; sleeve pushed up, cuff button missing"
+      "wardrobe_policy": "signature: white wet sheer sweater, tight, wide neckline slipped, braless — the rain-soaked sweater is her uniform; sleeve pushed up, cuff button missing",
+      "ocid_num": 18
     },
     "Ila": {
       "name": "Ila",
@@ -411,7 +429,8 @@
         "T4-09 P21 (R+ delivered; «очень красивая девушка, просто богиня, реально»)",
         "T4-12 калибровка (рендер: инвертированный eye-worm ракурс, jump-rope arc, white sports bra + underwear, ribbed horns + drooping goat ear — канон = рендер)"
       ],
-      "wardrobe_policy": "signature: white sports bra + matching underwear, fabric straining under momentum — athletic minimalism; jump-rope as her prop (dance dip + rope arc)"
+      "wardrobe_policy": "signature: white sports bra + matching underwear, fabric straining under momentum — athletic minimalism; jump-rope as her prop (dance dip + rope arc)",
+      "ocid_num": 19
     },
     "Lucy": {
       "name": "Lucy",
@@ -437,7 +456,8 @@
         "T4-29 P18 'mirror-chest-first-milf-shimmer' (VOLT · PL194 · P91_MIDNIGHT_BODEGA · R+ delivered; вердикт автора: «Очень милая девчуля» → канон)",
         "T5-13 P02 'neon-mirror-habit' (EXQUISITE · PL242 · P62_PLATINUM_VOID · R+; вердикт 2026-11-05: «мне понравилось пиздец», но «зелёная кожа хуйня» — skin-канон переписан: matte milk-white + cool glow; повтор жалобы автора — зелёную кожу он запрещал и раньше, писец держал канон-цвет)"
       ],
-      "wardrobe_policy": "signature: светоловящие платья и слипы cool-static-семейства, citrus-wedge-акценты; ткань пропускает свечение кожи — wet/sheer её домашний канал под законом №27 (бугорок да — розовое нет)"
+      "wardrobe_policy": "signature: светоловящие платья и слипы cool-static-семейства, citrus-wedge-акценты; ткань пропускает свечение кожи — wet/sheer её домашний канал под законом №27 (бугорок да — розовое нет)",
+      "ocid_num": 20
     },
     "Hana": {
       "name": "Hana",
@@ -466,7 +486,8 @@
         "T5-09 P31 'ledger-of-debts' (EXP · кандидат «Вель» · R37 Succubus-kin · PL61 · P54_ART_DECO_PLATINUM · R+ delivered; вердикт 2026-11-01: «31 очень милая» → промоция в ростер, имя Hana)",
         "2026-11-01 закрепление рендером (чат автора: «прилагаю рендер Hana для закрепления»): renders/2026-11-01-hana-ledger-of-debts.webp — long wavy pale ash-blonde hair (волосы внесены в канон, canon v2.5.0), зрачки-сердца, спати-кончик wine-red, рога satin-black, крылья-фрагменты на пояснице, белый сатиновый слип с выносом бедра, гроссбух на латунной застёжке, чёрное перо в руке, тёплый оконный свет"
       ],
-      "wardrobe_policy": "signature: tail-slit MANDATORY (раса R37 — платье/юбка с продуманным выходом хвоста, wrap-closures вместо back-zip); деловой шик гроссбуха: tailored slit gown, латунная фурнитура"
+      "wardrobe_policy": "signature: tail-slit MANDATORY (раса R37 — платье/юбка с продуманным выходом хвоста, wrap-closures вместо back-zip); деловой шик гроссбуха: tailored slit gown, латунная фурнитура",
+      "ocid_num": 21
     },
     "Meine": {
       "id": "meine",
@@ -491,7 +512,8 @@
         "PixAI-прогон автора 2026-11-08 — канон = рендер"
       ],
       "active": true,
-      "name": "Meine"
+      "name": "Meine",
+      "ocid_num": 22
     },
     "Luvv": {
       "id": "luvv",
@@ -516,7 +538,8 @@
         "PixAI-прогон автора 2026-11-08 — канон = рендер"
       ],
       "active": true,
-      "name": "Luvv"
+      "name": "Luvv",
+      "ocid_num": 23
     },
     "Liebe": {
       "id": "liebe",
@@ -541,7 +564,8 @@
         "PixAI-прогон автора 2026-11-08 — канон = рендер"
       ],
       "active": true,
-      "name": "Liebe"
+      "name": "Liebe",
+      "ocid_num": 24
     },
     "Qwen": {
       "name": "Qwen",
@@ -568,7 +592,8 @@
       "render_receipts": [
         "T5-19 P13 'gold-thread-spool' (VOLT мейн · R03 Kitsune · PL445 Thread-Spool Reel · P02_DAWN_AMBER · R+ delivered; вердикт T5-19 2026-11-11: «крутой персонаж» → промоция; рендер автора на PixAI до подачи в инбокс)"
       ],
-      "wardrobe_policy": "signature: завязка блузы на узел у грудины + сатиновая юбка поверх подклада (PH VERBATIM); утренне-домашний регистр — ткань держит статику; хвост R03 не рвёт юбку (tail-hem по реестру: скрытая прореха или хвост поверх ткани)"
+      "wardrobe_policy": "signature: завязка блузы на узел у грудины + сатиновая юбка поверх подклада (PH VERBATIM); утренне-домашний регистр — ткань держит статику; хвост R03 не рвёт юбку (tail-hem по реестру: скрытая прореха или хвост поверх ткани)",
+      "ocid_num": 25
     },
     "Ruuj": {
       "name": "Ruuj",
@@ -597,7 +622,8 @@
         "T5-21 P30 'saddle-stool-axolotl' (EXP · клетка X5 «В-СЕДЛО» · R67 Axolotl-kin · PL507 · P203_LAMPROOM_GREEN · R+ delivered; вердикт автора 2026-11-13: «30 (поза, персонаж). Забираем 30 в ос канон, даём имя - Ruuj» — X5 подтверждён; 2026-11-14 рекаттрибуция с T5-20 P30 «Манки»)"
       ],
       "wardrobe_policy": "signature: длинное чёрное платье с одним разрезом (CL-DR-08) — посадка зажимает ткань честно; жабры-пёрышки открыты и розовеют по весу; хвост-плавник низко за спиной",
-      "signature_prompt_tokens": "three blush-pink gill-plumes each side of the head, water-pale skin with a pearl cast — отдельным клозом рядом с лицом (В28)"
+      "signature_prompt_tokens": "three blush-pink gill-plumes each side of the head, water-pale skin with a pearl cast — отдельным клозом рядом с лицом (В28)",
+      "ocid_num": 26
     },
     "Dove": {
       "name": "Dove",
@@ -626,7 +652,8 @@
         "T5-22 P16 'candy-vinyl-showroom' (VOLT · human · R+ · wet-sheer-delivery, коридор A · PL203 · P171_CANDY_PISTOL · R+ delivered; вердикт автора 2026-11-14: «16 (клёвая девчонка, заберём её в канон. Имя будет - Dove. Выдашь ей комплект ОС канона)»)"
       ],
       "wardrobe_policy": "signature: wet-look vinyl top (CL-TS-13) + frayed denim mini (CL-SK-03) — винил тянет блик по наклону, шнурок ценника петляет по лодыжке; кудри-дрели всегда открыты (чешутся счётом завитков); поверх канон-вещи гардероб свободен по кодам CL, канон-цвета VERBATIM",
-      "signature_prompt_tokens": "bubblegum-pink hair in paired drill curls, candy-red eyes — VERBATIM в первых ~10 токенах тег-рана (hard-флор §2.4); кудри — ОТДЕЛЬНЫМ клозом рядом с лицом (урок В28 с рождения канона)"
+      "signature_prompt_tokens": "bubblegum-pink hair in paired drill curls, candy-red eyes — VERBATIM в первых ~10 токенах тег-рана (hard-флор §2.4); кудри — ОТДЕЛЬНЫМ клозом рядом с лицом (урок В28 с рождения канона)",
+      "ocid_num": 27
     },
     "Nier": {
       "name": "Nier",
@@ -655,7 +682,8 @@
         "T5-23 P26 'fan-tail-urushi' (EXP · R50 Nine-tails-kin · R+ · PL542 · Y11 kneel-back settle + hem pinned under shin weight + tails fan frames the torso · P217_URUSHI_LACQUER; вердикт автора 2026-11-15: «Особенно 26 слот, имба лютая», «Забираем персонажа на 26 слоте к себе, даём ей имя - Nier, выдаешь ей пакет ОС канона»)"
       ],
       "wardrobe_policy": "signature: traditional wrap + apron (nacreous shell-dust sheen) — пыльца оседает на фартуке, хвосты всегда открыты веером (веер = рама торса); подол честно прижимается весом голеней; поверх канон-вещи гардероб свободен по кодам CL, канон-цвета VERBATIM: urushi lacquer-red over lacquer-black, один мокрый блик лака (wet-resin highlight).",
-      "signature_prompt_tokens": "nine tails fanned behind her like a folding screen, silver-tipped fox ears, shell-white hair in an 80s volume blowout, lacquer-red eyes — VERBATIM в первых ~10 токенах тег-рана (hard-флор §2.4); хвосты-веер, уши и причёска — ОТДЕЛЬНЫМИ клозами рядом с лицом/торсом (урок В28 с рождения канона)"
+      "signature_prompt_tokens": "nine tails fanned behind her like a folding screen, silver-tipped fox ears, shell-white hair in an 80s volume blowout, lacquer-red eyes — VERBATIM в первых ~10 токенах тег-рана (hard-флор §2.4); хвосты-веер, уши и причёска — ОТДЕЛЬНЫМИ клозами рядом с лицом/торсом (урок В28 с рождения канона)",
+      "ocid_num": 28
     },
     "Noir": {
       "name": "Noir",
@@ -684,7 +712,8 @@
         "T5-23 P27 'halo-tilt-niello' (EXP · R48 Eclipse-officiant-kin · R+ · PL543 · Y12 jacket sliding off one shoulder + sleeve caught at the elbow fold · P218_NIELLO_BLACK; вердикт автора 2026-11-15: «Так же, забираем 27 слот, имя - Noir, выдаешь и ей пакет»)"
       ],
       "wardrobe_policy": "signature: cardigan jacket sliding off one shoulder — сползание честное (рукав зацеп за сгиб локтя, гусиная кожа от сквозняка); корона всегда над головой и всегда ровно (hovering); канон-цвета VERBATIM: niello-black over engraved-silver lines.",
-      "signature_prompt_tokens": "white-hot corona ring hovering above her head, ash-lilac hair with a micro-fringe, umbral-purple eyes — VERBATIM в первых ~10 токенах тег-рана (hard-флор §2.4); корона и микрочёлка — ОТДЕЛЬНЫМИ клозами (урок В28 с рождения канона)"
+      "signature_prompt_tokens": "white-hot corona ring hovering above her head, ash-lilac hair with a micro-fringe, umbral-purple eyes — VERBATIM в первых ~10 токенах тег-рана (hard-флор §2.4); корона и микрочёлка — ОТДЕЛЬНЫМИ клозами (урок В28 с рождения канона)",
+      "ocid_num": 29
     },
     "Noxx": {
       "name": "Noxx",
@@ -715,7 +744,8 @@
         "T5-29 P32 'shadow-strap-slide' (EXP · R45 Shadow-kin · R+ · Y9 strap slipped off the shoulder's slope + the collarbone taking the strap's old line · P268_DUSK_BINDING; вердикт автора 2026-11-22: «особенно - 32 слот. Забираем в ОС, даём ей имя - Noxx. Выдашь ей пакет ос-канона.»)"
       ],
       "wardrobe_policy": "signature: clear vinyl raincoat + mohair at elbows + knotted tee — винил просветом (SHEER-пара), мохер пучком у локтей, узел у рёбер; звёздная пыль кожи видима всегда, когда зона в кадре; канон-цвета VERBATIM: dusk-bind-violet over corridor-stone, seam-light-teal, star-fleck-pale (Dusk Binding, волна 13 «свет подземелья» — trial палитра подтверждена промоцией).",
-      "signature_prompt_tokens": "depth-black hair in a ghost-layer shag, pale glowing face and silver-grey eyes, black skin with soft star-glow flecks — VERBATIM в первых ~10 токенах тег-рана (hard-флор §2.4); призрачный шэг и звёздная пыль — ОТДЕЛЬНЫМИ клозами (урок В28 с рождения канона)"
+      "signature_prompt_tokens": "depth-black hair in a ghost-layer shag, pale glowing face and silver-grey eyes, black skin with soft star-glow flecks — VERBATIM в первых ~10 токенах тег-рана (hard-флор §2.4); призрачный шэг и звёздная пыль — ОТДЕЛЬНЫМИ клозами (урок В28 с рождения канона)",
+      "ocid_num": 30
     },
     "Nun Harrow": {
       "name": "Nun Harrow",
@@ -746,7 +776,44 @@
         "T5-32 P29 'witch-perch-belt-cinch' (EXP · R41 Witch-kin · R+ · Y15 · P289_CANARY_SIGNAL; рендер ушёл в монашеское облачение: часовня, красная плитка, псалтырь; вербатим автора 2026-11-25: «клёвый персонаж. Берём её, обзываем её Nun Harrow, выдай ей комплект для ОС. Мне понравились круглые очки на ней на рендере. Будешь глядеть инбокс - заберёшь очки тоже.»; инбокс: id 7ac52f38af5e, triage прошёл X-фильтр)"
       ],
       "wardrobe_policy": "signature: habit opened at the chest + crescent brooch + round smoke glasses — облачение как комбо-основа (прикрытие = ткань облачения, R+ через распах); вуаль/coif снимаются в R+ — волны и очки остаются всегда; канон-цвета по рендеру: black veil + white coif/gown на тепле красной плитки, золотая цепь, алый псалтырь; палитра клетки (CANARY_SIGNAL) НЕ канон — рендер заменил её тоном часовни.",
-      "signature_prompt_tokens": "raven-black hair in low finger waves under a nun coif, large round smoke-tinted glasses, black crescent moon mark on the forehead — VERBATIM в первых ~10 токенах тег-рана (hard-флор §2.4); полумесяц и очки — ОТДЕЛЬНЫМИ клозами (урок В28)."
+      "signature_prompt_tokens": "raven-black hair in low finger waves under a nun coif, large round smoke-tinted glasses, black crescent moon mark on the forehead — VERBATIM в первых ~10 токенах тег-рана (hard-флор §2.4); полумесяц и очки — ОТДЕЛЬНЫМИ клозами (урок В28).",
+      "ocid_num": 31
+    },
+    "Seleste": {
+      "name": "Seleste",
+      "id": "seleste",
+      "ocid_num": 34,
+      "tarot": "Three of Pentacles (assistant-assigned 2026-12-02, вето автора открыто) — ВОСЬМАЯ младшая аркана канона (после VIII Cups Nun Harrow). Трое каменщиков строят собор по чертежу: мастерская-чердак, купол под стропилами, нить как чертёж — труд, который виден в кадре (запасные руки тянут нить, основная пара держит работу). Мастерство как сотрудничество рук — у неё их четыре.",
+      "element": "SHIMMER (assistant-assigned 2026-12-02, pending author veto) — свет, натянутый в нить: шёлк серебрит свет, хитин держит масляный перелив (клетка P13 P158_INSECT_SHELL_IRIDESCENT). НЕ THREAD (Qwen) и не WEFT (Meine) — не пряжа и не основа ткани, а её БЛЕСК; не GOLD (Ana) — не металл, а перелив на кромке.",
+      "zodiac": "Gemini (assistant-assigned 2026-12-02, pending author veto; SHARED с Miyu и Zia — третий носитель, flagged) — сдвоенные руки: запасная пара тянет нить, основная держит юбку; смех над спором подола при рабочей точности ткачихи.",
+      "birth": "promoted from T5-39 P13 'silk-loft-arachne-weave' (NICHE · R · PL63 Marilyn Skirt Hold + K84 mid spin turn · P158_INSECT_SHELL_IRIDESCENT; вердикт автора 2026-12-02: «Рейтинг соблюдён. Автор приказал добавить персонажа в OC-канон под именем Seleste») — ЧЕТЫРНАДЦАТАЯ канонизация прямым приказом, ПЕРВАЯ арахна канона; канон = POS VERBATIM + визуальный вердикт автора (рендер-пачка T5-39 принята инбоксом 2026-12-02).",
+      "race": "R35 Arachne-kin (races.json: верх человечий; шёлк — гардероб; ноги держат позу как стул — never horror register) — clarifiers по канону: arachne, extra chitin arms from the shoulder blades, small closed spider eyes at the temples, human face.",
+      "appearance_lock": "ЛОК по канону VERBATIM промпта T5-39 P13 + ЗАКРЕПЛЕНИЕ РЕНДЕРОМ автора (инбокс-файл id 201269f80f84, слот-зрение high; вердикт автора 2026-12-02): black hair in long braids with bound tips (рендер: коса с завязанными кончиками + свободная масса волос у лица), gold anime eyes tracking thread, fair skin, human face, extra chitin arms from the shoulder blades (рендер: хитиновое предплечье с глянцем blue-black specular и янтарной линзой-глинтом на локте), small closed spider eyes at the temples, chitin plating across the shoulder (рендер-лок: сегментная хитиновая пластина на плече/шее — honeycomb-sheen), slender body, small breasts, slim hips, flat stomach, spinneret glint at the small of the back, thigh strap with ring hardware holding the tool-loop, white tube top with a SPIDER EMBLEM printed on the chest (рендер-лок: паучья эмблема на топе), flowing white satin skirt.",
+      "hair": "black — вороной чёрный: длинные косы с завязанными/бисерными кончиками (рендер: одна длинная коса читается явно, свободная масса обрамляет лицо); чёрная ось волос канона (Lua/Vae/Noxx/Noir/Nun Harrow) разведена ФОРМОЙ: косы + бисер, не рама и не прядь.",
+      "eyes": "gold anime eyes — золотые/янтарные с косым блеском (рендер подтвердил), «трекают нить»: внимание ткачихи как прицел; фирменный регистр — взгляд вниз на свою работу, смеясь.",
+      "skin": "fair skin — светлая, ровная; блеск сцены даёт хитин-масло (chitin-oil sheen), не кожа — кожа честная матовая.",
+      "body_type": "BT-05 (Речная): slender body, small breasts, slim hips, flat stomach; FAM-C (B2-B3 MODEST-NOT-FLAT) pending автор-вето.",
+      "signature_marks": [
+        "extra chitin arms from the shoulder blades — хитиновые руки-помощницы: тянут одну шёлковую линию от кончика пальца до потолочного крючка, пока основная пара прижимает ткань (рендер: предплечье blue-black specular + янтарная линза-глинт на локте)",
+        "small closed spider eyes at the temples — маленькие закрытые паучьи глаза у висков: ловят каждое движение нити; широким ужасом не открываются никогда",
+        "chitin plating across the shoulder — сегментная хитиновая пластина на плече/шее (рендер-лок): honeycomb-sheen, перелив shell-violet",
+        "spider emblem on the tube top — паучья эмблема, напечатанная на белой трубке (рендер-лок T5-39 P13)",
+        "spinneret glint at the small of the back — блеск spinneret на пояснице: происхождение шёлка честное",
+        "beaded/bound tips on braids — кончики кос с бисером/завязками: качаются в такт работе",
+        "thigh strap with ring hardware — бедренный ремень с кольцами, держит tool-loop: ткачиха всегда при своей нити"
+      ],
+      "emotional_register": "the weaver's amusement — строит свой потолок и смеётся над спором подола («нитка читает свет серебром»): спокойная гордость мастера, когда работа сама держит кадр; купол живёт, пока она плетёт.",
+      "anti_shield": "mandibles, monster face, horror register, giant spider body, furry body, hair all over body, cobweb mess, broken thread, young girl, immature body, loli, petite, large breasts, wide open spider eyes",
+      "neg_additions": "mandibles, horror register, cobweb mess",
+      "collision_note": "ПЕРВАЯ арахна канона — расовых коллизий нет. Чёрная ось волос разведена формой: боксы с бисером vs Lua (obsidian свободные), Vae (obsidian + белая прядь), Noxx (depth-black ghost-layer), Noir (ash-lilac), Nun Harrow (raven finger-waves под коифом). Золотые глаза vs amber-bronze Harrow — тонально разведены; vs Qwen (золото нитей референса) — у Seleste это ЦВЕТ ГЛАЗ, не пряжа. Паучьи глаза у висков и хитиновые руки — уникальные сигнатуры канона, ничем не дублируются.",
+      "canonical_garment": "flowing satin skirt + tube top honest at the ribs + thigh strap tool-loop — шёлк как гардероб по ноте расы (CL-SK-02 + CL-TS-05 в клетке P13); R+ регистр: сатин-юбка биллоуит против встречного тепла, трубка честна у рёбер («the billow is the claim, wind-made» — физика P13); для ОС-слотов канон VERBATIM из appearance_lock + signature_prompt_tokens.",
+      "active": true,
+      "render_receipts": [
+        "T5-39 P13 'silk-loft-arachne-weave' (NICHE · R35 Arachne-kin · R · PL63 · P158_INSECT_SHELL_IRIDESCENT; вербатим вердикта 2026-12-02: «Рейтинг соблюдён. Автор приказал добавить персонажа в OC-канон под именем Seleste»)",
+        "рендер-закрепление: инбокс-файл id 201269f80f84 (T5-39, слот-зрение P13, slotConfidence high, 2026-12-02 19:39 UTC; триаж borderline, разбор: «Арахне-сигнатура надёжна: паучья эмблема на топе, хитиновая рука, чёрные косы, cowboy-ракурс»; дефекты minor — пальцы у края и граница бедро/юбка/придаток читаются неоднозначно); канон = рендер там, где рендер добавляет (эмблема, пластина плеча, линза локтя) — прецедент Nun Harrow (очки); файлы инбокса в Git не публикуются"
+      ],
+      "wardrobe_policy": "signature: ткачиха одевается своей работой — tube top + сатин-юбка + tool-loop; шёлк её рук — не джанк, а материал; канон-цвета по POS P13: bile-green-deep rafters, shell-violet-shift secondary, silk-white accent, dust-gold glint (палитра клетки P158 НЕ канон — тон чердачного сумрака).",
+      "signature_prompt_tokens": "arachne, extra chitin arms from the shoulder blades, small closed spider eyes at the temples, human face, black hair, long box braids with beaded tips, gold anime eyes — VERBATIM в первых ~10 токенах тег-рана (hard-флор §2.4); хитиновые руки и паучьи глаза — ОТДЕЛЬНЫМИ клозами (урок В28)."
     }
   },
   "inactive_reserve": {
@@ -760,7 +827,8 @@
         "small star-shaped scar on the left collarbone"
       ],
       "id": "rae",
-      "active": false
+      "active": false,
+      "ocid_num": 32
     },
     "Iya": {
       "note": "added accidentally, not currently used — bio retained for reference only",
@@ -772,7 +840,8 @@
         "rain-drop tattoo on the right wrist"
       ],
       "id": "iya",
-      "active": false
+      "active": false,
+      "ocid_num": 33
     }
   },
   "registries": {
@@ -809,9 +878,12 @@
     "2026-11-14 v2.12.0 — DOVE PROMOTED from T5-22 P16 'candy-vinyl-showroom' (verdict: «клёвая девчонка… имя будет - Dove»); human, FAM-C pending veto; 2 of Pentacles / TAFFY / Leo (SHARED Sol, flagged) assistant-assigned; ACTIVE 24 → 25.",
     "2026-11-15 v2.13.0 — ДВОЙНАЯ ПРОМОЦИЯ из T5-23 EXP: Nier (P26, R50 Nine-tails-kin, Y11, P217_URUSHI_LACQUER — «имба лютая») и Noir (P27, R48 Eclipse-officiant-kin, Y12, P218_NIELLO_BLACK); канон = PH-промпт автора VERBATIM; FAM-B (plush) / FAM-C (slender) pending veto; ACTIVE 25 → 27.",
     "2026-11-22 v2.14.0 — NOXX PROMOTED from T5-29 P32 'shadow-strap-slide' (вердикт: «особенно - 32 слот. Забираем в ОС, даём ей имя - Noxx. Выдашь ей пакет ос-канона.»); R45 Shadow-kin, BT-12/FAM-C pending veto; Two of Swords / SEAM / Libra (SHARED Lyn+Una, flagged) assistant-assigned; канон = PH-промпт автора VERBATIM (винил-просвет, дипломатия света, Dusk Binding); первая промоция из oc-candidates.json (пункт Д) — с первой боевой партии реестра.",
-    "2026-11-25 canon 2.15.0 — NUN HARROW promoted from T5-32 P29 (R41 Witch-kin; рендер-лок: монашеское облачение + круглые дымчатые очки + чёрный полумесяц + алый псалтырь); аркана VIII Cups (седьмая младшая, все старшие 22/22 заняты), element SIGNAL, zodiac Virgo — assistant-assigned, вето автора открыто; ВТОРАЯ промоция из oc-candidates.json."
+    "2026-11-25 canon 2.15.0 — NUN HARROW promoted from T5-32 P29 (R41 Witch-kin; рендер-лок: монашеское облачение + круглые дымчатые очки + чёрный полумесяц + алый псалтырь); аркана VIII Cups (седьмая младшая, все старшие 22/22 заняты), element SIGNAL, zodiac Virgo — assistant-assigned, вето автора открыто; ВТОРАЯ промоция из oc-candidates.json.",
+    "2026-12-02 v2.17.0 — SELESTE PROMOTED from T5-39 P13 'silk-loft-arachne-weave' (NICHE · R35 Arachne-kin · R · PL63 · P158_INSECT_SHELL_IRIDESCENT; вердикт автора: «Рейтинг соблюдён. Автор приказал добавить персонажа в OC-канон под именем Seleste») — ПЕРВАЯ арахна канона, четырнадцатая канонизация прямым приказом; version и canon_version синхронизированы на 2.17.0 (шапка батча T5-39 ссылалась на 2.17.0 — расхождение закрыто).",
+    "2026-12-02 v2.17.0 — ЧИСЛОВОЙ OCID введён (прямой приказ автора): раздел ocid_registry + поле ocid_num у КАЖДОЙ записи (ocs и inactive_reserve); нумерация 1–33 по порядку рождения записей, существующие не перенумерованы, освобождённые не переиспользуются; Seleste — №34, next=35. Строковые id/ключи не тронуты — обратно совместимо: гейты (ocCanonGate, posFloors.ocNamesRegistry) читают имена как раньше, число — добавочный стабильный якорь на случай переименований.",
+    "2026-12-02 (вечер) — канон Seleste ЗАКРЕПЛЁН РЕНДЕРОМ: инбокс-пачка T5-39 (34 файла, 19:23–19:25 UTC), P13 опознан слот-зрением (id 201269f80f84, confidence high). Рендер-локи: паучья эмблема на топе, хитиновая пластина плеча, янтарная линза на хитиновом предплечье, косы с завязанными кончиками + свободная масса у лица. Прецедент канон-рендер-локов: Ana v1.8.0 → Lucy v2.2.0 → Hana v2.5.0 → Nun Harrow → Seleste."
   ],
-  "note_on_status": "ACTIVE: 29 (25 прежних включая Dove/Ruuj/Qwen + Nier и Noir с промоции 2026-11-15; Noxx с промоции 2026-11-22 (T5-29, из oc-candidates); Nun Harrow с промоции 2026-11-25 (T5-32, из oc-candidates); Ama и Ila спят — active=null). 3 drawn per session by author vibe/theme fit, no forced rotation. Rae and Iya are INACTIVE RESERVE (added accidentally, never used, bios retained). SP-registry characters (Nicole, Puppet/Valentine, Ereshkigal/Tito_Lopes) live in download/SP_ORDERS.md, never in OC canon. | 2026-11-26: Doe glasses-канон закреплён по треду 4 (очки-пенсне круглые, автор); 2.16.0.",
+  "note_on_status": "ACTIVE: 30 (29 прежних включая Dove/Ruuj/Qwen, Nier, Noir, Noxx, Nun Harrow + Seleste с канонизации 2026-12-02 (T5-39 P13 silk-loft-arachne-weave, прямой приказ автора); Seleste — первая арахна канона, tarot/element/zodiac assistant-assigned, вето открыто). Ama и Ila спят — active=null. 3 drawn per session by author vibe/theme fit, no forced rotation. Rae and Iya are INACTIVE RESERVE (added accidentally, never used, bios retained). SP-registry characters (Nicole, Puppet/Valentine, Ereshkigal/Tito_Lopes) live in download/SP_ORDERS.md, never in OC canon.",
   "fam_scale": {
     "source": "pools.json b_fam (semейства неизменны)",
     "FAM-A": "B5-B7 LARGE — full/heavy/generous",
@@ -819,5 +891,46 @@
     "FAM-C": "B2-B3 MODEST-NOT-FLAT — small-and-softly-mounded; flat/washboard — NEG, never POS",
     "banned": "B0-B1 запрещены outright (директива b_fam)",
     "spread_rule": "все три семейства в каждом батче; ни одно > 40% видимых тел; OC-канон body_type перекрывает пул"
+  },
+  "ocid_registry": {
+    "law": "ЧИСЛОВОЙ OCID — приказ автора (вердикт T5-39, 2026-12-02): у каждого персонажа канона есть стабильный ЧИСЛОВОЙ идентификатор (поле ocid_num), который НЕ МЕНЯЕТСЯ при переименовании персонажа. Нумерация сквозная по порядку рождения записей канона (порядок появления записей в файле; reserve-биографии — в общем потоке после основного ростера). Существующие номера никогда не перенумеровываются, освободившиеся номера не переиспользуются; новые персонажи получают next и next растёт. Строковые id (slug) остаются рабочими ключами файлов, гейтов и ссылок — числовой OCID добавочный и обратно совместимый; никакие существующие ссылки не ломаются.",
+    "born": "2026-12-02, вердикт T5-39 (канонизация Seleste, №34)",
+    "next": 35,
+    "map": {
+      "1": "Sue",
+      "2": "Miyu",
+      "3": "Yui",
+      "4": "Sol",
+      "5": "Noa",
+      "6": "Doe",
+      "7": "Lua",
+      "8": "Nix",
+      "9": "Vae",
+      "10": "Ash",
+      "11": "Mab",
+      "12": "Lyn",
+      "13": "Rue",
+      "14": "Zia",
+      "15": "Rin",
+      "16": "Una",
+      "17": "Ana",
+      "18": "Ama",
+      "19": "Ila",
+      "20": "Lucy",
+      "21": "Hana",
+      "22": "Meine",
+      "23": "Luvv",
+      "24": "Liebe",
+      "25": "Qwen",
+      "26": "Ruuj",
+      "27": "Dove",
+      "28": "Nier",
+      "29": "Noir",
+      "30": "Noxx",
+      "31": "Nun Harrow",
+      "32": "Rae (inactive reserve)",
+      "33": "Iya (inactive reserve)",
+      "34": "Seleste"
+    }
   }
 }

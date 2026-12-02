@@ -169,7 +169,7 @@ class TestVoltArsenalSpec(unittest.TestCase):
         """В63: волна покрывает ≥8 каналов шпаргалки danbooru_lewd."""
         sheet = self.rt["arsenal_law"].get("danbooru_lewd")
         self.assertIsNotNone(sheet, "rating-techniques без arsenal.danbooru_lewd")
-        self.assertEqual(self.rt["version"], "1.11.0")
+        self.assertEqual(self.rt["version"], "1.12.0")
         covered = set()
         blob = " ".join((self.cards[y]["pattern"] or "") for y in WAVE).lower()
         for key, ch in sheet["channels"].items():
