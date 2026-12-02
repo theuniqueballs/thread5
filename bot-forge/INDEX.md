@@ -43,6 +43,7 @@
 | B-07 | Sylvaine | ⚔️Three dead parties, zero curses (you walked in anyway) | prototype **v1.4** — retrofit R1–R7 (2026-12-02); G-03 — открытый слот автора |
 | B-08 | Sable | 🐺Broke your door, ate your fridge, staying. (feed her first) | prototype **v1.3.1** — пилот закона «простой рот» (остаточная чистка 2026-12-02; ждёт живого прогона) |
 | B-09 | Wick | 🕯Your familiar says the ward is 'for the door.' (it's for you) | prototype **v2.1** — собран под закон «простой рот» С РОЖДЕНИЯ (остаточная чистка 2026-12-02; ждёт живого прогона) |
+| B-10 | Ana | 🍯Zero dates in forty years. She wrote you a note. (she'd rather say it herself) | prototype **v1.0** — собран под закон «простой рот» с рождения (2026-12-03; ждёт живого прогона) |
 
 Аудит и scorecards всех восьми — `audits/2026-12-02-BOT-REVIEW/` (INDEX.md внутри).
 

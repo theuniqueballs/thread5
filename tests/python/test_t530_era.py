@@ -208,7 +208,7 @@ class TestT530Registries(unittest.TestCase):
 
     def test_furnace_f026(self):
         fl = load("specs/furnace-ledger.json")
-        self.assertEqual(fl["version"], "1.9.0")  # 1.9.0 — +F-028 грань-X (T5-34)
+        self.assertEqual(fl["version"], "1.10.0")  # 1.10.0 — ретро-аудит T5-39 (+F-029…F-041, приказ 2026-12-03); было 1.9.0 — +F-028 грань-X (T5-34)
         self.assertTrue(any(e.get("id") == "F-026" for e in fl["entries"]))
 
     def test_delivery_index_t530(self):

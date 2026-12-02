@@ -13,6 +13,7 @@ import {
   Loader2,
   Maximize2,
   OctagonX,
+  Pencil,
   RefreshCcw,
   ScanSearch,
   SearchX,
@@ -25,9 +26,13 @@ import {
 import { cn } from '@/lib/utils';
 import { Chip } from '@/components/t5/bits';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Separator } from '@/components/ui/separator';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { buildUploadChunks } from '@/lib/t5/upload-chunks';
 import { ALLOWED_EXT, MAX_FILE_BYTES, RETRIAGE_RE, needsTriageLike } from '@/lib/t5/upload-limits';
-import type { InboxItem } from '@/lib/t5/inbox';
+import { sortItems } from '@/lib/t5/inbox-meta';
+import type { InboxItem } from '@/lib/t5/inbox-meta';
 
 /**
  * ИНБОКС финальных рендеров (вердикт T5-16): автор закидывает итоги кучкой —
@@ -141,6 +146,79 @@ interface PickedFile {
   slot: string;
 }
 
+/* ── правка метки УЖЕ загруженной карточки (заказ 2026-12-03): авторская
+   метка и слот зрением — разные данные, зрение не переписываем; работает
+   и в X-карантине, и без метки — без удаления и повторной заливки файла ── */
+
+interface TagEditState {
+  id: string;
+  slot: string;
+  batch: string;
+}
+
+function TagEditForm({
+  value,
+  onSlot,
+  onBatch,
+  onSave,
+  onCancel,
+  saving,
+  error,
+}: {
+  value: { slot: string; batch: string };
+  onSlot: (v: string) => void;
+  onBatch: (v: string) => void;
+  onSave: () => void;
+  onCancel: () => void;
+  saving: boolean;
+  error: string | null;
+}) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <div className="flex gap-1.5">
+        <Label className="flex min-w-0 flex-1 items-center gap-1.5 text-[11px] font-semibold text-zinc-400">
+          Слот
+          <Input
+            value={value.slot}
+            onChange={(e) => onSlot(e.target.value)}
+            placeholder="P07"
+            autoComplete="off"
+            className="h-8 font-mono text-xs"
+            aria-label="Номер слота: P07 или 7"
+          />
+        </Label>
+        <Label className="flex min-w-0 flex-1 items-center gap-1.5 text-[11px] font-semibold text-zinc-400">
+          Батч
+          <Input
+            value={value.batch}
+            onChange={(e) => onBatch(e.target.value)}
+            placeholder="T5-39"
+            autoComplete="off"
+            className="h-8 font-mono text-xs"
+            aria-label="Номер батча: T5-39 или 39"
+          />
+        </Label>
+      </div>
+      <div className="flex items-center gap-1.5">
+        <button type="button" onClick={onSave} disabled={saving} className="t5-btn t5-btn-sm !text-t5-mint-bright disabled:opacity-40">
+          {saving ? <Loader2 className="size-3 animate-spin" aria-hidden /> : <Check className="size-3" aria-hidden />}
+          Сохранить
+        </button>
+        <button type="button" onClick={onCancel} disabled={saving} className="t5-btn t5-btn-sm disabled:opacity-40">
+          Отмена
+        </button>
+      </div>
+      {error ? (
+        <p className="text-xs leading-snug text-t5-red">{error}</p>
+      ) : (
+        <p className="text-[10px] leading-snug text-zinc-600">
+          P07 / 7 — слот, T5-39 / 39 — батч; пустое поле = убрать. Слот зрения не трогаю — он в строке «Коул».
+        </p>
+      )}
+    </div>
+  );
+}
+
 /* ── статус-пилюля: цветная точка + число, клик — фильтр статуса ───────── */
 
 type StatusFilter = 'all' | InboxItem['status'];
@@ -191,6 +269,14 @@ export function InboxView() {
   const [sdkProblem, setSdkProblem] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [lightbox, setLightbox] = useState<number | null>(null); // индекс в visibleItems
+  /* правка метки загруженной карточки (заказ 2026-12-03): одна форма зараз,
+   * закрывается «Сохранить»/«Отмена»; identity.slot (зрение) не затрагивается */
+  const [tagEdit, setTagEdit] = useState<TagEditState | null>(null);
+  const [tagSaving, setTagSaving] = useState(false);
+  const [tagError, setTagError] = useState<string | null>(null);
+  /* файлы, потерянные на диске при живом журнале (урок T5-39): карточка
+   * остаётся — мету можно править, картинка — заглушка вместо битой иконки */
+  const [lostFiles, setLostFiles] = useState<ReadonlySet<string>>(new Set());
   const fileRef = useRef<HTMLInputElement>(null);
   const wipeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const autoTriageRef = useRef(false);
@@ -225,6 +311,54 @@ export function InboxView() {
     loopsAbort.current?.abort();
     setMessage('Остановлено рукой — очередь цела. Дальше сам: «Очистить инбокс», «Прогнать X-триаж» или закидывай новую пачку.');
   }, []);
+
+  /* ── правка метки уже загруженной карточки (заказ 2026-12-03) ── */
+
+  const markLost = useCallback((id: string) => {
+    setLostFiles((prev) => (prev.has(id) ? prev : new Set(prev).add(id)));
+  }, []);
+
+  const openTagEdit = useCallback((item: InboxItem) => {
+    setTagEdit({ id: item.id, slot: item.slot ?? '', batch: item.batch ?? '' });
+    setTagError(null);
+  }, []);
+
+  const cancelTagEdit = useCallback(() => {
+    setTagEdit(null);
+    setTagError(null);
+  }, []);
+
+  /** Сохранить метку: карточка, сортировка и бейдж — сразу в стейте, без
+   *  перезагрузки страницы; лайтбокс следует за карточкой после пересорта. */
+  const saveTagEdit = useCallback(async () => {
+    if (!tagEdit || tagSaving) return;
+    const { id, slot, batch } = tagEdit;
+    setTagSaving(true);
+    setTagError(null);
+    try {
+      const res = await fetch('/api/t5/inbox/item', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, slot, batch }),
+      });
+      const data = await readJson<{ item?: InboxItem; error?: string }>(res);
+      if (!res.ok || !data.item) throw new Error(data.error ?? 'не сохранилось');
+      const updated = data.item;
+      const next = sortItems(items.map((i) => (i.id === id ? updated : i)));
+      setItems(next);
+      if (lightbox !== null) {
+        const vis = statusFilter === 'all' ? next : next.filter((i) => i.status === statusFilter);
+        const idx = vis.findIndex((i) => i.id === id);
+        if (idx >= 0) setLightbox(idx);
+      }
+      setTagEdit(null);
+      setMessage(`Метка сохранена: ${updated.tag ?? 'без метки'}`);
+    } catch (err) {
+      setTagError(String(err instanceof Error ? err.message : err));
+    } finally {
+      setTagSaving(false);
+    }
+  }, [tagEdit, tagSaving, items, lightbox, statusFilter]);
 
   const load = useCallback(async () => {
     try {
@@ -1024,12 +1158,26 @@ export function InboxView() {
                     aria-label={`Открыть ${item.origName} крупно`}
                     className="block w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-t5-mint"
                   >
-                    <img
-                      src={`/api/t5/inbox/file?id=${item.id}&preview=1`}
-                      alt={quarantined ? 'Карантированное изображение (размыто)' : `Загруженный рендер ${item.origName}`}
-                      className={cn('h-36 w-full object-cover transition-transform duration-200 group-hover:scale-[1.02] sm:h-48', quarantined && 'scale-110 grayscale blur-2xl')}
-                      loading="lazy"
-                    />
+                    {lostFiles.has(item.id) ? (
+                      <div
+                        role="img"
+                        aria-label="Файл утерян на диске, запись журнала жива"
+                        className="flex h-36 w-full flex-col items-center justify-center gap-2 bg-black/60 sm:h-48"
+                      >
+                        <FileWarning className="size-6 text-zinc-600" aria-hidden />
+                        <span className="px-3 text-center text-[11px] leading-snug text-zinc-500">
+                          файл утерян на диске —<br />запись журнала жива
+                        </span>
+                      </div>
+                    ) : (
+                      <img
+                        src={`/api/t5/inbox/file?id=${item.id}&preview=1`}
+                        alt={quarantined ? 'Карантированное изображение (размыто)' : `Загруженный рендер ${item.origName}`}
+                        className={cn('h-36 w-full object-cover transition-transform duration-200 group-hover:scale-[1.02] sm:h-48', quarantined && 'scale-110 grayscale blur-2xl')}
+                        loading="lazy"
+                        onError={() => markLost(item.id)}
+                      />
+                    )}
                   </button>
                   <span className={cn('pointer-events-none absolute left-2 top-2 max-w-[calc(100%-1rem)] truncate !bg-black/55 shadow-[0_1px_10px_rgb(0_0_0/0.55)] backdrop-blur-sm', meta.cls)}>
                     {meta.label}
@@ -1063,6 +1211,36 @@ export function InboxView() {
                   <p className="truncate font-mono text-xs text-zinc-300" title={item.origName}>
                     {item.origName} · {fmtSize(item.size)}
                   </p>
+
+                  {/* метка автора (заказ 2026-12-03): правится прямо на загруженной
+                      карточке — без удаления и перезаливки; работает в карантине и
+                      без метки. Слот ЗРЕНИЕМ живёт отдельно — в строке «Коул» */}
+                  {tagEdit?.id === item.id ? (
+                    <TagEditForm
+                      value={{ slot: tagEdit.slot, batch: tagEdit.batch }}
+                      onSlot={(v) => setTagEdit((e) => (e && e.id === item.id ? { ...e, slot: v } : e))}
+                      onBatch={(v) => setTagEdit((e) => (e && e.id === item.id ? { ...e, batch: v } : e))}
+                      onSave={() => void saveTagEdit()}
+                      onCancel={cancelTagEdit}
+                      saving={tagSaving}
+                      error={tagError}
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => openTagEdit(item)}
+                      disabled={tagSaving}
+                      className="t5-btn t5-btn-sm w-full justify-start gap-1.5 disabled:opacity-40"
+                      aria-label={`Метка: ${item.tag ?? 'не задана'}. Изменить номер слота или батча`}
+                      title="Изменить слот/батч без перезаливки файла"
+                    >
+                      <Pencil className="size-3 shrink-0" aria-hidden />
+                      <span className="min-w-0 flex-1 truncate text-left font-mono">{item.tag ?? 'без метки — поставить'}</span>
+                      {item.identity?.slot && item.identity.slot !== item.slot && (
+                        <span className="shrink-0 font-mono text-[10px] text-zinc-500" title={`слот зрением: ${item.identity.slot}`}>зрение: {item.identity.slot}</span>
+                      )}
+                    </button>
+                  )}
                   <p className="text-xs leading-relaxed text-zinc-500">
                     {quarantined ? (
                       <span className="flex items-start gap-1.5 text-red-300/90">
@@ -1165,7 +1343,30 @@ export function InboxView() {
         >
           <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3" onClick={(e) => e.stopPropagation()}>
             <div className="flex min-w-0 flex-wrap items-center gap-2 font-mono text-xs text-zinc-400">
-              <span className="rounded-md border border-white/[0.14] bg-black/60 px-2 py-1 text-t5-accent-bright">{lightboxItem.tag ?? '—'}</span>
+              <TooltipProvider delayDuration={200}>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <span className="cursor-help rounded-md border border-white/[0.14] bg-black/60 px-2 py-1 text-t5-accent-bright">{lightboxItem.tag ?? '—'}</span>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom" className="max-w-64 text-[11px] leading-snug">
+                    Метка автора (слот+батч, привязка файла). Слот, определённый зрением, — в строке «Коул» карточки: это разные данные, редактор зрение не переписывает.
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  openTagEdit(lightboxItem);
+                }}
+                disabled={tagSaving}
+                aria-label="Изменить метку карточки"
+                title="Изменить слот/батч без перезаливки файла"
+                className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg border border-white/[0.14] bg-black/60 p-2 text-zinc-300 transition-colors hover:bg-black/90 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/60 disabled:opacity-40"
+              >
+                <Pencil className="size-3.5" aria-hidden />
+              </button>
+              <Separator orientation="vertical" className="!h-4 shrink-0 bg-white/[0.14]" />
               {lightboxItem.identity?.rating && (
                 <span className={cn('rounded-md border border-white/[0.14] bg-black/60 px-2 py-1', COLE_CLS[lightboxItem.identity.rating] ?? '')}>
                   {lightboxItem.identity.rating}
@@ -1185,6 +1386,23 @@ export function InboxView() {
               <X className="size-4" aria-hidden />
             </button>
           </div>
+          {/* правка метки прямо из галереи (заказ 2026-12-03): та же форма, что
+              на карточке — закрыть её можно только кнопками, клик по фону не ест */}
+          {tagEdit?.id === lightboxItem.id && (
+            <div className="mx-auto w-full max-w-5xl py-2" onClick={(e) => e.stopPropagation()}>
+              <div className="t5-panel rounded-xl p-3">
+                <TagEditForm
+                  value={{ slot: tagEdit.slot, batch: tagEdit.batch }}
+                  onSlot={(v) => setTagEdit((e) => (e && e.id === lightboxItem.id ? { ...e, slot: v } : e))}
+                  onBatch={(v) => setTagEdit((e) => (e && e.id === lightboxItem.id ? { ...e, batch: v } : e))}
+                  onSave={() => void saveTagEdit()}
+                  onCancel={cancelTagEdit}
+                  saving={tagSaving}
+                  error={tagError}
+                />
+              </div>
+            </div>
+          )}
           <div className="relative mx-auto flex min-h-0 w-full max-w-5xl flex-1 items-center justify-center gap-3 py-4" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
@@ -1195,12 +1413,29 @@ export function InboxView() {
             >
               <ChevronLeft className="size-5" aria-hidden />
             </button>
-            <img
-              src={`/api/t5/inbox/file?id=${lightboxItem.id}&preview=1`}
-              alt={`Рендер крупно — ${lightboxItem.origName}`}
-              className="min-h-0 max-h-full max-w-full rounded-xl border border-white/[0.1] object-contain shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            />
+            {lostFiles.has(lightboxItem.id) ? (
+              <div
+                role="img"
+                aria-label="Файл утерян на диске, запись журнала жива"
+                className="flex min-h-64 w-full max-w-2xl flex-col items-center justify-center gap-3 rounded-xl border border-white/[0.1] bg-black/50 p-8"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <FileWarning className="size-8 text-zinc-600" aria-hidden />
+                <p className="text-center text-sm leading-relaxed text-zinc-500">
+                  Файл утерян на диске — запись журнала жива.
+                  <br />
+                  Метку можно поправить кнопкой выше; превью вернётся после перезаливки файла автором.
+                </p>
+              </div>
+            ) : (
+              <img
+                src={`/api/t5/inbox/file?id=${lightboxItem.id}&preview=1`}
+                alt={`Рендер крупно — ${lightboxItem.origName}`}
+                className="min-h-0 max-h-full max-w-full rounded-xl border border-white/[0.1] object-contain shadow-2xl"
+                onClick={(e) => e.stopPropagation()}
+                onError={() => markLost(lightboxItem.id)}
+              />
+            )}
             <button
               type="button"
               onClick={() => setLightbox((v) => (v === null ? v : Math.min(visibleItems.length - 1, v + 1)))}
