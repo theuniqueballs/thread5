@@ -27661,6 +27661,58 @@
      "R+": "полная связка emotion→facial_action→gaze→body_signal · intensity до bright/focused · зритель может быть целью взгляда (POV ≠ gaze) · румянец/мимика размечены · невербальная эротика взглядом-жестом при живом носителе"
     },
     "wave_584_600": "17 карт, 15 состояний (satisfaction/release/calm/sleepy/warm-drowsy/melancholy/poise/wistful/stubborn/giddy/caught/aftermath/wrung-out/feline/absorption/caught-reading/afterburn), 17 целей взгляда, один архетип ≤1 — клеймо «румянец ×17» не повторено (румянец только Y599 + флеш жара Y588)"
+   },
+   "pl_affect_sources": {
+    "born": "2026-12-03, заказ Y SYSTEM RECOVERY §10 «Исторические данные — источник, а не мусор»: карта соответствий — какие существующие PL/Y дают позы, какие мимику, какие взгляд, что сочетается; PL-каталог снова доступен Y-first сборке как источник телесной геометрии, выразительного движения, мимики и взгляда (PL не заменяет Y, Y не запрещает PL)",
+    "map": {
+     "pose_geometry": {
+      "families": [
+       "A1–A9 (посадка/опоры/седла)",
+       "base (нейтральные-опоры)",
+       "dynamic_v2",
+       "env_interaction (опоры-быта)",
+       "X1–X5 (грань-геометрия)"
+      ],
+      "note": "тело в событии: вес/опора/асимметрия — каркас, который Y-карта не обязана дублировать",
+      "author_picks": "poses.json author_picks (пики вердиктов T5-16/21/22 — приоритет при реюзах вне окна)"
+     },
+     "facial_microposes": {
+      "family": "micropose_expression PL205–PL228",
+      "gives": "мимика отдельным слоем: PL208 Grin-Suppression, PL209 Lash-Lowered Look-Down, PL212 Laugh Head-Back, PL215 Palm-Cheek Drowse, PL218 Fingertips-to-Lip, PL225 Post-Cry Smile, PL228 Chin-Lift Defiance",
+      "combo_rule": "микропоза сочетается с Y-картой ЛЮБОГО тира: Y ведёт экспозицию/камеру/носитель, PL-микропоза ведёт лицо — одно поле affect в карте, PL подбирается под facial_action",
+      "duplicates_weak": "PL217 Whisper-Lean / PL223 Straw-Lip Draw — близки к быту-жесту, слабые без заявки взгляда"
+     },
+     "gaze_direction": {
+      "sources": [
+       "PL205 Over-Shoulder Brow (взгляд через плечо)",
+       "PL214 Reflection Eye-Lock (глаз-к-глазу с отражением)",
+       "PL209 Lash-Lowered Look-Down (вниз из-под ресниц)",
+       "PL222 Shades-Lowered Look",
+       "PL221 Rain-Face Up-Turn (вверх)",
+       "Y-карты: gaze_target поле (1.30.0)"
+      ],
+      "note": "взгляд ≠ POV камеры (§13.6): позиция зрителя живёт в камере, направление глаз — в affect.gaze_target; PL205/209/214 — готовые связки «голова+глаза»"
+     },
+     "viewer_interaction": {
+      "sources": [
+       "A1 Between-Knees (зритель в пространстве между колен)",
+       "низкие ракурсы viewed from below + gaze down at the viewer",
+       "PL228 Chin-Lift Defiance (сверху вниз на зрителя)",
+       "PL208 Grin-Suppression (пойманный взгляд)"
+      ],
+      "note": "осознанность выбора: не каждая девушка обязана смотреть в объектив — но когда смотрит, у взгляда есть цель; fixture lab-affect-between-knees — эталон сборки"
+     },
+     "y_waves_by_tier": {
+      "R_plus": "Y560–Y600 (VOLT-АРСЕНАЛ + AFTER HOURS, данбоору-first, affect с 1.30.0) — полный affect, невербальная эротика взглядом-жестом",
+      "R": "Y539–Y554 (носитель-комбо) + LINGERIE-класс 1.24.0 — эмоция+взгляд, 1-2 признака лица",
+      "PG_13": "PURE-PG скелеты (176) — минимум: subtle, осмысленный взгляд, мимика опциональна"
+     },
+     "gaps": [
+      "микропоз смущения с румянцем — только PL213 Ear-Tip Burn Turn (краснеют уши); прямой caught-blush микропозы нет — собирается связкой Y599-affect + PL209 (вниз из-под ресниц)",
+      "смех без головы-назад: PL208 гасит улыбку, PL212 открыто смеётся — промежуточного нет",
+      "взгляд в зеркало НА зрителя (не в себя): PL214 смотрит себе в глаза — вариант «отражение смотрит на зрителя» собирается позой спиной + gaze_target в зеркало"
+     ]
+    }
    }
   }
  },
