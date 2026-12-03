@@ -47,12 +47,12 @@ class TestOldYCombo(unittest.TestCase):
         cls.old = {f"Y{i}": cls.cards[f"Y{i}"] for i in range(1, 513)}
 
     def test_versions(self):
-        self.assertEqual(self.cam["version"], "1.28.0")
+        self.assertEqual(self.cam["version"], "1.29.0")  # 1.29.0 — волна AFTER HOURS
         self.assertIn("1.22.0", self.cam["y_cards"]["law"])
-        self.assertIn("1.28.0", self.cam["y_cards"]["law"])  # 1.28.0 — В66 паттерн-закон; 1.23.0 — era-сплит (В52)
+        self.assertIn("1.28.0", self.cam["y_cards"]["law"])  # 1.28.0 — В66 паттерн-закон (живёт в law навсегда); 1.23.0 — era-сплит (В52)
         notes = " ".join(str(e) for e in self.cam.get("changelog", []))
         self.assertIn("1.22.0", notes)
-        self.assertIn("1.28.0", json.dumps(self.cam["changelog"][0]))  # 1.28.0 — В66
+        self.assertIn("1.29.0", json.dumps(self.cam["changelog"][0]))  # 1.29.0 — волна AFTER HOURS (голова changelog = текущая версия)
 
     def test_all_512_have_combo(self):
         """Каждая старая карта разобрана на составляющие — не выборочно."""
@@ -149,7 +149,7 @@ class TestGraniXWave(unittest.TestCase):
                        for c in lst}
 
     def test_wave_anatomy(self):
-        self.assertEqual(len(self.cam["y_cards"]["cards"]), 583)  # + волна VOLT-АРСЕНАЛ 1.27.0
+        self.assertEqual(len(self.cam["y_cards"]["cards"]), 600)  # + волна VOLT-АРСЕНАЛ 1.27.0 + волна AFTER HOURS 1.29.0
         for y in ("Y555", "Y556", "Y557", "Y558", "Y559"):
             card = self.cards[y]
             self.assertIn(card["corridor"], ("A", "B", "A+B"))

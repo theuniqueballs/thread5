@@ -14,7 +14,7 @@ THREAD5» + «В Guest-слоте имя персонажа указываетс
 - имя НЕ последней строкой POS → FAIL (name_line);
 - имя дублируется в теле POS → WARN;
 - Guest в EXP-слоте → WARN-напоминание (прямой заказ автора);
-- запись вне случайного пула (Reze, adult unconfirmed) → WARN;
+- запись вне случайного пула (adult unconfirmed → WARN; живой ростер Reze подтвёрден словом автора 2026-12-03 — тест гоняет синтетический ростер с неподтверждённой гостьей);
 - Guest: <имя OC> → FAIL (конфликт происхождения);
 - ocCanonGate не считает «Guest: …» OC-заявкой (взаимная развязка гейтов);
 - эра: T5-39 и старше гейт молчит (applyFrom 40); --retro → WARN;
@@ -155,9 +155,23 @@ class TestGuestGate(unittest.TestCase):
         self.assertTrue(any("вплетён слабо" in w[2] for w in warns))
 
     def test_unconfirmed_adult_warns_random_pool(self):
-        st, fails, warns = self.run_gate(
-            [_slot("(VOLT · Guest: Reze · R+ · Y513 · P40_X)",
-                   _good_pos(name_line="Reze"))])
+        # Живой ростер больше не несёт unconfirmed-гостей (Reze подтверждена
+        # прямым словом автора 2026-12-03: «я ручаюсь за взрослость Резе...
+        # я разрешаю сейчас и навсегда» — ростер 1.1.0), поэтому WARN-ветка
+        # «вне случайного пула» проверяется на синтетическом ростере.
+        import copy
+        from unittest import mock
+        synthetic = copy.deepcopy(gates.load_guest_roster())
+        for g in synthetic["guests"]:
+            if g["canonical_name"] == "Reze":
+                g["adult"] = {"status": "unconfirmed",
+                              "basis": "синтетика теста: канонный возраст не заявлен"}
+                g["random_pool"] = False
+        with mock.patch.object(gates, "load_guest_roster",
+                               lambda: synthetic):
+            st, fails, warns = self.run_gate(
+                [_slot("(VOLT · Guest: Reze · R+ · Y513 · P40_X)",
+                       _good_pos(name_line="Reze"))])
         self.assertEqual(fails, [])
         self.assertEqual(st["random_pool_denied"], 1)
         self.assertTrue(any("вне случайного пула" in w[2] for w in warns))

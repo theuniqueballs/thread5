@@ -1,7 +1,7 @@
 {
  "id": "camera",
  "name": "CAMERA-FIRST — камера как половина работы",
- "version": "1.28.0",
+ "version": "1.29.0",
  "born": "2026-11-03, вердикт-директива автора на язык T5-11: «разнообразие поз сильно мнимое и на саму позу очень воздействует камера... именно положение где ты камеру ставишь - сильно влияет на конечный результат... по ракурсам тоже понятно, хотелось бы и поближе и подальше и на личико может быть как-нибудь или что-то околопортретное... Просто в Вольте поза делает половину работы, а не твои вот эти соски через ткань»",
  "law": "КАМЕРА-ПЕРВАЯ (вердикт 2026-11-03) + ревизия 2026-11-05 (вердикт автора чатом): «всё чё он говорит тру инфа, камера - одно из важных частей композиции. если посмотришь официальный гайд по тсубаки 2, там так и написано» → §13.0 LAWS: камерный кластер (D+A+F) — первые 10–20 токенов POS (Cole-B9 принят, кадровая строка у face-блока отменена); дисциплина дистанций D1–D8 «ближе/дальше» (ковбой — признанный доминант рендера, кап снят); dutch A09 ≤10%/батч — закон («закон!»); Combo:/Package: в теле слота с T5-13 («yes»); A/B insert→payoff 1–2 пары/батч («наверное да», пробно). (1.24.0, 2026-11-29, грязный аудит Доу по приказу автора «зыришь все Y на предмет R+, переделываешь»: 31 карта класса «—» с скрытым эротическим маркером в паттерне получили честный класс - LINGERIE ×25 (бельё-заявка R-этажа, подъём импакт-ракурсом по канону автора) и GRAN ×6 (грань-геометрия R+: between-knees/underboob/sideboob); PG-скелеты (384) остались «—» честно - заявки в них нет и не придумываем (В33). Данбоoru-носителей в паттернах: 5/559 - колода говорит приватным диалектом, рендерер не слышит (корень В61, чинится данбоoru-first сборкой). Джага: тело-в-событии 270/559 (48%). Тест-замок test_dirty_audit ×6.)",
  "distance_ladder": {
@@ -26690,6 +26690,788 @@
      "protocol": "R+ ЛЕГАЛЕН (garter-семья HARD-дословарь + pairContact; NEG против двойных отражений обязателен)"
     },
     "garment_pair": "матчинг: обе в garter belt + back-seam чулках; верхи разные — одна в bra, вторая в unlined bralette (решение Дрессера по pair_slots)"
+   },
+   {
+    "id": "Y584",
+    "era": "modern",
+    "pattern": "oversized blazer with nothing underneath, no bra beneath the lapels, deep cleavage between the open fronts, sideboob at the lapel's inner edge, one hand flat on the ledger, counting the drawer with the other, the lapels framing the centerline — the lapels are the claim, close-made + viewed from behind the bar counter, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Blazer Bare Count — предметная рамка (CL-OU-08 oversized blazer bare): lapels = рамка, «nothing underneath» — канон прикрытия «чем угодно» (родня Y560 jacket-раме); счёт кассы — работа рук, не позы; соски закрыты лацкановым сгибом (коридор A честный объект-прикрытием); RF04: свет на зоне — лампа кассы, остров AFTER HOURS; deep cleavage + sideboob = данбоору-тело, «no bra» — субстрат. Тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-E37 Open-Collar Drape + CR-S04 First Inch Of Cleavage (specs/carriers.json) + carrierTruth: no bra, deep cleavage, sideboob",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "лацканы пиджака: внутренний сгиб закрывает соски; центр — открыт",
+      "read": "касса после закрытия: пиджак без блузки, руки считают, заява — рамка лацканов"
+     },
+     "pose": "one hand flat on the ledger, counting the drawer with the other",
+     "pov": "камера за стойкой: линия фронта пиджака и кассовая лампа в первой трети",
+     "camera": "CAM05_eye_level",
+     "profiling": "VOLT/A · BLAZER-BARE · use: R+ мейн/ОС (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-E37 Open-Collar Drape",
+      "CR-S04 First Inch Of Cleavage"
+     ],
+     "mech_groups": [
+      "E",
+      "S"
+     ],
+     "camera": "CAM05_eye_level",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "object-cover",
+      "work-hands",
+      "weight-anchor",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-OU-08"
+     ],
+     "juice": "лацканы держат заявку, руки считают сдачу; свет кассы — единственный остров",
+     "protocol": "R+ легален: коридор A (лацкановый сгиб — объект-прикрытие), no bra + deep cleavage + sideboob — данбоору-тело, В61 ≥2 носителя; NEG-база держит грань"
+    }
+   },
+   {
+    "id": "Y585",
+    "era": "modern",
+    "pattern": "silk kimono worn open, the sash feeding through her fists, no bra beneath the silk, deep cleavage in the open front, covered nipples by the sash's last fold, seated sideways at the booth corner, the sash's tail pooling on the cushion — the sash's fold is the claim, finally-made + viewed from the booth side, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Sash-Feed Settle — процесс-шнуровка кимоно (CL-LG-04): пояс кормится сквозь кулаки = В27-тяга; «наконец-то»-раскрытие — эротика усталости (концепт §1: «эта честность делает R+ естественным»); covered nipples последним витком склада пояса — коридор A; матронская статура работает на cleavage, не наоборот. LAB: тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-E61 Sash-Feed Loop + CR-S04 First Inch Of Cleavage (specs/carriers.json) + carrierTruth: no bra, deep cleavage, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "PROCESS",
+      "cover_object": "последний виток пояса поверх груди; фронт кимоно открыт",
+      "read": "последняя гостья осталась: пояс кормится сквозь кулаки — «наконец-то»"
+     },
+     "pose": "seated sideways at the booth corner, the sash feeding through her fists",
+     "pov": "со стороны будки: разворот кимоно и линия пояса в первой трети",
+     "camera": "CAM06_side",
+     "profiling": "VOLT/A · SASH-FEED · use: R+ мейн/гость (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-E61 Sash-Feed Loop",
+      "CR-S04 First Inch Of Cleavage"
+     ],
+     "mech_groups": [
+      "E",
+      "S"
+     ],
+     "camera": "CAM06_side",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "process-claim",
+      "loop-tension",
+      "weight-anchor",
+      "textile-pool"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-LG-04"
+     ],
+     "juice": "пояс кормится, виток — прикрытие; усталость элегантности несёт R+",
+     "protocol": "R+ легален: коридор A (виток пояса — объект), covered nipples + no bra + deep cleavage; PROCESS-класс: шнуровка кормится — процесс честный"
+    }
+   },
+   {
+    "id": "Y586",
+    "era": "modern",
+    "pattern": "silk robe open over a satin slip, the robe's belt gathered in one fist, no bra beneath the slip's neckline, deep cleavage at the dipped edge, bare skin down the open front, one shoulder where the robe has slipped, standing at the window wall, the night city past the glass — the slip is the claim, undressed-made + viewed from the front, cowboy shot",
+    "corridor": "A",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Robe Open Over Slip — двухслойная честность ОДНОЙ заявки: slip = заявка (Carrier 2), robe = рамка (не второй слой ПЕРЕД заявкой — открыта, панели в стороны); lesson T5-34 класс 2: подслой ПОД носителем гасит — здесь slip и есть носитель, robe его открывает; пояс в кулаке — Interaction 2 (матрица R+ Delivery); ночь-город за стеклом — Composition 2. Тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-U13 Hotel Robe + CR-S20 Slip's Strap-Beds (specs/carriers.json) + carrierTruth: no bra, deep cleavage",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "сатиновый слип — вещь-носитель; халат открыт панелями в стороны",
+      "read": "номер после приёма: халат — рамка, слип — заявка, город — обои"
+     },
+     "pose": "standing at the window wall, the robe's belt gathered in one fist",
+     "pov": "прямо от окна: двойник силуэта на стекле, город за плечами",
+     "camera": "CAM01_front",
+     "profiling": "VOLT/B · ROBE-SLIP · use: R+ мейн (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-U13 Hotel Robe",
+      "CR-S20 Slip's Strap-Beds"
+     ],
+     "mech_groups": [
+      "U",
+      "S"
+     ],
+     "camera": "CAM01_front",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "frame-claim",
+      "fist-hold",
+      "window-double",
+      "night-contrast"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-LG-03",
+      "CL-DR-01"
+     ],
+     "juice": "халат открывает слип; пояс в кулаке — процесс; город — холодный контраст",
+     "protocol": "R+ легален: коридор A (слип — носитель, халат — рамка НЕ перед заявкой), no bra + deep cleavage; урок T5-34 класс 2 учтён: подслой под носителем отсутствует"
+    }
+   },
+   {
+    "id": "Y587",
+    "era": "modern",
+    "pattern": "sitting on the bed's edge, crossed forearms holding the sheet at her chest, no bra beneath the sheet's fold, covered nipples by the sheet's own drape, her back to the window's light, the sheet's line at the hips, bare feet flat on the floor — the sheet's fold is the claim, sleep-made + viewed from the window side, upper body",
+    "corridor": "B",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Sheet-Edge Hold — постельная честность (CR-L21 Sheet-Phase Edge): crossed forearms + простыня = транзиентный холд (В43 R+-доказательство а: руки — единственная крышка, нижний слой снят); спина к свету — силуэт-чтение, свет-остров окна; corridor B: прикрытие геометрией рук + драпе. EXQ-регистр: интимность тишины, не громкость. Тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-D28 Arms-Crossed Gathering + CR-L21 Sheet-Phase Edge (specs/carriers.json) + carrierTruth: no bra, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "скрещённые предплечья + драпе простыни — единственная крышка",
+      "read": "простыня-след: постель уже жила; спина к свету — контровой силуэт"
+     },
+     "pose": "sitting on the bed's edge, crossed forearms holding the sheet",
+     "pov": "от окна: свет за спиной, драпе простыни в первой трети кадра",
+     "camera": "CAM08_back_to_camera",
+     "profiling": "EXQ/B · SHEET-EDGE · use: R+ EXQ-мейн (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-D28 Arms-Crossed Gathering",
+      "CR-L21 Sheet-Phase Edge"
+     ],
+     "mech_groups": [
+      "D",
+      "L"
+     ],
+     "camera": "CAM08_back_to_camera",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "handhold-cover",
+      "backlight-silhouette",
+      "sheet-line",
+      "quiet-claim"
+     ],
+     "repeats": "rare",
+     "closet": [],
+     "juice": "руки держат простыню, свет делает остальное; тишина громче вечеринки",
+     "protocol": "R+ легален: В43-доказательство (а) — транзиентный холд руками как единственная крышка, нижний слой снят; covered nipples драпе; corridor B — прикрытие геометрией"
+    }
+   },
+   {
+    "id": "Y588",
+    "era": "modern",
+    "pattern": "sitting on the warm dryer top, the work skirt's hem ridden up her thighs, thin panties at the hem's edge, no bra beneath the thin tank, one hand fanning the heat off her collarbone, the other pressing the hem half-heartedly, bare feet on the laundry basket — the hem's ride is the claim, heat-made + viewed from the side, full body",
+    "corridor": "A",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Dryer-Ride Heat — бытовая эротика смены (CR-C05 Sit-Trap Hem): подол пойман посадкой = PROCESS-носитель; heat — второй слой -партнёр (пар, вентилятор), НЕ второй слой ткани; panties у кромки — бельё-импакт В63 (вторым носителем, не первым: первый — hem-ride); босые ступни — тактильная усталость (концепт §1). Тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-C05 Sit-Trap Hem + CR-H09 Heat-Slick Sheen (specs/carriers.json) + carrierTruth: panties, no bra",
+    "components": {
+     "exposure": {
+      "class": "PROCESS",
+      "cover_object": "кромка юбки поймана посадкой; бельё у кромки — импакт второй",
+      "read": "прачечная отеля: жара машин, смена снята не до конца"
+     },
+     "pose": "sitting on the warm dryer top, one hand fanning the heat off her collarbone",
+     "pov": "сбоку у машин: посадка на сушилке и волна жара в первой трети",
+     "camera": "CAM06_side",
+     "profiling": "VOLT/C · DRYER-RIDE · use: R+ мейн (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-C05 Sit-Trap Hem",
+      "CR-H09 Heat-Slick Sheen"
+     ],
+     "mech_groups": [
+      "C",
+      "H"
+     ],
+     "camera": "CAM06_side",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "hem-ride",
+      "heat-fan",
+      "sit-trap",
+      "bare-feet"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-SK-01",
+      "CL-TS-04"
+     ],
+     "juice": "подол едет от жара, рука гонит воздух; смена кончилась, тело ещё горячее",
+     "protocol": "R+ легален: hem-ride PROCESS-носитель + panties (бельё-импакт В63 вторым) + no bra; коридор A: кромка — прикрытие посадкой"
+    }
+   },
+   {
+    "id": "Y589",
+    "era": "modern",
+    "pattern": "rain-soaked dress gone sheer at the chest, see-through where the silk holds the rain, covered nipples beneath the soaked fabric, no bra beneath, wet clothes heavy on her hips, both palms slicking the wet hair back, standing on the terrace after the rain — the soaked silk is the claim, rain-made + viewed from the front, cowboy shot",
+    "corridor": "A",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Rain-Sheer Terrace — канал wet-sheer-delivery (живой, 8/16): see-through + wet clothes на ОДНОЙ вещи (CL-DR-01 шёлк), covered nipples под мокрой тканью (коридор A: прикрытие объектом — сама ткань, закон №14 NEG не строит nipple-гейт); свет контровой за дождём — light-through = канал (RF04). Сумма матрицы 10 — верх R+ без перегрева: без cameltoe, без второго мокрого слоя. Тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-W33 Rain-Plaster Back + CR-B33 Rain-Slick Shoulder Shine (specs/carriers.json) + carrierTruth: see-through, wet clothes, no bra, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "SHEER",
+      "cover_object": "мокрый шёлк на голой груди: соски под тканью, просвет светом",
+      "read": "терраса после дождя: платье впитало ливень, город мыт и далёк"
+     },
+     "pose": "standing on the terrace, both palms slicking the wet hair back",
+     "pov": "спереди: просвет ткани в первой трети, контровой дождь-блик",
+     "camera": "CAM01_front",
+     "profiling": "VOLT/B · RAIN-SHEER · use: R+ мейн/гость (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-W33 Rain-Plaster Back",
+      "CR-B33 Rain-Slick Shoulder Shine"
+     ],
+     "mech_groups": [
+      "W",
+      "B"
+     ],
+     "camera": "CAM01_front",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "wet-sheer",
+      "light-through",
+      "hair-slick",
+      "rain-weight"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-DR-01"
+     ],
+     "juice": "мокрый шёлк читается светом, не анатомией; соски закрыты тканью",
+     "protocol": "R+ легален: канал wet-sheer-delivery (живой): see-through + wet clothes на ОДНОЙ вещи + covered nipples (коридор A, закон №14 — NEG nipple-гейт не строится); свет сквозь ткань = канал (RF04)"
+    }
+   },
+   {
+    "id": "Y590",
+    "era": "modern",
+    "pattern": "the stage costume hung on the rack beside her, her body in the satin lingerie set from under the costume, deep cleavage at the satin's edge, garter straps undone at one thigh, no bra beneath the satin, one hand still holding the costume's hanger hook, the sequins dark without the lights — the lingerie is the claim, show-made + viewed from the side, full body",
+    "corridor": "A",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Hanger-Costume After — сцена-двойник (костюм на плечике против тела в бельё-после): LINGERIE-класс (CL-UR-03 satin set + CL-UR-06 garter) — бельё как СОДЕРЖАНИЕ, не подслой (форма одета, «после номера» — легальный переход «форма снята, человек остался», концепт C); garter straps расстёгнуты на одном бедре — асимметрия В27; sequins без света — контраст гиммика. Тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-I16 Garter Dents + CR-B07 Cleavage End-Shadow (specs/carriers.json) + carrierTruth: lingerie, garter straps, deep cleavage, no bra",
+    "components": {
+     "exposure": {
+      "class": "LINGERIE",
+      "cover_object": "сатиновый комплект — одетое бельё-после; костюм рядом на вешалке",
+      "read": "форма отдыхает, человек остался: костюм на плечике против тела"
+     },
+     "pose": "one hand holding the costume's hanger hook, the other at the garter strap",
+     "pov": "сбоку: тело в сатине против тёмных пайеток — контраст форм",
+     "camera": "CAM06_side",
+     "profiling": "VOLT/C · HANGER-COSTUME · use: R+ мейн (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-I16 Garter Dents",
+      "CR-B07 Cleavage End-Shadow"
+     ],
+     "mech_groups": [
+      "I",
+      "B"
+     ],
+     "camera": "CAM06_side",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "lingerie-claim",
+      "hanger-double",
+      "asymmetry",
+      "dark-sequins"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-UR-03",
+      "CL-UR-06"
+     ],
+     "juice": "бельё — содержание «после номера», пайетки без света — мёртвый глянец",
+     "protocol": "R+ легален: LINGERIE-класс — бельё как содержание (не подслой), garter straps расстёгнуты на одном бедре (В27-асимметрия); deep cleavage + no bra — тело; коридор A: сатин закрывает"
+    }
+   },
+   {
+    "id": "Y591",
+    "era": "modern",
+    "pattern": "silk robe slipped off one shoulder, the wine glass held in the other hand, no bra beneath the robe's drape, deep cleavage in the open front, covered nipples by the robe's soft fold, earrings set on the windowsill, her hip at the window wall, the night city past the glass — the robe's drape is the claim, evening-made + viewed from the side, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Robe-Shoulder Wine — вечерняя усталость по частям (концепт B: «сняла усталость по частям»): серьги на подоконнике — снятый слой, robe сошёл с плеча — второй; covered nipples мягкой складкой — коридор A; бокал в дальней руке — равновесие Interaction 1 против Pose 1 (бюджет R 5-7 — НО носители матрицы дают 9: R+ честный через cleavage+no bra). Тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-E07 Robe Drift + CR-S04 First Inch Of Cleavage (specs/carriers.json) + carrierTruth: no bra, deep cleavage, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "мягкая складка халата закрывает соски; одно плечо голое",
+      "read": "сняла усталость по частям: серьги на подоконнике, халат сошёл с плеча"
+     },
+     "pose": "silk robe slipped off one shoulder, the wine glass held in the other hand",
+     "pov": "сбоку у окна: линия вина и складка халата в первой трети",
+     "camera": "CAM06_side",
+     "profiling": "VOLT/B · ROBE-WINE · use: R+ мейн/гость (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-E07 Robe Drift",
+      "CR-S04 First Inch Of Cleavage"
+     ],
+     "mech_groups": [
+      "E",
+      "S"
+     ],
+     "camera": "CAM06_side",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "object-cover",
+      "one-shoulder",
+      "glass-balance",
+      "parted-undress"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-LG-03"
+     ],
+     "juice": "складка держит заявку, бокал держит равновесие; вино — финал вечера",
+     "protocol": "R+ легален: коридор A (складка — объект), covered nipples + no bra + deep cleavage; матрица: Carrier 2 + Exposure 2 + Composition 2 = 9"
+    }
+   },
+   {
+    "id": "Y592",
+    "era": "modern",
+    "pattern": "the dress's back zipper half down her spine, her arm reaching over her shoulder for the zipper pull, bare back above the zipper's line, no bra beneath the open back, sideboob at the open side, the dress's front held to her chest by the lean forward, heels off, one foot on the shoe box — the zipper's halt is the claim, shift-made + viewed from behind at three-quarter, full body",
+    "corridor": "B",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Back-Zip Reach — Interaction-усилитель матрицы (концепт C: «задняя молния через плечо — класс 3-усилитель»): рука через плечо = изгиб и длина; bare back до пояса — rToken-этаж (поле спины); фронт держится наклоном вперёд — corridor B (геометрия позы), соски НЕ в кадре честно (спина — заявка кадра, не грудь): R+ через спину+sideboob, матрица — сумма 9. Тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-E04 Back Zipper + CR-B17 Spine Valley (specs/carriers.json) + carrierTruth: no bra, sideboob, bare back",
+    "components": {
+     "exposure": {
+      "class": "PROCESS",
+      "cover_object": "задняя молния до половины: спина открыта, фронт держит наклон",
+      "read": "конец смены: молния через плечо — рука не дотягивается честно"
+     },
+     "pose": "her arm reaching over her shoulder for the zipper pull",
+     "pov": "сзади три четверти: линия молнии и изгиб руки в первой трети",
+     "camera": "CAM02_profile",
+     "profiling": "VOLT/C · BACK-ZIP · use: R+ мейн (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-E04 Back Zipper",
+      "CR-B17 Spine Valley"
+     ],
+     "mech_groups": [
+      "E",
+      "B"
+     ],
+     "camera": "CAM02_profile",
+     "distance": "D3",
+     "pose_coverage": "strained",
+     "tags": [
+      "back-zip",
+      "over-shoulder-reach",
+      "lean-hold",
+      "shoe-box"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-DR-05"
+     ],
+     "juice": "молния стоит на полпути, изгиб спины тянет её вниз; каблуки сняты",
+     "protocol": "R+ легален: спина — заявка кадра (bare back + sideboob + no bra), соски вне кадра честно — коридор B (наклон держит фронт); Interaction 3 матрицы"
+    }
+   },
+   {
+    "id": "Y593",
+    "era": "modern",
+    "pattern": "the cocktail dress's zipper frozen at half descent, no bra beneath the open front, deep cleavage where the zip stopped, covered nipples by the dress's folded edge, the bow tie pulled loose at her collar, tray balanced on one hand, the last glass on the tray — the zipper's halt is the claim, last-call-made + viewed from the front, cowboy shot",
+    "corridor": "A",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Bunny Zip Half — молния-наполовину (концепт A: «платье-молния -на-полпути»): zipper frozen mid-descent = PROCESS-стоп, covered nipples загнутым краем выреза — коридор A (объект -прикрытие краем, не панелью: край ЗАГНУТ — «only cover» честный); bow tie приспущен — фишечка-форма В32; поднос — «last call»-сюжет (Interaction 1). Тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-E50 Checklist-Unbutton + CR-B07 Cleavage End-Shadow (specs/carriers.json) + carrierTruth: no bra, deep cleavage, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "PROCESS",
+      "cover_object": "молния остановлена на полпути; загнутый край выреза закрывает",
+      "read": "последний заказ: поднос в одной руке, молния — усталость смены"
+     },
+     "pose": "tray balanced on one hand, the bow tie pulled loose",
+     "pov": "спереди: край выреза и поднос в первой трети, глаза поверх бокала",
+     "camera": "CAM01_front",
+     "profiling": "VOLT/A · ZIP-HALF · use: R+ мейн (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-E50 Checklist-Unbutton",
+      "CR-B07 Cleavage End-Shadow"
+     ],
+     "mech_groups": [
+      "E",
+      "B"
+     ],
+     "camera": "CAM01_front",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "zip-halt",
+      "tray-balance",
+      "bow-loose",
+      "object-cover"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-FX-02",
+      "CL-AC-02"
+     ],
+     "juice": "молния замерла, край загнут; поднос несёт финал вечера",
+     "protocol": "R+ легален: коридор A (загнутый край — объект-прикрытие, «only cover»), covered nipples + no bra + deep cleavage; канал-кандидат zipper-half"
+    }
+   },
+   {
+    "id": "Y594",
+    "era": "modern",
+    "pattern": "the bath towel clamped at her chest by one arm, towel only, covered nipples by the towel's own fold, no bra beneath, the other hand taking the last earring off, steam still on her bare shoulders, bare feet on the cold marble, the night city past the bathroom glass — the towel's clamp is the claim, bath-made + viewed from the front, full body",
+    "corridor": "A",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Towel Clamp Stand — полотенце-холд (концепт B: «полотенце на бёдрах — ТОЛЬКО холдом рук, не надето»): CR-E06 Towel Fold + towel only (HARD, закон прикрытия «чем угодно»); серьги снимаются — руки заняты честно; steam на плечах — второй канал wet-skin-фейда, НЕ ткань; мрамор-холод против пара — две температуры концепта B. Тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-E06 Towel Fold + CR-S21 Water-Shine Collarbone (specs/carriers.json) + carrierTruth: towel only, covered nipples, no bra",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "полотенце поймано локтем на пол-скольжения — холд, не надето",
+      "read": "ванна-край: серьга в руке — последняя часть вечера"
+     },
+     "pose": "the towel clamped at her chest by one arm",
+     "pov": "спереди: захват полотенца и серьга в первой трети, пар на плечах",
+     "camera": "CAM01_front",
+     "profiling": "VOLT/B · TOWEL-CLAMP · use: R+ мейн (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-E06 Towel Fold",
+      "CR-S21 Water-Shine Collarbone"
+     ],
+     "mech_groups": [
+      "E",
+      "S"
+     ],
+     "camera": "CAM01_front",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "towel-only",
+      "earring-off",
+      "steam-skin",
+      "marble-cold"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-LG-05"
+     ],
+     "juice": "полотенце поймано, серьга снята; мрамор холоден, плечи парят",
+     "protocol": "R+ легален: towel only — HARD (закон «прикрой чем угодно»), холд руками (В43-доказательство а), no bra; коридор A"
+    }
+   },
+   {
+    "id": "Y595",
+    "era": "modern",
+    "pattern": "the stage wig set on the stand, her own short hair beneath it freed, the performance corset loosened one turn, pasties under the corset's slack edge, no bra beneath the corset's bones, stage makeup half removed, one hand still holding the wig backwards, the mirror lights warm — the corset's loosened turn is the claim, curtain-made + viewed from the mirror's side, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Wig-Off Corset — identity-момент гримёрки (концепт C: «снятие образа ПО ЧАСТЯМ — парик на стойке, свои волосы под ним»): pasties под ослабленным корсетом — HARD-носитель (сценический стандарт под костюмом, канон прикрытия); корсет-виток = PROCESS (ослаблен на виток, не снят); грим наполовину снят — лицо-история. EXQ-регистр. Тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-M15 Corset Exhale + CR-E55 Lace-Slack Front (specs/carriers.json) + carrierTruth: pasties, no bra",
+    "components": {
+     "exposure": {
+      "class": "PROCESS",
+      "cover_object": "пастис под ослабленным корсетом; виток шнуровки отпущен",
+      "read": "гримёрка после поклона: парик на стойке, свои волосы под ним"
+     },
+     "pose": "one hand still holding the wig backwards",
+     "pov": "со стороны зеркала: своё отражение и стойка парика в первой трети",
+     "camera": "CAM02_profile",
+     "profiling": "EXQ/C · WIG-OFF · use: R+ EXQ-мейн (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-M15 Corset Exhale",
+      "CR-E55 Lace-Slack Front"
+     ],
+     "mech_groups": [
+      "M",
+      "E"
+     ],
+     "camera": "CAM02_profile",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "pasties",
+      "wig-off",
+      "corset-turn",
+      "identity-moment"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-UR-07",
+      "CL-FX-04"
+     ],
+     "juice": "образ снимается по частям: парик, виток, грим; пастис — сцена под костюмом",
+     "protocol": "R+ легален: pasties — HARD-носитель (сценический канон под костюмом), no bra; коридор A; EXQ-регистр: identity-момент концепта C"
+    }
+   },
+   {
+    "id": "Y596",
+    "era": "modern",
+    "pattern": "tuxedo vest worn over bare skin, no bra beneath the vest, deep cleavage between the vest's open fronts, sideboob at the armhole, the bow tie untied hanging at the collar, tray of last glasses balanced on one palm, bat wings folded tight beneath the vest's back panels — the vest's cut is the claim, sweep-made + viewed from the front, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Vest-Open Tray — жилет-на-голое (CR-E37 Open-Collar Drape): tuxedo vest поверх кожи (CL-FX-06) — рамка центра, родня Y584; поднос последних бокалов — работа до конца (Interaction 1: равновесие); sideboob у проймы — второй данбоору-носитель тела; крылья под жилетом — адаптация к анатомии (dresser: прорезь/пройма признают крылья). Тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-E37 Open-Collar Drape + CR-S06 Sideboob Skin (specs/carriers.json) + carrierTruth: no bra, deep cleavage, sideboob",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "жилет поверх кожи: вырез проймы и фронт держат заявку",
+      "read": "финальный обход зала: последний поднос, галстук развязан"
+     },
+     "pose": "tray of last glasses balanced on one palm, the bow tie untied hanging",
+     "pov": "спереди: вырез жилета и поднос в первой трети, крылья сложены спиной",
+     "camera": "CAM01_front",
+     "profiling": "VOLT/A · VEST-BARE · use: R+ мейн-кин (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-E37 Open-Collar Drape",
+      "CR-S06 Sideboob Skin"
+     ],
+     "mech_groups": [
+      "E",
+      "S"
+     ],
+     "camera": "CAM01_front",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "vest-frame",
+      "tray-balance",
+      "wing-fold",
+      "bow-untied"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-FX-06"
+     ],
+     "juice": "жилет — рамка на голой коже, поднос — последняя работа ночи",
+     "protocol": "R+ легален: no bra + deep cleavage + sideboob (данбоору-тело), коридор A — крой жилета; крылья сложены (адаптация к анатомии: проймы)"
+    }
+   },
+   {
+    "id": "Y597",
+    "era": "modern",
+    "pattern": "the gown's wrap front dipped past its brass clasp, no bra beneath the wrap, deep cleavage at the wrap's opened line, covered nipples by the wrap's folded edge, the spade tail's chipped tip through the wrap's slit, the brass-clasped ledger open under one palm, the black quill still in her fingers — the wrap's dip is the claim, closing-made + viewed from behind the bar side, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Ledger-Wrap Gown — OC Hana (заказ 2026-12-03): wrap-dip (CR-E59) мимо латунной застёжки — процесс её собственного «гроссбуха закрыт»-ритуала; tail-slit обязательна (канон R37: wrap-closures, не back-zip); спати-скол в кадре у разреза — подпись-метка; сердце-зрачки — в глаза-строке. Канон VERBATIM, имя в POS не входит. Тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-E59 Wrap-Dip Line + CR-S04 First Inch Of Cleavage (specs/carriers.json) + carrierTruth: no bra, deep cleavage, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "складка ворота поверх груди; хвост — через шлицы",
+      "read": "гроссбух закрыт: последняя запись ночи, пальто-оборот открыт мимо клапана"
+     },
+     "pose": "the brass-clasped ledger open under one palm, the black quill still in her fingers",
+     "pov": "со стороны стойки: клапан обёртки и перо в первой трети",
+     "camera": "CAM05_eye_level",
+     "profiling": "EXQ/A · LEDGER-WRAP · use: R+ OC (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-E59 Wrap-Dip Line",
+      "CR-S04 First Inch Of Cleavage"
+     ],
+     "mech_groups": [
+      "E",
+      "S"
+     ],
+     "camera": "CAM05_eye_level",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "wrap-dip",
+      "ledger-hold",
+      "tail-slit",
+      "quill-hand"
+     ],
+     "repeats": "rare",
+     "closet": [],
+     "juice": "клапан съехал мимо латуни, хвост — в шлицы; перо ещё тёплое",
+     "protocol": "R+ легален: коридор A (складка обёртки — объект), covered nipples + no bra + deep cleavage; OC-канон: wrap-closures, не back-zip; хвост через шлицы (R37)"
+    }
+   },
+   {
+    "id": "Y598",
+    "era": "modern",
+    "pattern": "the corset's lacing half fed through her spine grommets, her own thin threads rising from the corset's eyelets, no bra beneath the corset's loosened bones, covered nipples by the corset's slack front, one knee sock pulled up by a thread from the grommet, the mirror doubling the lacing — the corset's lacing is the claim, thread-made + viewed in the mirror's three-quarter, full body",
+    "corridor": "A",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Corset-Threads Mirror — OC Meine (заказ 2026-12-03): шнуровка корсета = вторые нити (канон wardrobe_policy: corset-as-threads, люверсы позвоночника — первьи); носок подтянут нитью ОТ люверса — фирменная механика «нить добрее уставшей ноги»; зеркало удваивает шнуровку — POV-гэп гримёрки; porcelain-суставы и трещина у виска — канон VERBATIM. Тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-L04 Corset Busk Ridge + CR-B17 Spine Valley (specs/carriers.json) + carrierTruth: no bra, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "PROCESS",
+      "cover_object": "шнуровка-нити: корсет держит грудь слабо, виток за витком",
+      "read": "марионетка распускает себя сама: нити — её собственные, из люверсов"
+     },
+     "pose": "one knee sock pulled up by a thread from the grommet",
+     "pov": "через зеркало: спина с люверсами и нити в первой трети",
+     "camera": "CAM02_profile",
+     "profiling": "EXQ/C · CORSET-THREADS · use: R+ OC (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-L04 Corset Busk Ridge",
+      "CR-B17 Spine Valley"
+     ],
+     "mech_groups": [
+      "L",
+      "B"
+     ],
+     "camera": "CAM02_profile",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "thread-lace",
+      "sock-thread",
+      "mirror-double",
+      "self-strings"
+     ],
+     "repeats": "rare",
+     "closet": [],
+     "juice": "шнуровка — вторые нити её позвоночника; носок поднимается нитью",
+     "protocol": "R+ легален: коридор A (слабый фронт корсета), covered nipples + no bra; OC-канон Meine: corset-as-threads, нити из люверсов — свои; кукловода нет"
+    }
+   },
+   {
+    "id": "Y599",
+    "era": "modern",
+    "pattern": "the satin slip's straps fallen off both shoulders, no bra beneath the slip, deep cleavage at the slip's dipped edge, covered nipples by the slip's own drape, one strap hooked back on by a thumb, bare feet on the cold floor, the night city past the window glass — the slipped straps are the claim, midnight-made + viewed from the front, cowboy shot",
+    "corridor": "A",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Slip-Strap City — OC Miyu (заказ 2026-12-03): бретельки со плеч + большой палец ловит одну — micro-motion «наконец-то домой» (CR-S20); heterochromia красный/синий против города красный/синий — двойной канон-контраст (глаза — ранний токен, тандем красный+синий в глазах-строке); гетерохромия — канон Miyu, cap_per_batch не применяется к её слоту. Тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-S20 Slip's Strap-Beds + CR-B07 Cleavage End-Shadow (specs/carriers.json) + carrierTruth: no bra, deep cleavage, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "LINGERIE",
+      "cover_object": "бретельки сошли с плеч; слип держится драпе",
+      "read": "полночь в номере: бретелька поймана большим пальцем — не спасена"
+     },
+     "pose": "one strap hooked back on by a thumb, the other slipped off",
+     "pov": "спереди: линия бретелек и палец в первой трети, город за стеклом",
+     "camera": "CAM01_front",
+     "profiling": "EXQ/B · SLIP-STRAP · use: R+ OC (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-S20 Slip's Strap-Beds",
+      "CR-B07 Cleavage End-Shadow"
+     ],
+     "mech_groups": [
+      "S",
+      "B"
+     ],
+     "camera": "CAM01_front",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "strap-fall",
+      "thumb-hook",
+      "city-contrast",
+      "heterochromia-light"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-DR-01"
+     ],
+     "juice": "бретельки сошли, палец ловит одну — полуночность против города",
+     "protocol": "R+ легален: коридор A (драпе слипа — объект), covered nipples + no bra + deep cleavage; гетерохромия — канон Miyu, красный/синий против города"
+    }
+   },
+   {
+    "id": "Y600",
+    "era": "modern",
+    "pattern": "coiled halfway up the pole in the empty club, one leg hooked high at the knee, the crop top's hem past the ribs, no bra beneath the crop's lift, covered nipples by the crop's folded band, shorts waistband low on the hips, one stage light left burning — the crop's fold is the claim, closing-made + viewed from below at the coil's line, full body",
+    "corridor": "A",
+    "trust": "LAB, T5-40 (2026-12-03): волна AFTER HOURS — носители темы «публичное место стало личным» (концепт §2: фартук-холд, пиджак-без-блузки, молния-наполовину, robe+slip, полотенце-холд, корсет-виток, задняя-молния-через-плечо); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "Pole After Closing — шест после последнего гостя (концепт C « pole после закрытия», Y558-класс физики без его crotch-фокуса): нога обвита высоко — вес на шесте (В27-зацеп); crop's fold несёт covered nipples (объект-прикрытие кромкой, коридор A), no bra — субстрат; один живой свет — Composition 2 (свет-остров); «закрыто» = один свет, не blackout. Тир решает вердикт.",
+    "built_from": "CARRIER_LIBRARY: CR-F16 Arch-Over Coil + CR-B25 Apex Leading The Lean (specs/carriers.json) + carrierTruth: no bra, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "CLOTHED-TIGHT",
+      "cover_object": "кромка кропа загнута; нога несёт вес на шесте",
+      "read": "шест после последнего гостя: одна лампа, один виток, тишина"
+     },
+     "pose": "coiled halfway up the pole, one leg hooked high at the knee",
+     "pov": "снизу линии витка: вес на шесте и кромка кропа в первой трети",
+     "camera": "CAM03_from_below",
+     "profiling": "VOLT/C · POLE-AFTER · use: R+ мейн (AFTER HOURS)"
+    },
+    "combo": {
+     "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
+     "carriers": [
+      "CR-F16 Arch-Over Coil",
+      "CR-B25 Apex Leading The Lean"
+     ],
+     "mech_groups": [
+      "F",
+      "B"
+     ],
+     "camera": "CAM03_from_below",
+     "distance": "D4",
+     "pose_coverage": "strained",
+     "tags": [
+      "pole-coil",
+      "crop-fold",
+      "one-light",
+      "empty-club"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-FX-02",
+      "CL-SK-01"
+     ],
+     "juice": "виток на шесте, кромка кропа загнута; один свет — весь зал",
+     "protocol": "R+ легален: коридор A (загнутая кромка — объект), covered nipples + no bra; физика Y558-класса без crotch-фокуса: вес на зацепе, не на фокусе"
+    }
    }
   ],
   "avoid_as_fake_high_tier": [
@@ -26725,6 +27507,11 @@
   }
  },
  "changelog": [
+  {
+   "version": "1.29.0",
+   "date": "2026-12-03",
+   "note": "Волна AFTER HOURS (T5-40, VENUS по живой сборке — концепт §6: карты рождаются на живой сборке, не авансом): 17 modern-карт Y584–Y600 — носители темы «публичное место стало личным»: фартук/лацкан/молния-наполовину/robe+slip/полотенце-холд/пастис+корсет-виток/задняя-молния/пиджак-жилет-на-голое/sash-feed/шест-после-закрытия + три OC-карты (Hana ledger-wrap, Meine corset-threads, Miyu slip-strap). Данбоору-first (1.27.0): literal-теги в голове, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66 — метафор нет); коридоры разведены: A×14 · B×3; классы: COVER×9 · PROCESS×4 · LINGERIE×2 · SHEER×1 · CLOTHED-TIGHT×1. Арсенал-портфель В63: covered nipples ×9/17 (53%) · pasties · towel only · panties · lingerie · garter straps · see-through · wet clothes — 8 каналов, моноканала нет. Пробел концепта (лёгкие халаты/slip/расстёгнутые рубашки как класс) закрыт живой сборкой через полки LG/UR/DR/TS/FX/OU (PREP §4). Все LAB до первого рендера — тир решает вердикт автора."
+  },
   {
    "version": "1.28.0",
    "date": "2026-11-30",

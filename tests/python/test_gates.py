@@ -120,7 +120,7 @@ class TestYRange(unittest.TestCase):
         self.assertGreaterEqual(len(ycards), 500)
         r = gates.y_range(ycards)
         self.assertTrue(r.startswith("Y1–Y"), r)
-        self.assertIn("Y5", r)  # серия дошла хотя бы до Y5xx
+        self.assertIn("Y6", r)  # серия дошла хотя бы до Y6xx (волна AFTER HOURS Y584–Y600, 1.29.0)
 
     def test_empty_registry_is_loud(self):
         self.assertIn("не читается", gates.y_range({}))

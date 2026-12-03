@@ -342,6 +342,16 @@
    "status": "ready",
    "mode": "CLOCK",
    "note": "CYBERPUNK PACK · ровно 33 слота по приказу (21 мейн + 3 OC Luvv/Sue/Ana + 9 EXP H-19…H-27) · QUIZ·100 прочитан (решения — batches/T5-39/T5-39-author-decisions.md; файл ответов в Git не публикуется) · квалити-пул OPENER v3.2.0 (extremely/absurdly detailed; masterpiece/best quality изъяты, Q22) · gates.json 1.35.0 (strip квалити-пула) · ocCanonGate FAIL-эра: имена в каноне · каст 10/21 (окно В40, policy 1.12.1) · палитры 33 уникальных фонда · гейты PASS 0F/74W · квитанция 2026-12-02-T5-39-v1.json sha 8de89e0d30669a96 · даты: сборка 2026-12-02, вердикт автора отдельно (quiz Q96)"
+  },
+  {
+   "batch": "T5-40",
+   "status": "ready",
+   "mode": "CLOCK",
+   "note": "AFTER HOURS · 33 POS = 3 ОС (жребий ULTIMATE DICE сид 404040: Meine/Miyu/Hana — вне OC-окна) + 21 мейн (R+×14 · R×7; VOLT×14 · EXQ×2 · NICHE×5; направления A/B/C ×7) + 9 EXP (A/B-пары H-23 приказ/H-28/H-29/H-25-ретест + скрининг H-30 watercolor; EXP-PLAN-T5-39) · Guest ×6 random (Unohana/Nicole/Reze/Lisa/Nami/Mona; имена последней строкой POS; Anby — резерв) · 17 Y-карт волны Y584–Y600 (camera 1.29.0) · rplus_matrix в THESIS всех R+ · квалити-пул v3.2.0 · ST/Motion/IE в каждом слоте (ST-01/ST-02 + ЗАГЛАВНИК; финальный переход-эксперимент на P02/P20) · ГЕЙТЫ (квитанция specs/gate-receipts/2026-12-03-T5-40-v1.json): PASS 0F/53W",
+   "receipt": "specs/gate-receipts/2026-12-03-T5-40-v1.json",
+   "gate_verdict": "PASS",
+   "slots": 33,
+   "assembled": "2026-12-03"
   }
  ],
  "modes_note": "поле mode (CLOCK/LAB/SURGERY/SPECIAL) — из брифа партии (Коул §4 «объявление в brief обязательно»); счётчик CLOCK подряд — tools/t5delivery.py status (метрика здоровья §13). Старые партии без mode — история не переписывается; новейшая запись с mode начинает счёт Тикет #8: SO-записи (mode SPECIAL) — заказы с полки special/, окном ротации не считаются (оно читает только batches/T5-*.md), серию CLOCK не рвут; delivered SO-13+ обязан иметь verdicts/SO-NN.json (ретро-строка допустима, тикет #8 рецепт п.4)."

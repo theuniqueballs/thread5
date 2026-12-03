@@ -41,7 +41,7 @@ class TestDirtyAudit(unittest.TestCase):
         cls.cards = cls.cam["y_cards"]["cards"]
 
     def test_versions(self):
-        self.assertEqual(self.cam["version"], "1.28.0")  # 1.28.0 — В66/Prose PLUS v3 (chest map → fabric stretched tight over the breasts)
+        self.assertEqual(self.cam["version"], "1.29.0")  # 1.29.0 — волна AFTER HOURS; 1.28.0 — В66/Prose PLUS v3 (chest map → fabric stretched tight over the breasts)
 
     def test_14_reclassified_live(self):
         """14 живых переклассификаций (31 минус 17 word-boundary откатов)."""
