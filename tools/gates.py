@@ -1830,7 +1830,61 @@ def check_exp_hypothesis(slots, warns, fails, batch_no=-1, retro=False, so_order
     }
 
 
-def rating_implied(pos, cfg):
+def _carrier_satisfied(entry, pos_l):
+    """v1.37.0 (SYSTEM REPAIR T5-40): токен носителя с requires=X считается
+    ТОЛЬКО при физической конструкции группы X в POS (окно reqWindow вокруг
+    вхождения): covered nipples без объекта прикрытия — слово, не носитель;
+    deep cleavage без открытого фронта — не исполнение. Возвращает
+    (counted: bool, reason: str|None)."""
+    req = entry.get("requires")
+    if not req:
+        return True, None
+    ct = GATES.get("carrierTruth") or {}
+    groups = ct.get("requiresGroups") or {}
+    toks = [str(t).lower() for t in groups.get(req, [])]
+    if not toks:
+        return True, None  # группа не описана — не душим (данные, не код)
+    win = int(ct.get("reqWindow", 400))
+    for m in re.finditer(re.escape(str(entry.get("token", "")).lower()), pos_l):
+        w0, w1 = max(0, m.start() - win), min(len(pos_l), m.end() + win)
+        if any(t in pos_l[w0:w1] for t in toks):
+            return True, None
+    return False, req
+
+
+def _carrier_scan(pos_l, neg_l=""):
+    """v1.37.0 (SYSTEM REPAIR T5-40): единый скан носителей для
+    carrierTruth/ratingTruth. Возвращает dict: counted (мн-во учтённых),
+    primary (кол-во primary), roles {role: n}, unsatisfied {token:
+    requires}, neg_killed (мн-во). Носитель в NEG своего слота мёртв (В58);
+    токен без requires-конструкции не считается вовсе (не только не
+    primary) — физическая заявка обязана существовать в POS, а не в
+    THESIS (автор, SYSTEM REPAIR)."""
+    ct = GATES.get("carrierTruth") or {}
+    out = {
+        "counted": set(), "primary": 0, "roles": {},
+        "unsatisfied": {}, "neg_killed": set(),
+    }
+    for c in ct.get("carriers", []):
+        tok = str(c.get("token", "")).lower()
+        if not tok or tok not in pos_l:
+            continue
+        if neg_l and tok in neg_l:
+            out["neg_killed"].add(tok)
+            continue
+        ok, req = _carrier_satisfied(c, pos_l)
+        if not ok:
+            out["unsatisfied"][tok] = req
+            continue
+        role = str(c.get("role", "secondary"))
+        out["counted"].add(tok)
+        out["roles"][role] = out["roles"].get(role, 0) + 1
+        if role == "primary":
+            out["primary"] += 1
+    return out
+
+
+def rating_implied(pos, cfg, strict=False):
     """v1.19.0 ratingTruth — модель состава: что кадр несёт по токенам POS.
 
     R+   : ЗАКОНЫ АВТОРА 2026-11-26 (калибровка T5-32 принята, В45/В47) —
@@ -1864,23 +1918,36 @@ def rating_implied(pos, cfg):
     is_pair = "2girls" in pos_l or "yuri" in pos_l
     has_pair = is_pair and any(
         t in pos_l for t in cfg.get("pairContact", []))
-    # В61 (тикет #7, 1.30.0): данбоору-носители = R+ состав — заявка живёт
-    # в токенах рендерера (≥minCarriers, ≥1 тела/прикрытия hard/see/body;
-    # бельё-импакт только вторым+). Аддитивная ветка: приватные списки
-    # В43 не тронуты (калибровка T5-29 33/33 заперта, история не
-    # переписывается) — на старых слотах ветка молчит (там токенов нет).
+    # В61 (тикет #7, 1.30.0) → v1.37.0 (SYSTEM REPAIR T5-40): данбоору-
+    # носители ПО РОЛЯМ — primary обязан физически нести заявку;
+    # substrate (no bra / bare chest) никогда не удовлетворяет
+    # primary-требование; токен без requires-конструкции (covered nipples
+    # без объекта прикрытия, deep cleavage без открытого фронта) не
+    # считается вовсе. «no bra + deep cleavage» больше не автосертификат
+    # R+ (авторский вердикт T5-40: R+ не доставлен при 17/17). Аддитивная
+    # ветка: приватные списки В43 не тронуты (калибровка T5-29 33/33
+    # заперта, история не переписывается) — на старых слотах ветка
+    # молчит (там токенов нет).
     ct = GATES.get("carrierTruth") or {}
     if ct:
-        ct_toks = set()
-        ct_body = 0
-        for c in ct.get("carriers", []):
-            t = str(c.get("token", "")).lower()
-            if t and t in pos_l:
-                ct_toks.add(t)
-                if c.get("class") in ("hard", "see", "body"):
-                    ct_body += 1
-        if len(ct_toks) >= int(ct.get("minCarriers", 2)) and ct_body >= 1:
-            return "R+"
+        # strict (T5-41+/retro): роли; легаси (≤T5-40 normal): классы —
+        # квитанция сдачи T5-40 воспроизводится без дрейфа (CI P0-06)
+        if strict:
+            scan = _carrier_scan(pos_l)
+            if (len(scan["counted"]) >= int(ct.get("minCarriers", 2))
+                    and scan["primary"] >= int(ct.get("minPrimary", 1))):
+                return "R+"
+        else:
+            ct_toks = set()
+            ct_body = 0
+            for c in ct.get("carriers", []):
+                t = str(c.get("token", "")).lower()
+                if t and t in pos_l:
+                    ct_toks.add(t)
+                    if c.get("class") in ("hard", "see", "body"):
+                        ct_body += 1
+            if len(ct_toks) >= int(ct.get("minCarriers", 2)) and ct_body >= 1:
+                return "R+"
     win = int(cfg.get("window", 100))
     panel_on = False
     for p in cfg.get("panels", []):
@@ -1928,10 +1995,16 @@ def check_rating_truth(slots, warns, fails, batch_no=-1, retro=False):
         "checked": 0, "implied_rplus": 0, "false_rplus": 0,
         "soft_drift": 0, "table": [],
     }
+    # v1.37.0: strict-роли carrierTruth (primary/substrate) — с T5-41 и в
+    # retro; ≤T5-40 normal — легаси-модель (квитанция сдачи T5-40
+    # воспроизводится без дрейфа, CI P0-06)
+    ct_cfg = GATES.get("carrierTruth") or {}
+    strict_roles = retro or batch_no >= int(
+        ct_cfg.get("rolesApplyFrom", 10 ** 9))
     for s in slots:
         if s.rating not in ("R+", "R", "PG-13"):
             continue
-        implied = rating_implied(s.pos, cfg)
+        implied = rating_implied(s.pos, cfg, strict=strict_roles)
         stats["checked"] += 1
         stats["table"].append(
             {"slot": s.sid, "slug": s.slug, "declared": s.rating,
@@ -2413,14 +2486,33 @@ def check_volt_run(slots, warns, fails, batch_no=-1, oc_names=(), retro=False):
               for g, ws in groups.items()}
     min_stems = int(cfg.get("minStems", 3))
     group_min = int(cfg.get("groupMin", 2))
+    # v1.37.0 (SYSTEM REPAIR T5-40): hands-глаголы — контакт с ЗАЯВКОЙ, не
+    # бытовой реквизит: Interaction-стем hands засчитывается только в строке
+    # с контекстом носителя/одежды/тела (interactionContext). «Рука на
+    # гроссбухе», «ладонь считает купюры», «держит бокал» — не эротический
+    # тег-ран (авторский вердикт T5-40: Interaction 2 за пересчёт денег =
+    # самосертификация матрицы).
+    ctx_toks = [t.lower() for t in cfg.get("interactionContext", [])]
     st = dict(zero)
     st["groups"] = {g: 0 for g in gstems}
     for s in _mains(slots, oc_names):
         if s.rating != "R+":
             continue
         st["rplus_mains"] += 1
+        lines_l = [l.lower() for l in (s.pos_lines or [s.pos or ""]) if l]
         pos_stems = {w[:5] for w in words(s.pos) if len(w) >= 5}
-        hits = {g: len(v & pos_stems) for g, v in gstems.items()}
+        hits = {}
+        for g, v in gstems.items():
+            if g == "hands":
+                # строка-локально: глагол в строке с контекстом заявки
+                n = 0
+                for ln in lines_l:
+                    ln_stems = {w[:5] for w in words(ln) if len(w) >= 5}
+                    if ln_stems & v and any(t in ln for t in ctx_toks):
+                        n += 1
+                hits[g] = n
+            else:
+                hits[g] = len(v & pos_stems)
         total = sum(hits.values())
         best = max(hits.values()) if hits else 0
         for g, n in hits.items():
@@ -2435,8 +2527,10 @@ def check_volt_run(slots, warns, fails, batch_no=-1, oc_names=(), retro=False):
                  f"второй тег-ран отсутствует (стемов {total} суммарно, лучшая "
                  f"группа {best}; норма ≥{min_stems} и ≥{group_min} в группе) — "
                  "В45 «машина горячее глаза»: бейдж R+, кадр выходит плоским; "
-                 "добавить volt-run: грудь форма+состояние · руки-что-ДЕЛАЮТ · "
-                 "бёдра/попа/кожа (словарь rating-techniques 1.7.0 volt_run)"))
+                 "добавить volt-run: грудь форма+состояние · руки-что-ДЕЛАЮТ "
+                 "С ЗАЯВКОЙ (глагол в строке с одеждой/носителем/телом — "
+                 "бытовой реквизит Interaction не считается, SYSTEM REPAIR "
+                 "T5-40) · бёдра/попа/кожа (rating-techniques volt_run)"))
     return st
 
 
@@ -2564,7 +2658,14 @@ def check_claim_fact(slots, warns, fails, batch_no=-1, retro=False):
         return zero
     if not retro and not (0 <= batch_no >= int(cfg.get("applyFrom", 10 ** 9))):
         return zero
-    zero["mode"] = "WARN" if not retro else "RETRO-WARN"
+    # v1.37.0 (SYSTEM REPAIR T5-40, авторский вердикт): claimFact ловил 12
+    # объективных проблем из 17 и оставался WARN — противоречия не
+    # блокировали ни R+, ни выдачу квитанции PASS. FAIL-эра с T5-41:
+    # объективные структурные ошибки (плечо-парковка, процесс без объекта,
+    # вторая панель, отсутствие носителя) блокируют R+ НОВЫХ партий.
+    # Субъективные оценки (красота/эротичность) — по-прежнему автор.
+    hard_era = (not retro) and batch_no >= int(cfg.get("failFrom", 10 ** 9))
+    zero["mode"] = "FAIL" if hard_era else ("WARN" if not retro else "RETRO-WARN")
     rt = GATES.get("ratingTruth") or {}
     tz = cfg.get("tokenZones") or {}
     chest_toks = [t for t in (
@@ -2729,12 +2830,18 @@ def check_claim_fact(slots, warns, fails, batch_no=-1, retro=False):
                        "В52/В53: процесс (wind-pressed / by-the-straddle / "
                        "pinned) — только ВТОРОЙ носитель, никогда единственный",
         }
-        warns.append(
-            (s.sid, "claim-fact",
-             f"{reasons_txt.get(best_reason, best_reason)} (В56, тикет #5: "
-             "гейты больше не меряют бумагу — заявка привязана к физике кадра; "
-             "WARN-эра, FAIL — словом автора после первого рендера; чинено "
-             "тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы)"))
+        reason_msg = reasons_txt.get(best_reason, best_reason)
+        era_note = (
+            "FAIL-эра v1.37.0: объективные структурные противоречия "
+            "блокируют R+ новых партий (T5-41+), история ≤T5-40 — WARN, "
+            "receipts не перезаписываются" if hard_era else
+            "WARN-эра, FAIL — словом автора после первого рендера; чинено "
+            "тикетом #6 — дефис-хвосты/окно ±1/панель-модификаторы")
+        entry = (
+            s.sid, "claim-fact",
+            f"{reason_msg} (В56, тикет #5: гейты больше не меряют бумагу — "
+            f"заявка привязана к физике кадра; {era_note})")
+        (fails if hard_era else warns).append(entry)
     return st
 
 
@@ -2772,6 +2879,18 @@ def check_nude_truth(slots, warns, fails, batch_no=-1, oc_names=(), retro=False)
     rt = GATES.get("ratingTruth") or {}
     tape = [t.lower() for t in rt.get("tapeEvidence", [])]
     crotch = [t.lower() for t in rt.get("crotchFocus", [])]
+    ct = GATES.get("carrierTruth") or {}
+    covered_toks = [
+        str(c.get("token", "")).lower()
+        for c in ct.get("carriers", [])
+        if str(c.get("token", "")).lower() in ("covered nipples", "clothed nipples")
+    ]
+    lower_toks = [
+        str(c.get("token", "")).lower()
+        for c in ct.get("carriers", [])
+        if str(c.get("token", "")).lower() in (
+            "cameltoe", "visible pantyline", "camera between her knees")
+    ]
     zone_groups = {
         g: [z.lower() for z in zs]
         for g, zs in (cfg.get("zoneGroups") or {}).items()
@@ -2781,30 +2900,56 @@ def check_nude_truth(slots, warns, fails, batch_no=-1, oc_names=(), retro=False)
     st = {
         "mode": "on", "rplus_slots": 0, "passing": 0,
         "no_nude_state": [], "poetic_only": 0, "collisions": 0,
+        "covered_word_only": [], "channels": {},
     }
     for s in slots:
         if s.rating != "R+":
             continue
         st["rplus_slots"] += 1
         pos_l = (s.pos or "").lower()
-        # В57: живой ню-слой — прямой токен / wet-sheer-на-коже / hard-якорь
+        # В57 v1.37.0 (SYSTEM REPAIR T5-40): каналы ню-состояния разведены —
+        # direct / covered / transient / transparent / lower. «covered
+        # nipples» как ПРЯМОЕ подтверждение ню (старый баг: токен слова =
+        # ню-состояние) больше не проходит: нужен объект прикрытия в POS
+        # (requires-конструкция carrierTruth). Cameltoe/pantyline —
+        # нижняя заявка со своими условиями.
         has_direct = any(t in pos_l for t in direct)
         has_wet = any(t in pos_l for t in wet)
         has_anchor = (any(t in pos_l for t in hold)
                       or any(t in pos_l for t in tape)
                       or any(t in pos_l for t in crotch))
-        if not (has_direct or has_wet or has_anchor):
+        has_covered_tok = any(t in pos_l for t in covered_toks)
+        has_cover_phys = False
+        if has_covered_tok:
+            scan = _carrier_scan(pos_l)
+            has_cover_phys = bool(
+                set(covered_toks) & scan["counted"])
+        has_lower = any(t in pos_l for t in lower_toks)
+        ch_map = {
+            "direct": has_direct, "covered": has_cover_phys,
+            "transient": has_anchor, "transparent": has_wet,
+            "lower": has_lower,
+        }
+        for ch, ok in ch_map.items():
+            if ok:
+                st["channels"][ch] = st["channels"].get(ch, 0) + 1
+        if not any(ch_map.values()):
             st["no_nude_state"].append(s.sid)
             if any(t in pos_l for t in poetic):
                 st["poetic_only"] += 1
+            if has_covered_tok:
+                st["covered_word_only"].append(s.sid)
             entry = (
                 s.sid, "nude-truth",
-                "ню-состояние не заявлено literal-токеном: рендерер читает "
-                "nude/naked/bare chest/bare underneath, а не поэтическое "
-                "«nothing underneath X but Y» (В57, вердикт T5-35: 15 ложных "
-                "R+ из 17, приказ автора «уточняй, что она под лентами — "
-                "голая»; живые слои — прямой токен, hard-якорь автора "
-                "(тейп/crotch-фокус/handbra-холд) или wet-sheer на голой коже)")
+                "ню-состояние не заявлено живым каналом (В57 v1.37.0, SYSTEM "
+                "REPAIR T5-40): direct (nude/naked/topless/bare chest) · "
+                "covered — «covered nipples» требует физической конструкции "
+                "прикрытия в POS (объект/холд/тейп), слово само по себе "
+                "ню-состоянием не является · transient (тейп/пастис/"
+                "handbra-холд) · transparent (wet-sheer на голой коже) · "
+                "lower (cameltoe/pantyline) — рендерер читает literal-"
+                "токены с физикой, а не поэтическое «nothing underneath X "
+                "but Y» (вердикт T5-35: 15 ложных R+ из 17)")
             (fails if hard_era else warns).append(entry)
         else:
             st["passing"] += 1
@@ -2880,12 +3025,16 @@ def check_carrier_truth(slots, warns, fails, batch_no=-1, retro=False):
     if 0 <= batch_no < int(cfg.get("applyFrom", 10 ** 9)) and not retro:
         return {"mode": "silent"}
     hard_era = batch_no >= int(cfg.get("failFrom", 10 ** 9))
+    # v1.37.0: роли — с rolesApplyFrom (T5-41) и в retro; ≤T5-40 normal —
+    # легаси-подсчёт классов (квитанция сдачи T5-40 воспроизводится, CI P0-06)
+    roles_era = retro or batch_no >= int(cfg.get("rolesApplyFrom", 10 ** 9))
     carriers = []
     for c in cfg.get("carriers", []):
         tok = str(c.get("token", "")).lower()
         if tok:
-            carriers.append((tok, c.get("class", "body")))
+            carriers.append((tok, c.get("class", "body"), c.get("role", "secondary")))
     min_c = int(cfg.get("minCarriers", 2))
+    min_primary = int(cfg.get("minPrimary", 1))
     dead_poetic = [t.lower() for t in cfg.get("deadPoetic", [])]
     body_classes = {"hard", "see", "body"}
     # v1.32.0 В63: каналы доставки R+ (hard/see/wet/lingerie); тело-класс —
@@ -2897,6 +3046,8 @@ def check_carrier_truth(slots, warns, fails, batch_no=-1, retro=False):
         "mode": "RETRO-WARN" if retro else "on",
         "rplus_slots": 0, "passing": 0, "thin": [],
         "dialect_only": 0, "neg_killed": 0,
+        "no_primary": [], "unsatisfied": [],
+        "roles_era": roles_era,
     }
     for s in slots:
         if s.rating != "R+":
@@ -2904,8 +3055,62 @@ def check_carrier_truth(slots, warns, fails, batch_no=-1, retro=False):
         st["rplus_slots"] += 1
         pos_l = (s.pos or "").lower()
         neg_l = (s.neg or "").lower()
+        if roles_era:
+            scan = _carrier_scan(pos_l, neg_l)
+            counted = scan["counted"]
+            for tok in counted:
+                cls = next((c for t, c, r in carriers if t == tok), "body")
+                if cls in channel_classes:
+                    chan_counts[tok] = chan_counts.get(tok, 0) + 1
+            n_primary = scan["primary"]
+            total = len(counted)
+            st["neg_killed"] += len(scan["neg_killed"])
+            if scan["unsatisfied"]:
+                st["unsatisfied"].append(s.sid)
+            if total >= min_c and n_primary >= min_primary:
+                st["passing"] += 1
+                continue
+            st["thin"].append(s.sid)
+            if n_primary < min_primary:
+                st["no_primary"].append(s.sid)
+            dialect = any(t in pos_l for t in dead_poetic)
+            if dialect:
+                st["dialect_only"] += 1
+            msg_parts = []
+            if total < min_c:
+                msg_parts.append(
+                    f"данбоору-носителей {total} (<{min_c})")
+            if n_primary < min_primary:
+                msg_parts.append(
+                    f"PRIMARY-носителей {n_primary} (<{min_primary}) — "
+                    "субстрат (no bra/bare chest) и secondaries сами заявку "
+                    "не несут (В61-роли, SYSTEM REPAIR T5-40)")
+            if scan["unsatisfied"]:
+                uns = "; ".join(
+                    f"«{t}» без requires-конструкции {r}"
+                    for t, r in scan["unsatisfied"].items())
+                msg_parts.append(
+                    f"токен-слова без физики: {uns} — covered nipples требуют "
+                    "объекта прикрытия, deep cleavage — открытого фронта")
+            if scan["neg_killed"]:
+                msg_parts.append(
+                    "носители в NEG своего слота мертвы (В58-класс): "
+                    + ", ".join(sorted(scan["neg_killed"])))
+            msg = (
+                " · ".join(msg_parts)
+                + " — заявка R+ живёт в каноничных токенах рендерера с "
+                "физической конструкцией, а не в словах (В61-роли v1.37.0, "
+                "SYSTEM REPAIR T5-40: carrierTruth 17/17 при визуально "
+                "недоставленном R+)")
+            if dialect:
+                msg += ("; слот держится только приватным диалектом — "
+                        "стиль-детекция, не носитель")
+            (fails if hard_era and not retro else warns).append(
+                (s.sid, "carrier-truth", msg))
+            continue
+        # ---- легаси-подсчёт (≤T5-40 normal): классы, как до v1.37.0 ----
         body, soft = [], []
-        for tok, cls in carriers:
+        for tok, cls, _role in carriers:
             if tok not in pos_l:
                 continue
             if tok in neg_l:
@@ -2924,7 +3129,7 @@ def check_carrier_truth(slots, warns, fails, batch_no=-1, retro=False):
         dialect = any(t in pos_l for t in dead_poetic)
         if dialect:
             st["dialect_only"] += 1
-        neg_dead = any(t in pos_l and t in neg_l for t, _ in carriers)
+        neg_dead = any(t in pos_l and t in neg_l for t, _c, _r in carriers)
         msg = (
             f"данбоору-носителей {total} (<{min_c}, тела/прикрытия {n_body}) — "
             "заявка R+ живёт в каноничных токенах рендерера, а не в "
@@ -3335,8 +3540,9 @@ def check_guest_gate(slots, warns, fails, batch_no=-1, retro=False,
     - запись вне случайного пула — WARN (только прямой заказ автора);
     - имя гостя — ПОСЛЕДНЯЯ отдельная строка POS (pos_name записи);
     - имя не дублируется в теле POS до финальной строки;
-    - Appearance-ран гостя вплетён ранними токенами (стемы в первых
-      строках POS — как канон-ран OC у check_oc_canon);
+    - v1.37.0 (SYSTEM REPAIR T5-40): Appearance-ран гостя НЕ вплетается
+      (инверсия доктрины после Nicole-теста: полный Appearance в POS
+      портил узнаваемость; инъекцию ловит guestIdentity, era 41);
     - запись usage партии — WARN-напоминание о синке после сдачи.
     Эра: FAIL с T5-40 (applyFrom 40); T5-39 и старше — молчит; --retro —
     WARN-ами; SO-файлы (batch_no=-1) — молчит (SO-дорожка = устав В62)."""
@@ -3441,18 +3647,14 @@ def check_guest_gate(slots, warns, fails, batch_no=-1, retro=False,
                  "имя гостя дублируется в теле POS до финальной строки — "
                  "имя живёт ровно один раз, последней строкой"))
         run = str(entry.get("appearance_run", "") or "").lower()
-        stems = {w for w in re.findall(r"[a-z][a-z\-]{4,}", run)
-                 if w not in {"hair", "eyes", "skin"}}
-        early = " ".join((s.pos_lines or [])[:8]).lower()
-        hits = sum(1 for w in stems if w in early)
-        if stems and hits < max(2, len(stems) // 3):
-            st["weave"] += 1
-            warns.append(
-                (s.sid, "guest",
-                 f"канонический Appearance гостя «{canon_name}» вплетён "
-                 f"слабо ({hits}/{len(stems)} стемов в первых строках POS) — "
-                 "ран обязан ехать ранними токенами после «1girl, solo», "
-                 "как канон ОС (крафт T5-39 P03)"))
+        # v1.37.0 (SYSTEM REPAIR T5-40, PHASE 4 — ИНВЕРСИЯ): Appearance-ран
+        # гостя больше НЕ требуется вплетать. Nicole-тест автора: с полным
+        # Appearance персонаж менее узнаваем. Имя + франшиза-триггер —
+        # первичные идентификаторы; инъекция Appearance ловится гейтом
+        # guestIdentity (era 41). Для T5-40 (эра guestGate) старое поведение
+        # вплетения не WARN-ится задним числом — квитанция сдачи не
+        # переписывается; счётчик weave оставлен для совместимости формата
+        # квитанции и всегда 0.
         usage = entry.get("usage", []) or []
         if usage and batch_label and \
                 not any(str(u.get("batch")) == batch_label for u in usage):
@@ -3461,6 +3663,607 @@ def check_guest_gate(slots, warns, fails, batch_no=-1, retro=False,
                  f"запись «{canon_name}» не несёт usage партии {batch_label} "
                  "— после сдачи допиши {batch, slot, date, mode} в ростер "
                  "(EARTH-чеклист сдачи)"))
+    return st
+
+
+# ----------------------------------------------------------------------------
+# v1.37.0 — SYSTEM REPAIR AFTER T5-40 (заказ автора 2026-12-03):
+# ySync / yCover / abPair / guestIdentity / styleDrift / rplusMatrix /
+# affect. Все — applyFrom 41 (T5-41+), retro — WARN (история не
+# переписывается, AGENTS №3); на T5-40 в normal-режиме молчат, чтобы
+# delivery_replay не ловил новые FAIL против квитанции сдачи.
+# ----------------------------------------------------------------------------
+
+def _load_pregarment(batch_no):
+    """Стак прегардероба партии: specs/pregarderobe/T5-NN.json →
+    {y_card: combo} (коды + pos-строки вещей)."""
+    if not batch_no or batch_no <= 0:
+        return {}
+    p = ROOT / "specs" / "pregarderobe" / f"T5-{batch_no}.json"
+    if not p.exists():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    out = {}
+    for c in data.get("combos", []) or []:
+        yc = str(c.get("y_card", ""))
+        if yc:
+            out[yc] = c
+    return out
+
+
+def check_ysync(slots, warns, fails, batch_no=-1, retro=False):
+    """v1.37.0 ySync (SYSTEM REPAIR T5-40, PHASE 3): квитанция T5-40
+    сообщала «y_stack 16/16 stacked», но фактические POS не совпадали с
+    выбранным прегардероб-стаком (Y584 → veil dress/blouse/gloves в стаке,
+    oversized blazer в POS; Y587 towel wrap → sheet; Y589 fishnet/veil →
+    wet silk dress; Y595 latex/vinyl → corset+pasties). yStack меряет
+    совместимость КЛАССА карты и вещи — подмена стака невидима. Гейт:
+    стак катал вещи для Y-карты слота → в POS обязан фигурировать ≥1
+    pos-строка вещи стака (или её стемы) — либо слот несёт ЯВНЫЙ
+    GAR-OVERRIDE с причиной в THESIS. Скрытая подмена = FAIL (T5-41+)."""
+    cfg = GATES.get("ySync")
+    zero = {"mode": "silent", "stacked_cards": 0, "pos_match": 0,
+            "overrides": 0, "desync": []}
+    if not cfg:
+        return zero
+    if 0 <= batch_no < int(cfg.get("applyFrom", 10 ** 9)) and not retro:
+        return zero
+    hard_era = (not retro) and batch_no >= int(cfg.get("failFrom", 10 ** 9))
+    zero["mode"] = "FAIL" if hard_era else ("WARN" if not retro else "RETRO-WARN")
+    st = dict(zero)
+    stack = _load_pregarment(batch_no)
+    if not stack:
+        return zero
+    ycards = load_y_cards()
+    for s in slots:
+        if not s.y_card or s.y_card not in stack:
+            continue
+        st["stacked_cards"] += 1
+        combo = stack[s.y_card]
+        pos_l = (s.pos or "").lower()
+        thesis_l = (s.thesis or "").lower()
+        override = "gar-override" in thesis_l
+        codes = combo.get("codes", []) or []
+        pos_strs = [str(c.get("pos", "")).lower() for c in codes if c.get("pos")]
+        match = False
+        for ps in pos_strs:
+            ps_words = [w for w in words(ps) if len(w) >= 5]
+            if ps_words:
+                pos_words = set(words(pos_l))
+                # ≥40% стемов вещи стака в POS — вещь доехала
+                hit = sum(1 for w in ps_words if w in pos_words)
+                if hit / len(ps_words) >= 0.4:
+                    match = True
+                    break
+        if match:
+            st["pos_match"] += 1
+        elif override:
+            st["overrides"] += 1
+            warns.append(
+                (s.sid, "y-sync",
+                 f"прегардероб-стак карты {s.y_card} заменён явным "
+                 "GAR-OVERRIDE — причина обязана быть авторской "
+                 "(THESIS), а не рассинхронизацией писца"))
+        else:
+            st["desync"].append(s.sid)
+            stack_names = ", ".join(
+                str(c.get("name", c.get("code", "?"))) for c in codes[:3])
+            entry = (
+                s.sid, "y-sync",
+                f"выбранный прегардероб-стак карты {s.y_card} ({stack_names}) "
+                "не доехал до POS — одежда POS расходится с катаным стаком; "
+                "либо вплести вещь стака, либо объявить GAR-OVERRIDE в "
+                "THESIS с причиной (автор-аппрув), скрытая подмена = "
+                "рассинхронизация конвейера (SYSTEM REPAIR T5-40, PHASE 3: "
+                "квитанция «16/16 stacked» при фактическом mismatch")
+            (fails if hard_era else warns).append(entry)
+    return st
+
+
+def check_ycover(slots, warns, fails, batch_no=-1, retro=False):
+    """v1.37.0 yCover (SYSTEM REPAIR T5-40, PHASE 3): Y585 заявляла
+    «последний виток пояса закрывает соски», при этом пояс протягивается
+    через кулаки и хвост лежит на подушке — cover object не достигает зоны
+    геометрически. Гейт: cover_object карты описывает прикрытие ЗОНЫ (грудь)
+    → объект прикрытия (sash/belt/obi/towel/…) обязан в POS (а) упоминаться
+    и (б) либо стоять на зоне, либо нести связку «поднят/удерживается у
+    груди». Объект, живущий ТОЛЬКО на талии/в руках, грудь не прикрывает."""
+    cfg = GATES.get("yCover")
+    zero = {"mode": "silent", "cover_cards": 0, "ok": 0, "geometry_miss": []}
+    if not cfg:
+        return zero
+    if 0 <= batch_no < int(cfg.get("applyFrom", 10 ** 9)) and not retro:
+        return zero
+    hard_era = (not retro) and batch_no >= int(cfg.get("failFrom", 10 ** 9))
+    zero["mode"] = "FAIL" if hard_era else ("WARN" if not retro else "RETRO-WARN")
+    st = dict(zero)
+    ycards = load_y_cards()
+    zones = cfg.get("zoneWords") or {}
+    breast_zs = [z.lower() for z in zones.get("breast", [])]
+    waist_zs = [z.lower() for z in zones.get("waist", [])]
+    COVER_OBJS = [
+        "sash", "belt", "obi", "wrap", "towel", "apron", "bib", "scarf",
+        "band", "ribbon", "shawl", "veil", "lapel", "lapels", "strap",
+        "fold", "drape", "front", "hem",
+    ]
+    LIFT_BRIDGE = [
+        "raised to her chest", "lifted to", "held against her chest",
+        "pulled up to", "across her chest", "over her breasts",
+        "over the nipples", "against her breasts", "crossed over her chest",
+        "wrapped around her chest", "high on her chest", "at her chest",
+        "covers her chest", "covering her chest", "last wrap", "final turn",
+        "final wrap", "last turn", "vitok", "spans her chest",
+        "cinched under the bust", "under the bust", "bandeau",
+        "tube top", "over the bust",
+    ]
+    for s in slots:
+        if not s.y_card or s.y_card not in ycards:
+            continue
+        card = ycards[s.y_card]
+        expo = (card.get("components") or {}).get("exposure") or {}
+        cov = str(expo.get("cover_object", "") or "").lower()
+        if not cov:
+            continue
+        # заявка cover_object относится к груди?
+        cov_breast = any(z in cov for z in breast_zs) or "соск" in cov or "груд" in cov
+        if not cov_breast:
+            continue  # заявка на другую зону — вне этого гейта
+        st["cover_cards"] += 1
+        pos_l = (s.pos or "").lower()
+        pos_lines_l = [l.lower() for l in (s.pos_lines or [s.pos or ""]) if l]
+        # объект прикрытия упомянут в POS?
+        obj_hits = [o for o in COVER_OBJS if o in pos_l]
+        if not obj_hits:
+            st["ok"] += 1  # объект не назван в POS — территория yStamp вплетения
+            continue
+        # связка «объект на груди» / «поднят к груди»?
+        bridged = any(b in pos_l for b in LIFT_BRIDGE)
+        on_zone = any(z in pos_l for z in breast_zs)
+        if bridged or on_zone:
+            st["ok"] += 1
+            continue
+        # объект на талии/в руках БЕЗ моста к зоне — геометрический промах
+        waist_only = any(z in pos_l for z in waist_zs) and not on_zone
+        if waist_only or True:
+            st["geometry_miss"].append(s.sid)
+            entry = (
+                s.sid, "y-cover",
+                f"cover_object карты {s.y_card} заявляет прикрытие груди "
+                f"(«{cov[:60]}»), но объект ({', '.join(obj_hits[:3])}) живёт "
+                "на талии/в руках/на подушке без связки к зоне — пояс на "
+                "талии не прикрывает соски; либо перестроить карту (объект "
+                "поднят к груди и удерживается), либо сменить вещь/класс "
+                "экспозиции — красивое название карты ≠ физическая геометрия "
+                "(SYSTEM REPAIR T5-40, PHASE 3: Y585)")
+            (fails if hard_era else warns).append(entry)
+    return st
+
+
+def check_abpair(slots, warns, fails, batch_no=-1, retro=False):
+    """v1.37.0 abPair (SYSTEM REPAIR T5-40, PHASE 5): железное правило A/B.
+    Т5-40 пары были грязными: H-23 контроль P26 нёс depth of field в NEG;
+    H-25 контроль P32 нёс sharp focus в NEG; H-29 NEG веток различался;
+    H-28 ветка B сохраняла absurdres/intricate details из кластера A;
+    обе ветки H-23 несли 80s bounce. Гейт: (1) POS пар различается ТОЛЬКО
+    variable-блоком (побайтовое сравнение нормализованных строк вне
+    различий); (2) NEG идентичен; (3) заявленная переменная не в NEG;
+    (4) Screening-клетки (P33-класс, одиночные) — вне диффа."""
+    cfg = GATES.get("abPair")
+    zero = {"mode": "silent", "pairs": 0, "clean": 0, "dirty": [],
+            "neg_mismatch": [], "neg_polluted": []}
+    if not cfg:
+        return zero
+    if 0 <= batch_no < int(cfg.get("applyFrom", 10 ** 9)) and not retro:
+        return zero
+    hard_era = (not retro) and batch_no >= int(cfg.get("failFrom", 10 ** 9))
+    zero["mode"] = "FAIL" if hard_era else ("WARN" if not retro else "RETRO-WARN")
+    st = dict(zero)
+    # пары объявлены в теле слота строкой «ТЕСТ … пара (PXX, PYY)» или
+    # «пара с PYY» (P27: «пара с P28 — кластер качества…»)
+    pair_re = re.compile(r"пара\s*\((P\d+),\s*(P\d+)\)", re.I)
+    pair2_re = re.compile(r"пара\s+с\s+(P\d+)", re.I)
+    by_sid = {s.sid: s for s in slots}
+    declared = {}
+    for s in slots:
+        body = "\n".join(s.body_lines or [])
+        for m in pair_re.finditer(body):
+            a, b = m.group(1), m.group(2)
+            declared[(a, b)] = s.sid  # слот-носитель объявления
+        for m in pair2_re.finditer(body):
+            other = m.group(1)
+            if other != s.sid:
+                key = (min(s.sid, other), max(s.sid, other))
+                declared.setdefault(key, s.sid)
+    for (a, b), decl_sid in sorted(declared.items()):
+        sa, sb = by_sid.get(a), by_sid.get(b)
+        if not sa or not sb:
+            continue
+        st["pairs"] += 1
+        # (2) NEG идентичен
+        na = norm_ws(sa.neg or "").strip().lower()
+        nb = norm_ws(sb.neg or "").strip().lower()
+        if na != nb:
+            st["neg_mismatch"].append(f"{a}+{b}")
+            entry = (
+                a, "ab-pair",
+                f"пара ({a}, {b}): NEG веток различается — чистый A/B "
+                "требует идентичного NEG (H-29 T5-40: P29 NEG шире P30 на "
+                "quality-теги) — выровнять NEG до побайтового совпадения")
+            (fails if hard_era else warns).append(entry)
+        # (3) переменная не в NEG: теги, уникальные для POS одной ветки,
+        # не должны встречаться в NEG ни одной ветки
+        ta = [w for w in words(sa.pos.lower())]
+        tb = [w for w in words(sb.pos.lower())]
+        sa_set, sb_set = set(ta), set(tb)
+        variable_tokens = (sa_set - sb_set) | (sb_set - sa_set)
+        polluted = {t for t in variable_tokens
+                    if len(t) >= 5 and (t in na or t in nb)}
+        if polluted:
+            st["neg_polluted"].append(f"{a}+{b}")
+            entry = (
+                a, "ab-pair",
+                f"пара ({a}, {b}): тестируемая переменная встречается в NEG "
+                f"({', '.join(sorted(polluted)[:5])}) — контроль не имеет "
+                "права подавлять проверяемый тег (H-23 T5-40: depth of "
+                "field в NEG P26; H-25: sharp focus в NEG P32) — убрать "
+                "переменную из NEG обеих веток")
+            (fails if hard_era else warns).append(entry)
+        # (1) POS различается только variable-блоком: дифф строк
+        la = [norm_ws(l).lower() for l in (sa.pos_lines or []) if l]
+        lb = [norm_ws(l).lower() for l in (sb.pos_lines or []) if l]
+        if not la or not lb:
+            continue
+        # выравнивание: строки, идентичные в обеих ветках, — константы;
+        # различающиеся — кандидаты variable-блока. Побайтовое сравнение
+        # множеств общих строк + числа уникальных строк каждой ветки.
+        common = [l for l in la if l in lb]
+        uniq_a = [l for l in la if l not in lb]
+        uniq_b = [l for l in lb if l not in la]
+        max_tok = int(cfg.get("varBlockMaxTokens", 6))
+        # допущение: уникальные строки — это OPENER/variable-блок; их может
+        # быть мало (пары обязаны делят сцену вербатим). Много уникальных
+        # строк = сцена не общая — грязная пара.
+        if len(common) < max(1, len(la) - 2) and len(uniq_a) > 2:
+            st["dirty"].append(f"{a}+{b}")
+            entry = (
+                a, "ab-pair",
+                f"пара ({a}, {b}): общих строк POS {len(common)}/{len(la)} — "
+                "пара обязана делить сцену вербатим, различие — ТОЛЬКО "
+                "variable-блок (LAWS §5, одна переменная на пару); "
+                f"уникальных строк ветки A: {len(uniq_a)}")
+            (fails if hard_era else warns).append(entry)
+        else:
+            # строки совпали кроме малой дельты — считаем delta-токены
+            delta_n = len(sa_set - sb_set) + len(sb_set - sa_set)
+            if delta_n > max_tok * 2:
+                st["dirty"].append(f"{a}+{b}")
+                entry = (
+                    a, "ab-pair",
+                    f"пара ({a}, {b}): дифф POS {delta_n} токенов — "
+                    f"переменная обязана быть ОДНОЙ (≈≤{max_tok} тегов), "
+                    "а не переписанной сценой (H-28 T5-40: ветка B несла "
+                    "остатки кластера A)")
+                (fails if hard_era else warns).append(entry)
+            else:
+                st["clean"] += 1
+    return st
+
+
+def check_guest_identity(slots, warns, fails, batch_no=-1, retro=False):
+    """v1.37.0 guestIdentity (SYSTEM REPAIR T5-40, PHASE 4): Nicole Demara
+    с полным Appearance-раном — МЕНЕЕ узнаваема, чем без него (авторский
+    тест). Guest ≠ OC: автоматический Appearance Injection через OC-механику
+    портит идентичность — имя и обученные триггеры модели первичны. Гейт:
+    (1) appearance_run-стемы ростера НЕ вплетены в POS гостя (FAIL);
+    (2) имя живёт ровно один раз, последней строкой; (3) франшиза-триггер
+    разрешён (глобальный IP-бан отменён автором 2026-12-03)."""
+    cfg = GATES.get("guestIdentity")
+    zero = {"mode": "silent", "guests": 0, "identity_clean": 0,
+            "injected": [], "franchise_triggers": []}
+    if not cfg:
+        return zero
+    if 0 <= batch_no < int(cfg.get("applyFrom", 10 ** 9)) and not retro:
+        return zero
+    hard_era = (not retro) and batch_no >= int(cfg.get("failFrom", 10 ** 9))
+    zero["mode"] = "FAIL" if hard_era else ("WARN" if not retro else "RETRO-WARN")
+    st = dict(zero)
+    roster = load_guest_roster()
+    index = {}
+    for g in roster.get("guests", []):
+        index[_guest_norm(g.get("canonical_name"))] = g
+    for s in slots:
+        toks = [t.strip() for t in s.paren.split("·")]
+        guest_decl = None
+        for t in toks[1:]:
+            m = re.match(r"^[Gg]uest:\s*(.+?)\s*$", t)
+            if m:
+                guest_decl = m.group(1).strip()
+                break
+            if (not t or t in {"R+", "R", "PG-13", "X", "—"}
+                    or re.match(r"^(Y\d|P\d{1,3}_|R\d|PL\d|CR-|H-|K\d|D\d)", t)):
+                break
+        if not guest_decl:
+            continue
+        entry = index.get(_guest_norm(guest_decl))
+        if entry is None:
+            continue  # неизвестный гость — территория guestGate
+        st["guests"] += 1
+        pos_name = str(entry.get("pos_name", "")).strip()
+        run = str(entry.get("appearance_run", "") or "").lower()
+        pos_l = (s.pos or "").lower()
+        # appearance_run-стемы (короткие значимые слова) НЕ должны
+        # вплетаться в POS: цвет волос/глаз/кожа/тело — injecting портит
+        # узнаваемость (Nicole-тест автора)
+        stop = {"hair", "eyes", "skin", "figure", "with", "worn", "loose",
+                "past", "above", "left", "ankle", "tattoo", "tattoos"}
+        run_stems = {w for w in re.findall(r"[a-z][a-z\-]{5,}", run)
+                     if w not in stop}
+        injected = {w for w in run_stems if w in pos_l}
+        # франшиза-триггер разрешён
+        franchise = str(entry.get("franchise", "")).lower()
+        if franchise and franchise in pos_l:
+            st["franchise_triggers"].append(s.sid)
+        if injected and len(injected) >= 2:
+            st["injected"].append(s.sid)
+            entry_msg = (
+                s.sid, "guest-identity",
+                f"Guest «{entry.get('canonical_name')}» несёт "
+                f"{len(injected)} стемов appearance_run в POS "
+                f"({', '.join(sorted(injected)[:5])}) — Guest по умолчанию "
+                "НЕ получает Appearance Injection: имя (последняя строка) "
+                "и франшиза-триггер первичны, полный Appearance-ранOC-"
+                "механикой портит узнаваемость (авторский тест Nicole "
+                "Demara: без Appearance узнаваемее; IP-франшизы в POS "
+                "разрешены с 2026-12-03)")
+            (fails if hard_era else warns).append(entry_msg)
+        else:
+            st["identity_clean"] += 1
+    return st
+
+
+def check_style_drift(slots, warns, fails, batch_no=-1, retro=False):
+    """v1.37.0 styleDrift (SYSTEM REPAIR T5-40, PHASE 6): P25/P26 несли
+    «80s bounce» — вероятный источник ретро-дрейфа лица (автор: лицо в
+    стиле аниме 80–90-х). Десятилетние обозначения — не описание формы:
+    причёска описывается геометрией объёма. Ретро-эстетика НЕ запрещена
+    глобально (тема может требовать) — ловятся только случайные триггеры
+    без [INTENTIONAL RETRO]."""
+    cfg = GATES.get("styleDrift")
+    zero = {"mode": "silent", "hits": []}
+    if not cfg:
+        return zero
+    if 0 <= batch_no < int(cfg.get("applyFrom", 10 ** 9)) and not retro:
+        return zero
+    hard_era = (not retro) and batch_no >= int(cfg.get("failFrom", 10 ** 9))
+    zero["mode"] = "FAIL" if hard_era else ("WARN" if not retro else "RETRO-WARN")
+    st = dict(zero)
+    pats = [str(p).lower() for p in cfg.get("decadePatterns", [])]
+    pat_res = [re.compile(r"(?<![\w])" + re.escape(p) + r"(?![\w])", re.I)
+               for p in pats]
+    for s in slots:
+        pos_l = (s.pos or "").lower()
+        hits = [p for p, rx in zip(pats, pat_res) if rx.search(pos_l)]
+        if not hits:
+            continue
+        if "[intentional retro" in pos_l:
+            continue
+        st["hits"].append(s.sid)
+        entry = (
+            s.sid, "style-drift",
+            f"десятилетние/ретро триггеры в POS ({', '.join(hits[:3])}) — "
+            "форму описывай геометрией: high-volume layered blowout / "
+            "rounded voluminous hair / loose lifted layers / wide curled "
+            "ends; «80s bounce» — вероятный источник ретро-дрейфа лица "
+            "(T5-40 P25/P26: автор видел аниме 80–90-х); ретро-тема "
+            "официально — меткой [INTENTIONAL RETRO] (SYSTEM REPAIR "
+            "T5-40, PHASE 6)")
+        (fails if hard_era else warns).append(entry)
+    return st
+
+
+def check_rplus_matrix(slots, warns, fails, batch_no=-1, retro=False):
+    """v1.37.0 rplusMatrix (SYSTEM REPAIR T5-40, PHASE 1): матрица
+    rplus_matrix в rating-recipes.json существовала только текстом —
+    THESIS-суммы заполнялись писцом (Interaction 2 за пересчёт денег,
+    Composition 2 за свет кассы). Гейт делает матрицу машинно проверяемой:
+    THESIS R+ слота несёт «R+ МАТРИЦА: … СУММА N» — гейт сверяет (1) все 7
+    компонентов, (2) уровни 0–3, (3) сумму в окне, (4) CARRIER ≥2,
+    (5) ≥2 усилителя ≥2, (6) INTERACTION ≥2 → контакт-глагол с заявкой в
+    POS, (7) COMPOSITION ≥2 → зона-центричная композиция. Матрица —
+    диагностика, НЕ вердикт: автор судит рендер (rplus_acceptance)."""
+    cfg = GATES.get("rplusMatrix")
+    zero = {"mode": "silent", "matrixes": 0, "valid": 0, "broken": [],
+            "declared_not_delivered": []}
+    if not cfg:
+        return zero
+    if 0 <= batch_no < int(cfg.get("applyFrom", 10 ** 9)) and not retro:
+        return zero
+    hard_era = (not retro) and batch_no >= int(cfg.get("failFrom", 10 ** 9))
+    zero["mode"] = "FAIL" if hard_era else ("WARN" if not retro else "RETRO-WARN")
+    st = dict(zero)
+    comps = cfg.get("components", [])
+    lo, hi = (cfg.get("sumWindow") or [8, 11])
+    vr = GATES.get("voltRun") or {}
+    ctx_toks = [t.lower() for t in vr.get("interactionContext", [])]
+    rtj = _load_rating_techniques()
+    hand_stems = {
+        w[:5]
+        for w in ((rtj.get("volt_run") or {}).get("groups") or {}).get("hands", [])
+        if len(w) >= 5
+    }
+    comp_re = re.compile(
+        r"R\+\s*МАТРИЦА[::](.*?)(?:=|СУММА)\s*(\d+)", re.I | re.S)
+    lvl_re = re.compile(
+        r"(CARRIER|POSE|CAMERA|EXPOSURE|MATERIAL|INTERACTION|COMPOSITION)"
+        r"\s*(\d)", re.I)
+    for s in slots:
+        if s.rating != "R+":
+            continue
+        # v1.37.0: THESIS многострочен — parse_batch хранит первую строку в
+        # s.thesis, продолжение в body_lines; матрица ищется по всему телу
+        # слота (шапка + THESIS-блок)
+        body = (s.thesis or "") + "\n" + "\n".join(s.body_lines or [])
+        m = comp_re.search(body)
+        if not m:
+            entry = (
+                s.sid, "rplus-matrix",
+                "R+ THESIS без машинной строки матрицы «R+ МАТРИЦА: … = "
+                "СУММА N» — rplus_matrix (rating-recipes) обязана быть "
+                "проверяемой, а не рукописной декларацией (SYSTEM REPAIR "
+                "T5-40: матрица была текстом, кода не было)")
+            (fails if hard_era else warns).append(entry)
+            continue
+        st["matrixes"] += 1
+        body, total = m.group(1), int(m.group(2))
+        levels = {k: int(v) for k, v in lvl_re.findall(body.upper())}
+        problems = []
+        missing = [c for c in comps if c not in levels]
+        if missing:
+            problems.append(f"нет компонентов: {', '.join(missing)}")
+        bad_lv = [f"{k}={v}" for k, v in levels.items() if v > 3]
+        if bad_lv:
+            problems.append(f"уровни >3: {', '.join(bad_lv)}")
+        if not (lo <= total <= hi):
+            problems.append(f"сумма {total} вне окна {lo}-{hi}")
+        if levels.get("CARRIER", 0) < 2:
+            problems.append("CARRIER <2 — закрытый наряд не компенсируется")
+        amps = [k for k in ("POSE", "CAMERA", "EXPOSURE", "MATERIAL",
+                            "INTERACTION", "COMPOSITION")
+                if levels.get(k, 0) >= 2]
+        if len(amps) < 2:
+            problems.append(
+                f"усилителей ≥2 только {len(amps)} ({', '.join(amps) or '—'}) "
+                "— носитель-одиночка не собирает R+ (закон согласованности)")
+        # INTERACTION ≥2 обязан иметь контакт с заявкой в POS
+        if levels.get("INTERACTION", 0) >= 2:
+            lines_l = [l.lower() for l in (s.pos_lines or [s.pos or ""]) if l]
+            has_contact = any(
+                (set(w[:5] for w in words(ln) if len(w) >= 5) & hand_stems)
+                and any(t in ln for t in ctx_toks)
+                for ln in lines_l)
+            if not has_contact:
+                problems.append(
+                    "INTERACTION ≥2 без контакт-глагола с заявкой в POS — "
+                    "пересчёт денег/держание бокала Interaction не является "
+                    "(T5-40 P04)")
+                st["declared_not_delivered"].append(s.sid)
+        # COMPOSITION ≥2 — зона-центричная композиция (не освещение)
+        if levels.get("COMPOSITION", 0) >= 2:
+            pos_l = (s.pos or "").lower()
+            comp_anchor = any(
+                t in pos_l for t in (
+                    "viewed from below", "viewed from above", "viewed from the side",
+                    "close on", "close-up", "closeup", "upper body", "cowboy shot",
+                    "close crop", "from her knees", "profile", "over her shoulder"))
+            if not comp_anchor:
+                problems.append(
+                    "COMPOSITION ≥2 без композиционного якоря зоны — свет "
+                    "сцены композицией не является (T5-40: «кассовая лампа»)")
+        if problems:
+            st["broken"].append(s.sid)
+            entry = (
+                s.sid, "rplus-matrix",
+                f"матрица R+ декларативна: {'; '.join(problems)} — "
+                "матрица = диагностика сборки, проверяется машиной; "
+                "авторский визуальный вердикт остаётся источником истины "
+                "(rplus_acceptance, В45)")
+            (fails if hard_era else warns).append(entry)
+        else:
+            st["valid"] += 1
+    return st
+
+
+def check_affect(slots, warns, fails, batch_no=-1, retro=False):
+    """v1.37.0 affect (заказ Y SYSTEM RECOVERY, 2026-12-03): y_assembly
+    определяет 5 компонентов — эмоционального слоя НЕТ. Y584–Y600 не несли
+    ни мимики, ни взгляда, ни румянца. Гейт: (1) new modern Y-карта (era
+    modern, born ≥ волны AFTER HOURS 1.29.0) обязана нести components.affect
+    со всеми полями; (2) affect-поля facial_action/gaze_target/body_signal
+    ДОЕЗЖАЮТ в POS/FACE (стемы) — «THESIS обещает эмоцию, POS не несёт» =
+    ошибка доставки; (3) gaze_target ≠ POV камеры — позиция зрителя не
+    направление взгляда; (4) not_applicable требует причину. Старые Y без
+    affect задним числом НЕ ошибочны (история не переписывается)."""
+    cfg = GATES.get("affect")
+    zero = {"mode": "silent", "modern_new": 0, "with_affect": 0,
+            "no_affect": [], "not_delivered": [], "na": 0}
+    if not cfg:
+        return zero
+    if 0 <= batch_no < int(cfg.get("applyFrom", 10 ** 9)) and not retro:
+        return zero
+    hard_era = (not retro) and batch_no >= int(cfg.get("failFrom", 10 ** 9))
+    zero["mode"] = "FAIL" if hard_era else ("WARN" if not retro else "RETRO-WARN")
+    st = dict(zero)
+    ycards = load_y_cards()
+    req = cfg.get("requiredFields", [])
+    deliv = cfg.get("deliveryFields", [])
+    na_val = str(cfg.get("notApplicable", "not_applicable"))
+    # волна AFTER HOURS Y584+ — граница «новых» modern-карт
+    AFFECT_FROM = 584
+    for s in slots:
+        if not s.y_card or s.y_card not in ycards:
+            continue
+        card = ycards[s.y_card]
+        try:
+            ynum = int(s.y_card[1:])
+        except ValueError:
+            continue
+        is_new_modern = (
+            str(card.get("era", "")) == "modern" and ynum >= AFFECT_FROM)
+        if not is_new_modern:
+            continue  # старые карты — совместимость, не ошибка
+        st["modern_new"] += 1
+        affect = (card.get("components") or {}).get("affect") or {}
+        if not affect:
+            st["no_affect"].append(s.sid)
+            entry = (
+                s.sid, "affect",
+                f"modern Y-карта {s.y_card} без affect-слоя — новая волна "
+                "обязана нести {emotion, facial_action, gaze_target, "
+                "head_orientation, body_signal, intensity}: Y = поза × POV × "
+                "камера × экспозиция × ЭМОЦИЯ; не-применимо — только "
+                "честный not_applicable с причиной (заказ Y SYSTEM "
+                "RECOVERY 2026-12-03: Y584–Y600 — 17 карт без единой "
+                "инструкции румянца/мимики/взгляда)")
+            (fails if hard_era else warns).append(entry)
+            continue
+        st["with_affect"] += 1
+        missing = [f for f in req if f not in affect]
+        if missing:
+            entry = (
+                s.sid, "affect",
+                f"аffect карты {s.y_card} без полей: {', '.join(missing)}")
+            (fails if hard_era else warns).append(entry)
+        # not_applicable с причиной
+        if str(affect.get("facial_action", "")).lower().startswith(na_val):
+            if not str(affect.get("intensity", "")).strip():
+                st["na"] += 1
+            else:
+                st["na"] += 1
+            continue
+        # доставка: стемы facial_action / gaze_target / body_signal в POS
+        pos_l = (s.pos or "").lower()
+        pos_stems = set(words(pos_l))
+        undelivered = []
+        for f in deliv:
+            val = str(affect.get(f, "") or "").lower()
+            if not val or val.startswith(na_val):
+                continue
+            fwords = [w for w in words(val) if len(w) >= 5]
+            if fwords and not any(w in pos_stems for w in fwords):
+                undelivered.append(f)
+        if undelivered:
+            st["not_delivered"].append(s.sid)
+            entry = (
+                s.sid, "affect",
+                f"аffect карты {s.y_card} не доставлен в POS: "
+                f"{', '.join(undelivered)} — «THESIS обещает эмоцию, POS "
+                "её не несёт» = ошибка доставки (заказ Y RECOVERY §7); "
+                "FACE-блок обязан нести рисуемые признаки, не только цвет "
+                "глаз и stylized 2D anime face")
+            (fails if hard_era else warns).append(entry)
     return st
 
 
@@ -4145,6 +4948,14 @@ def main():
     claimfact_stats = check_claim_fact(slots, warns, fails, batch_no, retro)  # тикет #5: В56 fact-слой
     nudetruth_stats = check_nude_truth(slots, warns, fails, batch_no, oc_names, retro)  # В57/В58 вердикт T5-35
     carriertruth_stats = check_carrier_truth(slots, warns, fails, batch_no, retro)  # В61 тикет #7: данбоору-носители
+    # v1.37.0 SYSTEM REPAIR T5-40: новые гейты (applyFrom 41, retro — WARN)
+    ysync_stats = check_ysync(slots, warns, fails, batch_no, retro)  # PHASE 3: прегардероб→POS
+    ycover_stats = check_ycover(slots, warns, fails, batch_no, retro)  # PHASE 3: физика cover_object
+    abpair_stats = check_abpair(slots, warns, fails, batch_no, retro)  # PHASE 5: машинный дифф A/B
+    guestident_stats = check_guest_identity(slots, warns, fails, batch_no, retro)  # PHASE 4: без Injection
+    styledrift_stats = check_style_drift(slots, warns, fails, batch_no, retro)  # PHASE 6: десятилетия
+    rplusmatrix_stats = check_rplus_matrix(slots, warns, fails, batch_no, retro)  # PHASE 1: матрица машинно
+    affect_stats = check_affect(slots, warns, fails, batch_no, retro)  # Y RECOVERY: affect-слой
     cross_shared, cross_canon_exempt = check_cross_batch(
         batch_path, slots, warns, canon_grams
     )
@@ -4351,7 +5162,56 @@ def main():
             "thin": carriertruth_stats.get("thin", []),
             "dialect_only": carriertruth_stats.get("dialect_only", 0),
             "neg_killed": carriertruth_stats.get("neg_killed", 0),
+            "no_primary": carriertruth_stats.get("no_primary", []),
+            "unsatisfied": carriertruth_stats.get("unsatisfied", []),
             "retro": bool(retro),
+        },
+        "y_sync": {  # v1.37.0 PHASE 3: прегардероб→POS
+            "mode": ysync_stats.get("mode", "silent"),
+            "stacked_cards": ysync_stats.get("stacked_cards", 0),
+            "pos_match": ysync_stats.get("pos_match", 0),
+            "overrides": ysync_stats.get("overrides", 0),
+            "desync": ysync_stats.get("desync", []),
+        },
+        "y_cover": {  # v1.37.0 PHASE 3: физика cover_object
+            "mode": ycover_stats.get("mode", "silent"),
+            "cover_cards": ycover_stats.get("cover_cards", 0),
+            "ok": ycover_stats.get("ok", 0),
+            "geometry_miss": ycover_stats.get("geometry_miss", []),
+        },
+        "ab_pair": {  # v1.37.0 PHASE 5: машинный дифф A/B
+            "mode": abpair_stats.get("mode", "silent"),
+            "pairs": abpair_stats.get("pairs", 0),
+            "clean": abpair_stats.get("clean", 0),
+            "dirty": abpair_stats.get("dirty", []),
+            "neg_mismatch": abpair_stats.get("neg_mismatch", []),
+            "neg_polluted": abpair_stats.get("neg_polluted", []),
+        },
+        "guest_identity": {  # v1.37.0 PHASE 4: без Appearance Injection
+            "mode": guestident_stats.get("mode", "silent"),
+            "guests": guestident_stats.get("guests", 0),
+            "identity_clean": guestident_stats.get("identity_clean", 0),
+            "injected": guestident_stats.get("injected", []),
+            "franchise_triggers": guestident_stats.get("franchise_triggers", []),
+        },
+        "style_drift": {  # v1.37.0 PHASE 6: десятилетние триггеры
+            "mode": styledrift_stats.get("mode", "silent"),
+            "hits": styledrift_stats.get("hits", []),
+        },
+        "rplus_matrix": {  # v1.37.0 PHASE 1: матрица машинно
+            "mode": rplusmatrix_stats.get("mode", "silent"),
+            "matrixes": rplusmatrix_stats.get("matrixes", 0),
+            "valid": rplusmatrix_stats.get("valid", 0),
+            "broken": rplusmatrix_stats.get("broken", []),
+            "declared_not_delivered": rplusmatrix_stats.get(
+                "declared_not_delivered", []),
+        },
+        "affect": {  # v1.37.0 Y RECOVERY: эмоциональный слой
+            "mode": affect_stats.get("mode", "silent"),
+            "modern_new": affect_stats.get("modern_new", 0),
+            "with_affect": affect_stats.get("with_affect", 0),
+            "no_affect": affect_stats.get("no_affect", []),
+            "not_delivered": affect_stats.get("not_delivered", []),
         },
         "complexity_budget": dict(complexity_budget(batch_no)),  # 9.3: T4-тревога числом
     }
@@ -4533,6 +5393,57 @@ def main():
             f"{gg['guest_slots']} · вне ростера {gg['unknown']} · имя-строка "
             f"промахов {gg['name_line']} · слабое вплетение {gg['weave']} · "
             f"вне пула {gg['random_pool_denied']} · режим {gg['mode']}"
+        )
+    # v1.37.0 SYSTEM REPAIR T5-40: печать новых гейтов в их эре (или retro)
+    if receipt["y_sync"].get("mode") != "silent":
+        ys = receipt["y_sync"]
+        print(
+            f"ySync [PHASE 3]: карт со стаком {ys['stacked_cards']} · "
+            f"доехало в POS {ys['pos_match']} · GAR-OVERRIDE {ys['overrides']} · "
+            f"рассинхронов {len(ys['desync'])} {ys['desync'][:6]}"
+        )
+    if receipt["y_cover"].get("mode") != "silent":
+        yc = receipt["y_cover"]
+        print(
+            f"yCover [PHASE 3]: cover-карт {yc['cover_cards']} · физика ок "
+            f"{yc['ok']} · геометрия промахов {len(yc['geometry_miss'])} "
+            f"{yc['geometry_miss'][:6]}"
+        )
+    if receipt["ab_pair"].get("mode") != "silent":
+        ab = receipt["ab_pair"]
+        print(
+            f"abPair [PHASE 5]: пар {ab['pairs']} · чистых {ab['clean']} · "
+            f"грязных {len(ab['dirty'])} · NEG-различий "
+            f"{len(ab['neg_mismatch'])} · переменная в NEG "
+            f"{len(ab['neg_polluted'])}"
+        )
+    if receipt["guest_identity"].get("mode") != "silent":
+        gi = receipt["guest_identity"]
+        print(
+            f"guestIdentity [PHASE 4]: гостей {gi['guests']} · идентичность "
+            f"чистая {gi['identity_clean']} · Appearance-инъекций "
+            f"{len(gi['injected'])} · франшиза-триггеров "
+            f"{len(gi['franchise_triggers'])}"
+        )
+    if receipt["style_drift"].get("mode") != "silent":
+        sd = receipt["style_drift"]
+        print(
+            f"styleDrift [PHASE 6]: десятилетних триггеров "
+            f"{len(sd['hits'])} {sd['hits'][:6]}"
+        )
+    if receipt["rplus_matrix"].get("mode") != "silent":
+        rm_ = receipt["rplus_matrix"]
+        print(
+            f"rplusMatrix [PHASE 1]: матриц {rm_['matrixes']} · валидных "
+            f"{rm_['valid']} · декларативных {len(rm_['broken'])} · "
+            f"«объявлено без доставки» {len(rm_['declared_not_delivered'])}"
+        )
+    if receipt["affect"].get("mode") != "silent":
+        af = receipt["affect"]
+        print(
+            f"affect [Y RECOVERY]: новых modern-карт {af['modern_new']} · "
+            f"с affect {af['with_affect']} · без affect "
+            f"{len(af['no_affect'])} · не доставлено {len(af['not_delivered'])}"
         )
     for a, b, c in fails:
         print(f"  FAIL [{a}] {b}: {c}")

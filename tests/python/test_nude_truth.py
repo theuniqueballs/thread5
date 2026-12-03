@@ -55,7 +55,7 @@ class TestNudeTruthGate(unittest.TestCase):
         return stats, warns, fails
 
     def test_spec_pin(self):
-        self.assertEqual(gates.GATES.get("version"), "1.36.0")  # 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)  # 1.30.0 — directNude += covered nipples… (тикет #7); 1.29.0 — nudeTruth born
+        self.assertEqual(gates.GATES.get("version"), "1.37.0")  # 1.36.0 — SYSTEM REPAIR T5-40 (роли carrierTruth + ySync/yCover/abPair/guestIdentity/styleDrift/rplusMatrix/affect); 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)  # 1.30.0 — directNude += covered nipples… (тикет #7); 1.29.0 — nudeTruth born
         self.assertEqual(self.cfg["applyFrom"], 37)
         self.assertEqual(self.cfg["failFrom"], 37)
 
@@ -99,14 +99,23 @@ class TestNudeTruthGate(unittest.TestCase):
 
     def test_covered_nipples_canon_passes(self):
         """1.30.0 (тикет #7): канон R+ №1 автора — bare breasts + covered
-        nipples (P01-паттерн «голая под лентами») — прямой ню-токен."""
-        self.assertIn("covered nipples", self.cfg["directNude"])
-        self.assertIn("clothed nipples", self.cfg["directNude"])
+        nipples (P01-паттерн «голая под лентами»).
+
+        v1.37.0 (SYSTEM REPAIR T5-40, автор: «Текущая проверка принимает
+        covered nipples как прямое подтверждение ню-состояния — этого
+        недостаточно»): covered/clothed nipples разведены из directNude в
+        ОТДЕЛЬНЫЙ канал covered — слово засчитывается только с физической
+        конструкцией прикрытия (coverConstruction carrierTruth). Канон
+        П01-класса НЕ ломается: лента/кулачок/холд = конструкция, слот
+        проходит; word-only «covered nipples» без объекта — не проходит."""
+        self.assertNotIn("covered nipples", self.cfg["directNude"])
+        self.assertNotIn("clothed nipples", self.cfg["directNude"])
         self.assertIn("pasties", self.cfg["directNude"])
         s = _slot(5, "1girl, solo, silk ribbon crossing bare breasts in a "
                      "bow, covered nipples, the knot held between her lips")
         stats, warns, fails = self.run_gate([s])
         self.assertEqual(stats["no_nude_state"], [])
+        self.assertGreaterEqual(stats["channels"].get("covered", 0), 1)
 
     def test_wet_sheer_tokens_whole(self):
         """1.30.0: wetSheerSkin вычищен от фраз-фрагментов — целые

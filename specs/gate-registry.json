@@ -1,7 +1,7 @@
 {
  "id": "gate-registry",
  "name": "Реестр гейтов: секция gates.json → реализация в gates.py → поле квитанции",
- "version": "1.13.0",
+ "version": "1.14.0",
  "born": "2026-11-21",
  "born_from": "Двойной аудит 2026-11-20 (внешний P0-05 «нет реестра gate → code → test»; живой прецедент: paletteSkin был объявлен в gates.json v1.16.0, но отсутствовал в обязательном списке валидатора — объявленный гейт ≠ работающий гейт). Реестр замыкает цепочку: валидатор сверяет каждую секцию gates.json с реализацией в tools/gates.py и полем в квитанции; test — прямой юнит-тест (null = долги перечислены явно, не спрятаны); end-to-end страховка всего конвейера — tests/python/test_gate_registry.py (золотой прогон T5-27 PASS 0F/2W + тамперы: изъятая hard-флора → FAIL, изъятое вплетение → FAIL). · 1.1.0 (2026-11-22, вердикт T5-29): пять секций урока В39–В43 (voltCore/raceCast v2.0/exquisiteMain/expHypothesis/ratingTruth) + закрыта дыра 1.17.0 (yStack жил в gates.json без строки реестра) · 1.2.0 (2026-11-27, вердикт T5-34): секция В51 ratingMass (R+-масса мейнов ≥ 14, PG-13 = 0, FAIL с T5-35) — 34 секции · 1.10.0 (2026-11-28, тикеты #8/#9): секция В62 specialCharter (устав SO-дорожки: жанр из словаря T5 + вербатим заказа, SO-22+) — 42 секции · 1.11.0 (2026-11-29, тикет #10): label — человеческое название у каждой секции (автор читает реестр/квитанции без шпаргалки: «carrierTruth данбоору-носители»); машинные поля не тронуты",
  "rules": {
@@ -510,6 +510,83 @@
    "test": "tests/python/test_guest_gate.py",
    "owner": "MERCURY",
    "note": "GUEST SYSTEM (заказ AFTER HOURS 2026-12-03, applyFrom 40): Guest — отдельный тип происхождения мейн-слота; гость в specs/guest-roster.json, имя — последняя строка POS, Appearance-ран ранними токенами, мужские запрещены, случайный пул — только подтверждённые взрослые; Guest≠OC; Guest Roster ≠ SO-ростер (special-roster) — разные системы"
+  },
+  {
+   "section": "ySync",
+   "label": "прегардероб-стак-до-POS",
+   "impl": [
+    "check_ysync"
+   ],
+   "receiptField": "y_sync",
+   "test": "tests/python/test_system_repair_t540.py",
+   "owner": "EARTH",
+   "note": "SYSTEM REPAIR T5-40 PHASE 3 (applyFrom 41): выбранный прегардероб-стак доезжает до POS (≥40% стемов вещи стака) либо слот несёт явный GAR-OVERRIDE с причиной в THESIS; скрытая подмена стака = FAIL. Т5-40: квитанция «y_stack 16/16» при 15 рассинхронах (Y584 veil→blazer и т.д.)"
+  },
+  {
+   "section": "yCover",
+   "label": "физика-cover-object",
+   "impl": [
+    "check_ycover"
+   ],
+   "receiptField": "y_cover",
+   "test": "tests/python/test_system_repair_t540.py",
+   "owner": "EARTH",
+   "note": "SYSTEM REPAIR T5-40 PHASE 3 (applyFrom 41): cover_object карты достигает зоны (объект на талии грудь не прикрывает без связки «поднят к груди»); Y585-класс геометрических промахов"
+  },
+  {
+   "section": "abPair",
+   "label": "машинный-дифф-AB",
+   "impl": [
+    "check_abpair"
+   ],
+   "receiptField": "ab_pair",
+   "test": "tests/python/test_system_repair_t540.py",
+   "owner": "EARTH",
+   "note": "SYSTEM REPAIR T5-40 PHASE 5 (applyFrom 41): железное A/B — POS различается только переменной, NEG веток идентичен, тестируемый тег не в NEG; H-23/H-25/H-29-класс загрязнений T5-40"
+  },
+  {
+   "section": "guestIdentity",
+   "label": "guest-без-Injection",
+   "impl": [
+    "check_guest_identity"
+   ],
+   "receiptField": "guest_identity",
+   "test": "tests/python/test_system_repair_t540.py",
+   "owner": "MERCURY",
+   "note": "SYSTEM REPAIR T5-40 PHASE 4 (applyFrom 41): Guest по умолчанию НЕ получает Appearance Injection (Nicole-тест: с полным Appearance менее узнаваема); имя+франшиза-триггер первичны; IP-названия в POS Guest разрешены (глобальный бан отменён автором 2026-12-03)"
+  },
+  {
+   "section": "styleDrift",
+   "label": "десятилетние-триггеры",
+   "impl": [
+    "check_style_drift"
+   ],
+   "receiptField": "style_drift",
+   "test": "tests/python/test_system_repair_t540.py",
+   "owner": "VENUS",
+   "note": "SYSTEM REPAIR T5-40 PHASE 6 (applyFrom 41): decade/retro-дескрипторы в POS → геометрия формы (80s bounce → high-volume layered blowout); [INTENTIONAL RETRO] освобождает ретро-темы; границы слов (gold anime ≠ old anime)"
+  },
+  {
+   "section": "rplusMatrix",
+   "label": "матрица-машинно",
+   "impl": [
+    "check_rplus_matrix"
+   ],
+   "receiptField": "rplus_matrix",
+   "test": "tests/python/test_system_repair_t540.py",
+   "owner": "MERCURY",
+   "note": "SYSTEM REPAIR T5-40 PHASE 1 (applyFrom 41): rplus_matrix rating-recipes перестала быть текстом — THESIS-суммы проверяются машиной (7 компонентов, уровни 0-3, сумма 8-11, CARRIER≥2, ≥2 усилителя, INTERACTION≥2 = контакт с заявкой, COMPOSITION≥2 = зона-якорь); авторский визуальный вердикт остаётся источником истины"
+  },
+  {
+   "section": "affect",
+   "label": "эмоциональный-слой-Y",
+   "impl": [
+    "check_affect"
+   ],
+   "receiptField": "affect",
+   "test": "tests/python/test_system_repair_t540.py",
+   "owner": "VENUS",
+   "note": "заказ Y SYSTEM RECOVERY 2026-12-03 (applyFrom 41): новые modern Y-карты несут components.affect (emotion/facial_action/gaze_target/head_orientation/body_signal/intensity); доставка facial_action/gaze_target/body_signal в POS обязательна; старые Y — совместимость, не ошибка"
   }
  ]
 }

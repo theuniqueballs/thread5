@@ -3579,9 +3579,6 @@
     "lifting"
    ],
    "hands": [
-    "palms",
-    "wrist",
-    "wrists",
     "gripping",
     "pressing",
     "pulling",
@@ -3592,14 +3589,10 @@
     "clutching",
     "cupping",
     "kneading",
-    "spreading",
-    "holding",
     "squeezing",
-    "lifting",
-    "wrapped",
     "hooked",
-    "planted",
-    "braced"
+    "catching",
+    "hooking"
    ],
    "hips_ass_skin": [
     "hips",
@@ -3638,7 +3631,7 @@
     "topless"
    ]
   },
-  "groups_note": "группа carriers добавлена 1.9.0 (тикет #7): voltRun считает данбоору-носители частью вольт-рана — второй тег-ран может строиться на носителях заявки"
+  "groups_note": "v1.37.0 (SYSTEM REPAIR T5-40): hands = ГЛАГОЛЫ взаимодействия с одеждой/телом/носителем, бытовые стемы (palms/wrists/holding/planted/braced) исключены — Interaction считается за контакт с заявкой, не за реквизит (рука на гроссбухе ≠ эротика); voltRun-гейт считает hands-стем только в строке с контекстом носителя (gates.json voltRun.interactionContext). breast/hips_ass_skin/carriers без изменений"
  },
  "reforged": "1.8.0 — 2026-11-28, вердикт T5-35: nude_truth-блок (В57 прямой ню-токен · В58 коллизия POS/NEG · В59 гравитационный якорь · В60 лестница носителей); volt_run 1.7.0 (В45) не тронут",
  "nude_truth": {

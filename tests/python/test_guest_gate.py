@@ -146,13 +146,18 @@ class TestGuestGate(unittest.TestCase):
         self.assertTrue(any("дублируется" in w[2] for w in warns))
 
     def test_weave_weak_warns(self):
+        # v1.37.0 (SYSTEM REPAIR T5-40, PHASE 4 — ИНВЕРСИЯ): Appearance-ран
+        # гостя больше НЕ требуется в POS (Nicole-тест автора: с полным
+        # Appearance персонаж менее узнаваем). Позиция «ран гостя не
+        # вплетён» — теперь ДОРОГА ПО УМОЛЧАНИЮ: ни weave-WARN, ни FAIL;
+        # инъекцию ловит guestIdentity (era 41), не guestGate.
         pos = _good_pos()
-        pos[1] = "black hair, red eyes,"  # ран гостя не вплетён
+        pos[1] = "black hair, red eyes,"  # ран гостя не вплетён — легально
         st, fails, warns = self.run_gate(
             [_slot("(VOLT · Guest: Nicole Demara · R+ · Y513 · P40_X)", pos)])
         self.assertEqual(fails, [])
-        self.assertEqual(st["weave"], 1)
-        self.assertTrue(any("вплетён слабо" in w[2] for w in warns))
+        self.assertEqual(st["weave"], 0)
+        self.assertFalse(any("вплетён слабо" in w[2] for w in warns))
 
     def test_unconfirmed_adult_warns_random_pool(self):
         # Живой ростер больше не несёт unconfirmed-гостей (Reze подтверждена

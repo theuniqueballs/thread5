@@ -91,8 +91,8 @@ class GateRegistryLabelsTest(unittest.TestCase):
         cls.reg = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
 
     def test_version_and_rows(self):
-        self.assertEqual(self.reg["version"], "1.13.0")  # 1.11.0 — label секций (тикет #10)
-        self.assertEqual(len(self.reg["gates"]), 45)  # 44 — +guestGate (заказ AFTER HOURS 2026-12-03)
+        self.assertEqual(self.reg["version"], "1.14.0")  # 1.13.0 — SYSTEM REPAIR T5-40: +ySync/yCover/abPair/guestIdentity/styleDrift/rplusMatrix/affect; 1.11.0 — label секций (тикет #10)
+        self.assertEqual(len(self.reg["gates"]), 52)  # 51 — +7 секций SYSTEM REPAIR T5-40 (ySync/yCover/abPair/guestIdentity/styleDrift/rplusMatrix/affect); 45 — +guestGate; 44 — +guestGate (заказ AFTER HOURS 2026-12-03)
 
     def test_every_section_has_label(self):
         for row in self.reg["gates"]:

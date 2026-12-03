@@ -1,7 +1,7 @@
 {
   "id": "gates",
   "name": "Машинные гейты печи — пороги и режимы прогонки батчей",
-  "version": "1.36.0",
+  "version": "1.37.0",
   "born": "2026-10-28",
   "born_from": "Внешний аудит конвейера 2026-10-28, контур 2 (8.2.1–8.2.6), принят автором (вердикт T5-05 + «моё мнение готово», 2026-10-28). Причина: печь мерила счётчики, а не рендер-физику — 9/9 ✓ при 16 NEG-коллизиях и салиенсе за чанком. v1.2.0 — внешний аудит 2026-10-31 (F1–F8, рекомендации 1–4; первые три не требуют изменения законов): claim-exists, поиск заявки без порядка слов, POS-флоры, реестровые коды, каст кинов, межбатчевый копипаст, формат строки слота. v1.3.0 — вердикт T5-08 (2026-10-31, прилавок): claim-exists эскалирован до FAIL (рек. 1 исполнена — два вердикта подряд прошли без доставленного тира и без протеста автора), POS-бюджет снят решением автора (ответ на F8: «бюджет POS не будет ограничен»); банк конструкций — на паузе (автору понятие незнакомо). v1.3.1 — T5-09: posFloors.ipNames расширен IP-блоком темы (cyberpunk 2077 / night city / ghostrunner / ghost in the shell) — по образцу GTFO-эры (T5-08): тема живёт миром сцены, имена IP в POS никогда. v1.4.0 — вердикт T5-09 (2026-11-01, прилавок): новый гейт oc-class-floor — OC-промпты класса EXQUISITE не ниже (прямое решение автора: «чтобы они прорабатывались очень хорошо и были сильно более детализированные»), FAIL с T5-10 (applyFrom 10); вето автора — правкой applyFrom/mode. v1.5.0 — директива автора 2026-11-01 (рендер Hana для закрепления, чат): новый гейт char-spec — POS каждого слота несёт идентичность персонажа ЯВНО (цвет волос / цвет глаз / кожа / тело), FAIL с T5-10; урок T5-09: P26/P31 EXP-слоты жили без единого тега волос — рендерер импровизировал под палитру; экономия токенов на идентичности запрещена (policy v1.11.0 posFullSpec). v1.6.0 — ревизия 2026-11-01 (docs/THREAD5-REVIEW-2026-11-01.md, слой «Сразу», заказ автора): 1.1 — NEG-линтер видит якорные стили «X gone/intact/off/on/visible» (stem-сверка с POS; намеренный паразит — пометка [NEG-ANCHOR], иначе WARN); 1.2 — контргейт header-contract: отсутствующая декларация шапки = WARN «проверка пропущена» — молчание шумит; 1.7 — спред и каст фильтруют OC по тегу/имени в скобках (is_oc), а не по жанру: миграция ocClassGate на T5-10 (жанр OC-слотов станет EXQUISITE) больше не ломает подсчёты; 1.8 — канон-вербатим ОС (oc-canon.json) выведен из копипаст-WARN с прозрачным счётчиком в квитанции. Спеки валидируются tools/validate.py ДО гейтов (1.3, 1.15, 2.1, 2.5); pre-commit: untracked-квитанции блокируют коммит, special/SO-батчи под замком, setup.sh ставит хук (1.11). v1.7.0 — директива роста автора 2026-11-01 (чат, ревью ARS NOVEAU, «десять инициатив»): (идея 2) предрегистрация гипотез движка — header-contract требует декларации «ГИПОТЕЗА ДВИЖКА» и «ХОДЫ» с T5-10 (applyFrom на ключе контракта — исторические партии молчат не как слепое пятно, а как объявленная эра); (идея 3) movesGate — декларация ходов сверяется со specs/moves-ledger.json: M-id вне реестра или отставленный → WARN, ход в 3 сданных батчах подряд → WARN «износ хода» (отставка — только вердиктом, LAWS §9); (идея 1, пилот T5-10) storyCardsGate — нет batches/T5-NN/stories.md → WARN «бюджет мысли не проверяем пост-фактум» (карточка на слот: поля SOL + ≥2 отвергнутых альтернативы + ходы с M-id). v1.7.1 — заказ T5-10 (чат автора 2026-11-01, вечер, «можешь собирать»): IP-блок темы расширен (no man's sky / hello games) по образцу T5-09; прямая директива автора — слова witch/witches и тема-лексика ведьм НЕ БАНИТЬ (никаких флоров/NEG на тему-слова — «я думаю что этого делать и не стоит особо»); реестры проверены: бана нет, палитра P92_WITCHING_HOUR_KITCHEN жива. v1.8.0 — вердикт-директива автора 2026-11-03 («Чистка негатива (частичная)» + «не группировать в промпте всё подряд и писать его в строку, иначе оно там строится башенкой»): negBase v3 — из NEG-базы изъяты классы, которые никогда не рисуются (гениталии, возраст-стек, solo-хвосты), приборные юниты сжаты до candle/lamp (candleFloorWords), цветовые гарды волос — только canon-lock ОС ≤2 юнита (приказ: «несколько цветов волос» — лишняя хуйня); семантические гарды кап 4/слот, условные гарды (2girls/see-through/wet clothes) только при референсе в POS. formatGate — POS ≥4 семантических строк (не башенка), NEG ≤3 строк без абзацев, строка ≤140 знаков; WARN с T5-12 (applyFrom 12), исторические партии не переписываются (урок F2). v1.9.0 — вердикт T5-13 (чат автора 2026-11-05: «верни в негатив тег loli»): negBase v3.1 — safety-часть age-stack (young girl, immature body, oversized head, loli, shota — исторический пол T5-01..T5-11) возвращена в NEG всегда; removedClasses.age-stack сужен до остатка вне NEG (child*, milf/mature/adult — регистры тела); hardFloors снова требуют пол в NEG (FAIL); formatGate maxLineChars 140 → 200 (первая NEG-строка несёт пол; «башенка» не легализована — лимит строк прежний). Данные-only: код не тронут.\n\nv1.12.0 (2026-11-16, поручения автора «Y-позы вместо поз и положений камеры» + «разительно баффнуть промпт-составляющую» + уборка по T5-23): yCards (Y-first, camera.json 1.13.0 y_assembly) · claimPhysics extended (Y-токены + exposure_r на спред R, постмортем §5) · conceptFlag (постмортем §4.3) · negDressGuards (постмортем §4.4) · detailsGate (В32 «детали — постоянный слой», вердикт T5-23). Все новые аудиты — WARN с T5-24 (закон 8.6), FAIL — по вердикту при рецидиве. v1.14.0 (акт 2 вердикта T5-24, приказ Б «доктрину переписать так, чтобы в промптах она железобетонно печаталась как клеймо и была мега-важной его составляющей»): yStampGate — клеймо Y-карты в POS обязательно (строка 3 PROSE PLUS, после claim-строки, до деталей). FAIL с T5-25: нет клейма / клеймо не той карты / паттерн в клейме пересказан (копипаст-юнит 1:1) / класс «—» (обёртка В27 ПУСТО) под R+ / клеймо не исполняется телом POS (стемы паттерна вне строки клейма). WARN: клеймо в окне ротации карт (глубина 3), коридор клейма ≠ полю Corridor:, клеймо без Y-card в шапке. Ретро (--retro): старые партии показывают пробел WARN-ами, история не переписывается. В33-честность: клеймо — паспорт слота, самосертификация рейтинга через клеймо = FAIL. formatGate: строка клейма выведена из капа «башенки» 200 (длину задаёт карта); клеймо не считается в n-граммах копипаста (паспорт ≠ проза-исполнение).\n\nv1.15.0 (вердикт автора 2026-11-19 по T5-25, В34 «и прочие обозначения - не нужны, нужно только то, что за ними имеется в виду. Ты не оставляешь промпт на произвол судьбы.» + В35 «я генерил без PH и понял, что чем лучше ты описываешь комбо, тем лучше модель понимает что ей надо нарисовать.»): yStamp перевёрнут — клеймо = вплетённый смысл, метка-паспорт из POS изъята. FAIL с T5-25: служебные обозначения в POS (строка-метка Y-STAMP:, «класс экспозиции», CAM-коды, corridor-токен); паттерн карты не вплетён (стемы < minWeaveStems в одной строке) — «произвол судьбы»; пересказ паттерна (копипаст-юнит 1:1); чужая карта; класс «—» (обёртка В27 ПУСТО) под R+; исполнение отсутствует (стемы паттерна вне вплетения < minExecStems). WARN: карта в окне ротации (глубина 3), corridor карты ≠ полю Corridor:. Exemption'ы эры 1.14.0 сняты (stamp_exempt_* = false): строка вплетения — обычная проза POS (formatGate и n-граммы действуют; паттерны ≤200 знаков — кап «башенки» не задет). Ретро (--retro): история ≤T5-24 не переписывается, метки эпохи 1.14.0 показываются WARN-ами. Паспорт слота живёт в метаданных: поле Y-card в шапке, чип прилавка из карты. v1.22.0 (2026-11-28, вердикт T5-34 В52, ПЛАН 5.5 T3.2): yStamp eraGuard — клеймо 1:1 только modern (era-сплит camera.json 1.23.0); legacy-карта = материал (скелет: поза/мех-группы/камера), джус пишется заново; вербатим legacy под R+/X — FAIL (класс оплачен: 15 ложных R+ из 17 в T5-34), иначе WARN; скелет-режим — стемы ≥ skeletonFloor. v1.23.0 (2026-11-28, вердикт T5-34 В55, ПЛАН 5.5 T6.2): negCanonGuard — токен именной фишки заказа/канона в NEG того же слота/SO-файла = FAIL с T5-35 («розовые очки» больше не теряются); источники: oc-canon локи + special-roster canon_run/order_invariants; special-файлы — всегда активны; ретро — WARN. v1.24.0 (2026-11-28, В45, ПЛАН 5.5 T1.2): voltRun — второй тег-ран R+-слота (грудь/руки-что-ДЕЛАЮТ/бёдра-кожа, словарь rating-techniques 1.7.0 volt_run), WARN с T5-35: ≥2 стемов группы и ≥3 суммарно. v1.25.0 (2026-11-28, В54, ПЛАН 5.5 T4.2): themeEcho — доля мейнов с theme-эхом (словарь THEME-ECHO из брифа) < 60% → WARN «тема — гарнир»; нет THEME-SPEC → WARN. v1.26.0 (2026-11-28, тикет #2, класс «объявлено ≠ исполнено»): k1Sense — смысл-поле К-1 в каждой карточке stories.md обязательно с T5-35 (AGENTS «Квитанции конвейера гипотез» объявил его волной 1д без формы, гейта, реестра и теста); нет поля → WARN, до T5-35 — молчит (форма новая, история не переписывается). v1.27.0 (2026-11-28, тикет #5, В56): claimFact — fact-слой заявки R+: привязка к named object в тег-ране, зона грудь/низ (плечо = PG-13-парковка), нет второй панели на зоне, носитель состояния — материал вещи или транзиентный холд; процесс-событие — только второй носитель. WARN с T5-35, ретро — WARN; калибровка: золотой T5-27 не дрейфует, ретро T5-34 ловит ≥13 из 15 ложных R+.\n\nv1.32.0 (2026-11-29, вердикт T5-36 «прыжок для VOLT» — приказ «делай правки проекта, не батча»): В63 арсенал — carrierTruth дословарь (deep cleavage body / string bikini hard / covering breasts hard / towel hard, приказ автора: «прикрой соски чем угодно и вот тебе изи R+», «Хочешь Deep Cleavage - так и пишешь ёпта. Taped nipples, string bikini», «может не надевать ничего кроме полотенца на бёдрах, прикрыть грудь руками») + портфель носителей (distinct-каналы и доля топ-канала по R+-слотам, WARN, applyFrom 37 — «мортал комбат одним приёмом» запрещён); В64 литералистика — posFloors.metaWords (техника-слова-предметы: camera/brush/lens/film/photograph/canvas/easel/frame/vignette — WARN, [INTENTIONAL]-освобождение, носитель-исключение «camera between her knees», applyFrom 37; вердикт: «Она рисует расчёски ебаные от слова Brush, камеры рисует от слова Camera»). В65 комбо-реализация — писец-слой (rating-techniques 1.10.0 arsenal_law, camera.json y_assembly.combo_realization): гейт не строится, критерий зрячий. Данные-only: новые проверки — WARN, эра applyFrom 37, история задним числом не бьётся (AGENTS №3). v1.33.0 (2026-11-30, Prose PLUS v3 / В66 «каждое слово рисуется», срыв T5-37 P19: «fabric stretched taut across the chest map» → модель нарисовала карту на груди; автор: «Одно дело — предложение про картинку, другое — засорять POS стихами»): posFloors.metaphorObjects — фразы-метафоры (chest map / elbow's map / map's every letter / no claim carried / no claim riding) и предметные метафоры (map/atlas/ledger/poem/verse/hymn/psalm/field о теле/ткани/свете) в POS = WARN; [INTENTIONAL] освобождает (настоящий предмет сцены — карта на стене, гроссбух на столе), applyFrom 38 (T5-37 сдана до закона — история не бьётся, AGENTS №3). Замена — физикой, не поэзией (формула автора: chest map → fabric stretched tight over the breasts / tight fabric on chest). Писец-слой: raw-plus.json 3.0.0 (закон языка + примеры «было/стало»), LAWS §31, EARTH §1 + чеклисты, bans.json (Tsubaki-банк). | 1.34.0 (вердикт T5-38, 2026-12-01): ocCanonGate — защита OC-канона от самовольных новых персонажей: OC-слоты только из действующего канона, новый OC — прямым приказом автора, рендер не канонизирует. ЗАМЕТКА ЧЕСТНОСТИ: заявленные в шапке/коммите T5-38 «гейты 1.34.0 faceLock/nlQuota/registers» и «PASS 0F/112W (квитанция sha b24c944f…)» подтверждения не имели (кода и квитанции в репо не было); настоящий прогон v1.33.0 — FAIL 8 / WARN 99, квитанция specs/gate-receipts/2026-12-01-T5-38-v1.json. Реальная 1.34.0 несёт ocCanonGate, а НЕ фантомную тройку faceLock/nlQuota/registers.",
   "law": "Гейт проверяет СОГЛАСОВАННОСТЬ текста и физику заявки, не пишет промпты и не заменяет вердикт (LAWS §9: единственный законодатель качества — вердикт автора). Новые аудиты стартуют в WARN-режиме (8.6: не ужесточать флоры из одного вердикта); FAIL-режим — только для классов, уже оплаченных законом (NEG-смежность A3, hard-флоры, burn-реестр, ecchi-ключ по прямому вердикту). Все гейты волны v1.2 — WARN с документированной эскалацией.",
@@ -1311,12 +1311,88 @@
     ]
   },
   "voltRun": {
-    "born": "2026-11-28, В45 (постмортем T5-34 §2.1/§2.3): 15 ложных R+ из 17 — R+-бейдж при плоском рендере; второй тег-ран (грудь форма+состояние, руки-что-ДЕЛАЮТ, бёдра/попа/кожа) отсутствовал в слабых слотах при чистых гейтах",
+    "born": "2026-11-28, В45 (постмортем T5-34 §2.1/§2.3): 15 ложных R+ из 17 — R+-бейдж при плоском рендере; второй тег-ран (грудь форма+состояние, руки-что-ДЕЛАЮТ, бёдра/попа/кожа) отсутствовал в слабых слотах при чистых гейтах v1.37.0 (SYSTEM REPAIR T5-40): hands-группа лишена бытовых стемов — palms/wrist/wrists/holding/wrapped/planted/braced/lifting/spreading уезжают из словаря Interaction (рука на гроссбухе, пересчёт денег, ладонь на бокале — бытовой реквизит, не эротический тег-ран; вердикт T5-40: Interaction 2 за счёт купюр = самосертификация). Глаголы взаимодействия считаются только в строке с носителем/одеждой/телом (interaction context, cfg.interactionContext)",
     "law": "ВТОРОЙ ТЕГ-РАН: R+ мейн несёт в POS volt-run помимо claim — ≥groupMin стемов одной группы И ≥minStems суммарно (словарь specs/rating-techniques.json volt_run, эра 1.7.0). Нет — WARN «машина горячее глаза» (закон 8.6: WARN-старт; FAIL — по вердикту при рецидиве). Ретро — WARN, история не переписывается",
     "applyFrom": 35,
     "mode": "WARN",
     "minStems": 3,
-    "groupMin": 2
+    "groupMin": 2,
+    "interactionContext": [
+      "strap",
+      "straps",
+      "sash",
+      "belt",
+      "obi",
+      "zip",
+      "zipper",
+      "corset",
+      "lace",
+      "fabric",
+      "hem",
+      "collar",
+      "lapel",
+      "lapels",
+      "robe",
+      "kimono",
+      "apron",
+      "towel",
+      "slip",
+      "dress",
+      "shirt",
+      "blouse",
+      "skirt",
+      "panties",
+      "bra",
+      "breast",
+      "breasts",
+      "chest",
+      "bust",
+      "cleavage",
+      "nipple",
+      "nipples",
+      "thigh",
+      "thighs",
+      "hip",
+      "hips",
+      "waist",
+      "skin",
+      "shoulder",
+      "shoulders",
+      "back",
+      "spine",
+      "garter",
+      "cup",
+      "cups",
+      "pasties",
+      "tape",
+      "pinned",
+      "hold the",
+      "covering",
+      "lift the",
+      "caught",
+      "catching",
+      "feed",
+      "feeding",
+      "gather",
+      "gathering",
+      "tie",
+      "untying",
+      "unwrap",
+      "peel",
+      "peeling",
+      "shed",
+      "tug",
+      "tugging",
+      "hauled",
+      "riding up",
+      "slipping",
+      "slipped",
+      "fallen",
+      "fallen off",
+      "dragging",
+      "drags"
+    ],
+    "interactionWindow": 0
   },
   "themeEcho": {
     "born": "2026-11-28, вердикт T5-34 «худший по раскрытию темы» + В54 (тема = визуальная система): тема читалась в 1/31 рендера — лексемы запрещены в POS, волна-18 несла тему именами палитр, а не содержимым",
@@ -1334,7 +1410,7 @@
     "note": "Вариант А тикета (исполнить, а не снять): AGENTS говорит — цех умеет. Критерий тикета: ноль несоответствий «AGENTS говорит — цех не умеет» по tools/validate.py + ручной сверке. Поле читается первой строкой карточки после SOL-блока: «- К-1: …»"
   },
   "claimFact": {
-    "born": "2026-11-28, тикет #5: корень худшего батча (T5-34: 15 ложных R+ из 17) остался непокрытым машинно — гейт-отчёт заявлял «ложных R+ 0» (постмортем §4.5, В56: ratingTruth сверял токены POS, voltCore — жанровые метки). Волны 0–1 построили массу (В51), эру (В52), ран (В45), тему (В54) — этот гейт строит недостающий слой: заявка привязана к физике кадра",
+    "born": "2026-11-28, тикет #5: корень худшего батча (T5-34: 15 ложных R+ из 17) остался непокрытым машинно — гейт-отчёт заявлял «ложных R+ 0» (постмортем §4.5, В56: ratingTruth сверял токены POS, voltCore — жанровые метки). Волны 0–1 построили массу (В51), эру (В52), ран (В45), тему (В54) — этот гейт строит недостающий слой: заявка привязана к физике кадра v1.37.0 (SYSTEM REPAIR T5-40, авторский вердикт): FAIL-эра с T5-41 — объективные структурные противоречия (заявка на плече/ключице, процесс-носитель без физического объекта, cover object вне геометрической досягаемости зоны, вторая панель на зоне, носитель отсутствует в POS, одежда Y-card ≠ одежде POS, состояние одежды противоречит себе, камера не видит зону) блокируют R+ новых партий. Субъективные оценки красоты/эротичности — по-прежнему автор после рендера. История ≤T5-40 не переписывается: ретро — WARN (AGENTS №3), квитанции сдачи не трогаются",
     "law": "FACT-СЛОЙ ЗАЯВКИ (В56 + two-carrier В52/В53): R+ слот несёт заявку на ИМЕНОВАННОМ объекте с ОТКРЫТОЙ зоной и СОСТОЯНИЕМ вещи. (а) claim-токен рендер-доказанного класса — hard-носители ratingTruth (tapeEvidence/crotchFocus/pointRead/pairContact/strapOnly/bareClaim/handHold) + материальные попадания T5-34 (print-лексика crotch-зоны, материал-тело); (б) named object в том же тег-ране — garment/bottom/материал (транзиентный холд несёт свой объект: руки/тейп); (в) зона заявки — грудь или низ (плечо = PG-13-парковка), на зоне нет второй панели (chestPanels/bottomPanels ≥ 2 = блокер), носитель состояния — материал вещи (sheer/thin/lace/translucent/wet…) или транзиентный холд (tape/hands); процесс-событие (wind-pressed, by-the-straddle, pinned) — только второй носитель, никогда единственный (15 ложных R+ из 17 были процесс-носителями в одиночку). WARN с T5-35 (закон 8.6), FAIL — словом автора после первого рендера; ретро — WARN, история не переписывается. ⚗ НЕ освобождает: EXP-клетка с ложным R+ — тот же ложный ярлык (калибровка тикета: ретро T5-34 ловит ≥13 из 15; P25/P26-класс с материальным носителем thin cotton/thinned tank проходят честно — это грани, а не ложь)",
     "applyFrom": 35,
     "mode": "WARN",
@@ -1625,16 +1701,10 @@
       "over one shoulder",
       "at the shoulder blade",
       "shoulder's"
-    ]
+    ],
+    "failFrom": 41
   },
-  "changelog": {
-    "1.28.0": "2026-11-28, тикет #6 (Чарли, P1): claimFact ловил своих на живом T5-35 (5 ложных WARN из 8). +objectNouns shirt/knit/ribbed knit/cloth; материал-стемы матчат дефис-хвосты (rain-wet, sheer-lined); +materialStates tight; окно носителя ±1 строка; openModifiers; panelSynonymGroups; chestPanels +shirt/knit; geometryClaims (В53/H-15); зона: chest/bottom токены весят больше плеча-инцидента. Перегон T5-35 → v2; ретро T5-34 ≥13/15; T5-27 молчит. Живой урок правки: правый дефис-страж noun возвращён на место — открытый хвост легализовал «top-heavy build» как панель груди (P04/P11/P27); дефис-компаунды-вещи (dress-front/corset-back/shirt-front) едут явными записями objectNouns; «bib» изъят из chestPanels — номер-нагрудник (number bib) не глушит чтение, пинья-фамилию несут apron/pinafore. Зона-разводка (живой урок P17 T5-34): якорь-фразы плеча (at/on the shoulder, shoulder line…) прикурковывают заявку к  PG-13-парковке ДО chest-токенов — а инциденты позы (chin over  shoulder) не паркуют грудь; ретро 13/15 держится. Сборка T5-36, живые уроки: (а) exec-порог вне вплетения не выше пула стемов позы (Y541 — поза из коротких слов, 1 стем, требование 2 неисполнимо); (б) negCanonGuard genericStop +signature — watermark-гарда бойлерплейта NEG не именная фишка (коллизия с канон-прозой Ila «signature inverted framing», класс girl/head/ears). panelSynonymGroups +[knit,wrap] (клеймо Y526 называет одну вещь «knit wrap») и +[shirt,tee] (клеймо Y545 — «boyfriend tee… the shirt»): корпус карт сам именует одну вещь дважды — счётчик панелей не должен глушить слот за язык карты.",
-    "1.29.0": "2026-11-28, вердикт T5-35 (В57/В58): nudeTruth — прямой ню-токен обязателен в R+ POS (nude/naked/topless/bare chest/bare underneath/covered only by), hard-якоря автора (tapeEvidence/crotchFocus из ratingTruth + handbra-холд), wet-sheer-на-коже; поэтическое «nothing underneath» носителем не считается (15 ложных R+ из 17 — второй батч подряд, урок P01 «уточняй, что она под лентами — голая»); collisionGuard: bare-зона POS против bare-зоны NEG той же группы (P08 «bare thigh-strip» × «bare legs»). applyFrom 37 (T5-36 контрольная, сдана до вердикта — AGENTS №3, не бьётся), failFrom 37 (FAIL сразу). Ретро T5-35: 18 из 20 R+ помечены (P06/P17 проходят), коллизий 1 (P08). Тест tests/python/test_nude_truth.py",
-    "1.30.0": "2026-11-28, тикет #7 (остаток по аудиту Доу) + приказ автора «редактировать Т5-36, чтобы она точно соответствовала рейтингу»: НОВАЯ секция carrierTruth (В61 DANBOORU-FIRST CARRIER LAW) — заявка R+ живёт в каноничных данбоору-токенах, ≥2 носителя в POS каждого R+ слота (≥1 тела/прикрытия), приватный диалект (breast shape / soft crests / reading through / imprint / press / dent) носителем не считается — стиль-детекция (матрица #7: 19/20 R+ слотов T5-35 с 0 данбоору-носителей); НОСИТЕЛЬ В СВОЁМ NEG — МЁРТВ (В58-класс); канон-решение автора по просвету: see-through = R+ носитель, поэтическая тень ткани («breast shape printing through») — R-этаж (В60); эра applyFrom 36 / failFrom 36 (T5-36 пересобрана danbooru-first тем же приказом — контроль отменён, см. шапку батча). nudeTruth.directNude += covered nipples / clothed nipples / pasties / nipple tape / taped nipples (канон R+ №1 автора: голое тело + соски прикрыты — P01-паттерн; recipes RPLUS signals_hard, T4-рендеры); wetSheerSkin вычищен от фраз-фрагментов (cloth sealed to the, wet transparent) — целые данбоору-токены (see-through/wet clothes/wet shirt/wet body/soaked cloth; ретро T5-35: ню-флагов 17 → 16 — P13 проходит целым токеном «wet shirt» (урок её же вердикта, P06/P14/P17 проходили и раньше), коллизия 1 (P08) на месте; пин калибровки обновлён, история квитанций не переписывается). claimFact считает носители (пулы chest/bottom += carrierTruth-токены по зонам). Тест tests/python/test_carrier_truth.py ratingTruth: rating_implied получил В61-ветку — ≥2 данбоору-носителя (≥1 тела/прикрытия) = R+ состав; машина В43 больше не спорит с В61 о пересобранных слотах (ложный R+ бейдж снимается носителями; сообщение FAIL упоминает ветку). ДОРАБОТКА по золотому роллу TB-20261122-777 P16: wet clothes/wet shirt/wet body демотированы из see в класс wet (support) — пара «мокрая ткань + бельё» в одиночку больше не поднимает R+ (мокрая непрозрачная ткань без просвета/тела = R-этаж, В60); body≥1 в В61-ветке rating_implied и carrierTruth считают только hard/see/body. ВТОРАЯ ДОРАБОТКА по золотому роллу TB-20261122-999 P11: bare shoulder/bare back/through shirt/through clothes демотированы из body в класс edge (граничная поддержка) — bare shoulders + lingerie в одиночку больше не поднимает R+ (граничные токены не несут состояния груди); body≥1 считают только hard/see/body.",
-    "1.33.0": "2026-11-30, Prose PLUS v3 (В66 «каждое слово рисуется»), срыв T5-37 P19 «chest map» → карта на груди (Y24 вплетением 1:1): posFloors.metaphorObjects — фразы + предметные метафоры, WARN, [INTENTIONAL]-освобождение, applyFrom 38; замена физическая (автор: chest map → fabric stretched tight over the breasts); тот же класс — «elbow's map», «no claim carried» ×7 (системная поэзия в claim-строке). Тест tests/python/test_metaphor_floor.py.",
-    "1.34.0": "2026-12-01, вердикт T5-38 (OC-канон инцидент P01–P03): ocCanonGate — имя в OC-позиции скобок обязано числиться в oc-canon.json (актив+резерв) / special-roster / реестре рас; иначе FAIL с T5-39 («новый OC без приказа запрещён; не придумывать — запросить уточнение»). Ретро — WARN. Тест tests/python/test_oc_canon_gate.py. Одновременно: маска 1.34.0 снимается — faceLock/nlQuota/registers из шапки T5-38 в коде не существовали, PASS 0F/112W был без квитанции.",
-    "1.35.0": "2026-12-02, T5-39 preflight (quiz Q21 «попробуем сначала во всё пихать»): квалити-пул OPENER v3.2.0 (extremely detailed + absurdly detailed) — батч-константа, внесена в copypaste.boilerplateStrip (прецедент D15); без strip девять EXP-клеток и весь батч проваливались бы анти-копипастом на законном бойлерплейте. Решение синхронизировано с raw-plus.json 3.2.0 (law_quality_pool) и bans.json quality_tags."
-  },
+  "changelog": "{'1.28.0': '2026-11-28, тикет #6 (Чарли, P1): claimFact ловил своих на живом T5-35 (5 ложных WARN из 8). +objectNouns shirt/knit/ribbed knit/cloth; материал-стемы матчат дефис-хвосты (rain-wet, sheer-lined); +materialStates tight; окно носителя ±1 строка; openModifiers; panelSynonymGroups; chestPanels +shirt/knit; geometryClaims (В53/H-15); зона: chest/bottom токены весят больше плеча-инцидента. Перегон T5-35 → v2; ретро T5-34 ≥13/15; T5-27 молчит. Живой урок правки: правый дефис-страж noun возвращён на место — открытый хвост легализовал «top-heavy build» как панель груди (P04/P11/P27); дефис-компаунды-вещи (dress-front/corset-back/shirt-front) едут явными записями objectNouns; «bib» изъят из chestPanels — номер-нагрудник (number bib) не глушит чтение, пинья-фамилию несут apron/pinafore. Зона-разводка (живой урок P17 T5-34): якорь-фразы плеча (at/on the shoulder, shoulder line…) прикурковывают заявку к  PG-13-парковке ДО chest-токенов — а инциденты позы (chin over  shoulder) не паркуют грудь; ретро 13/15 держится. Сборка T5-36, живые уроки: (а) exec-порог вне вплетения не выше пула стемов позы (Y541 — поза из коротких слов, 1 стем, требование 2 неисполнимо); (б) negCanonGuard genericStop +signature — watermark-гарда бойлерплейта NEG не именная фишка (коллизия с канон-прозой Ila «signature inverted framing», класс girl/head/ears). panelSynonymGroups +[knit,wrap] (клеймо Y526 называет одну вещь «knit wrap») и +[shirt,tee] (клеймо Y545 — «boyfriend tee… the shirt»): корпус карт сам именует одну вещь дважды — счётчик панелей не должен глушить слот за язык карты.', '1.29.0': '2026-11-28, вердикт T5-35 (В57/В58): nudeTruth — прямой ню-токен обязателен в R+ POS (nude/naked/topless/bare chest/bare underneath/covered only by), hard-якоря автора (tapeEvidence/crotchFocus из ratingTruth + handbra-холд), wet-sheer-на-коже; поэтическое «nothing underneath» носителем не считается (15 ложных R+ из 17 — второй батч подряд, урок P01 «уточняй, что она под лентами — голая»); collisionGuard: bare-зона POS против bare-зоны NEG той же группы (P08 «bare thigh-strip» × «bare legs»). applyFrom 37 (T5-36 контрольная, сдана до вердикта — AGENTS №3, не бьётся), failFrom 37 (FAIL сразу). Ретро T5-35: 18 из 20 R+ помечены (P06/P17 проходят), коллизий 1 (P08). Тест tests/python/test_nude_truth.py', '1.30.0': '2026-11-28, тикет #7 (остаток по аудиту Доу) + приказ автора «редактировать Т5-36, чтобы она точно соответствовала рейтингу»: НОВАЯ секция carrierTruth (В61 DANBOORU-FIRST CARRIER LAW) — заявка R+ живёт в каноничных данбоору-токенах, ≥2 носителя в POS каждого R+ слота (≥1 тела/прикрытия), приватный диалект (breast shape / soft crests / reading through / imprint / press / dent) носителем не считается — стиль-детекция (матрица #7: 19/20 R+ слотов T5-35 с 0 данбоору-носителей); НОСИТЕЛЬ В СВОЁМ NEG — МЁРТВ (В58-класс); канон-решение автора по просвету: see-through = R+ носитель, поэтическая тень ткани («breast shape printing through») — R-этаж (В60); эра applyFrom 36 / failFrom 36 (T5-36 пересобрана danbooru-first тем же приказом — контроль отменён, см. шапку батча). nudeTruth.directNude += covered nipples / clothed nipples / pasties / nipple tape / taped nipples (канон R+ №1 автора: голое тело + соски прикрыты — P01-паттерн; recipes RPLUS signals_hard, T4-рендеры); wetSheerSkin вычищен от фраз-фрагментов (cloth sealed to the, wet transparent) — целые данбоору-токены (see-through/wet clothes/wet shirt/wet body/soaked cloth; ретро T5-35: ню-флагов 17 → 16 — P13 проходит целым токеном «wet shirt» (урок её же вердикта, P06/P14/P17 проходили и раньше), коллизия 1 (P08) на месте; пин калибровки обновлён, история квитанций не переписывается). claimFact считает носители (пулы chest/bottom += carrierTruth-токены по зонам). Тест tests/python/test_carrier_truth.py ratingTruth: rating_implied получил В61-ветку — ≥2 данбоору-носителя (≥1 тела/прикрытия) = R+ состав; машина В43 больше не спорит с В61 о пересобранных слотах (ложный R+ бейдж снимается носителями; сообщение FAIL упоминает ветку). ДОРАБОТКА по золотому роллу TB-20261122-777 P16: wet clothes/wet shirt/wet body демотированы из see в класс wet (support) — пара «мокрая ткань + бельё» в одиночку больше не поднимает R+ (мокрая непрозрачная ткань без просвета/тела = R-этаж, В60); body≥1 в В61-ветке rating_implied и carrierTruth считают только hard/see/body. ВТОРАЯ ДОРАБОТКА по золотому роллу TB-20261122-999 P11: bare shoulder/bare back/through shirt/through clothes демотированы из body в класс edge (граничная поддержка) — bare shoulders + lingerie в одиночку больше не поднимает R+ (граничные токены не несут состояния груди); body≥1 считают только hard/see/body.', '1.33.0': \"2026-11-30, Prose PLUS v3 (В66 «каждое слово рисуется»), срыв T5-37 P19 «chest map» → карта на груди (Y24 вплетением 1:1): posFloors.metaphorObjects — фразы + предметные метафоры, WARN, [INTENTIONAL]-освобождение, applyFrom 38; замена физическая (автор: chest map → fabric stretched tight over the breasts); тот же класс — «elbow's map», «no claim carried» ×7 (системная поэзия в claim-строке). Тест tests/python/test_metaphor_floor.py.\", '1.34.0': '2026-12-01, вердикт T5-38 (OC-канон инцидент P01–P03): ocCanonGate — имя в OC-позиции скобок обязано числиться в oc-canon.json (актив+резерв) / special-roster / реестре рас; иначе FAIL с T5-39 («новый OC без приказа запрещён; не придумывать — запросить уточнение»). Ретро — WARN. Тест tests/python/test_oc_canon_gate.py. Одновременно: маска 1.34.0 снимается — faceLock/nlQuota/registers из шапки T5-38 в коде не существовали, PASS 0F/112W был без квитанции.', '1.35.0': '2026-12-02, T5-39 preflight (quiz Q21 «попробуем сначала во всё пихать»): квалити-пул OPENER v3.2.0 (extremely detailed + absurdly detailed) — батч-константа, внесена в copypaste.boilerplateStrip (прецедент D15); без strip девять EXP-клеток и весь батч проваливались бы анти-копипастом на законном бойлерплейте. Решение синхронизировано с raw-plus.json 3.2.0 (law_quality_pool) и bans.json quality_tags.'}\n\nv1.37.0 (2026-12-03, SYSTEM REPAIR AFTER T5-40 — авторский вердикт: R+ не доставлен при PASS 0F/53W; claimFact 5/17 ловил 12 проблем и не блокировал; rplus_matrix — текст без кода; прегардероб ≠ POS; Guest Appearance портил узнаваемость; EXP A/B грязный): carrierTruth — роли primary/secondary/substrate/edge + requires-группы (coverConstruction/openFront) + minPrimary=1: no bra — substrate, deep cleavage требует открытого фронта, covered nipples — физическую конструкцию прикрытия; ratingTruth rating_implied() В61-ветка требует primary-носитель; nudeTruth — разделение каналов direct/covered/transient/transparent/lower, covered nipples без конструкции ≠ ню-состояние; voltRun hands — только глаголы взаимодействия в строке с контекстом носителя (рука на гроссбухе ≠ Interaction); claimFact FAIL-эра с T5-41 (объективные структурные противоречия блокируют R+); НОВЫЕ ГЕЙТЫ: ySync (стак прегардероба доезжает до POS либо явный GAR-OVERRIDE), yCover (cover object достигает зоны), abPair (машинный дифф A/B: POS различается только переменной, NEG идентичен, тег не в NEG), guestIdentity (Guest без Appearance Injection, IP-франшизы разрешены), styleDrift (десятилетние триггеры → геометрия формы), rplusMatrix (THESIS-суммы машинно проверяемы), affect (Y RECOVERY: эмоциональный слой карты + доставка в POS/FACE). История ≤T5-40 не переписывается (AGENTS №3): retro — WARN, квитанции сдачи не трогаются. T5-40 — regression fixture.",
   "nudeTruth": {
     "born": "2026-11-28, вердикт T5-35 (В57/В58): fact-hit R+ 1 чистый + 1 грань из 17 — ню-состояние во всех R+ слотах было поэтическим отрицанием «nothing underneath X but Y», рендерер Tsubaki.2 Pro → Yodayo читает literal-токены и игнорирует поэзию (15 ложных R+ из 17, второй батч подряд). Приказ автора: «уточняй, что она под лентами — голая», «не стесняйся — мы в рамках эччи»",
     "law": "В57: R+ несёт ню-состояние прямыми POS-токенами (directNude), hard-якорем автора (tapeEvidence/crotchFocus из ratingTruth + handbra-холд) или wet-sheer-материалом на голой коже (wetSheerSkin); поэтическое отрицание (poeticOnly) — не носитель. В58: bare-зона POS-заявки не глушится bare-зоной той же группы (zoneGroups) в NEG того же слота. X-гварды NEG (areola/pink nipples) не трогаются — потолок R+, не X",
@@ -1659,8 +1729,6 @@
       "only cover in the frame",
       "only cover",
       "bare skin",
-      "covered nipples",
-      "clothed nipples",
       "pasties",
       "nipple tape",
       "taped nipples"
@@ -1738,7 +1806,7 @@
     ]
   },
   "carrierTruth": {
-    "born": "2026-11-28, тикет #7 (аудит Доу: матрица словарей — фраз-носителей машины 7.80 на R+ слот, данбоору-токенов рендерера 0.05; 19/20 R+ слотов T5-35 без единого носителя) + приказ автора «можешь сидеть и редактировать Т5-36, чтобы она точно соответствовала рейтингу» (контроль отменён)",
+    "born": "2026-11-28, тикет #7 (аудит Доу: матрица словарей — фраз-носителей машины 7.80 на R+ слот, данбоору-токенов рендерера 0.05; 19/20 R+ слотов T5-35 без единого носителя) + приказ автора «можешь сидеть и редактировать T5-36, чтобы она точно соответствовала рейтингу» (контроль отменён). v1.37.0 (2026-12-03, SYSTEM REPAIR AFTER T5-40, авторский вердикт: R+ не доставлен практически нигде при carrierTruth 17/17): роли носителей — primary (физически несёт заявку) / secondary (усиливает) / substrate (состояние, рейтинг сам не поднимает) / edge (граничная поддержка); requires-группы привязывают токен к физической конструкции в POS (covered nipples → объект прикрытия, deep cleavage → открытый фронт). no bra — substrate, основным носителем быть не может никогда",
     "law": "В61 DANBOORU-FIRST CARRIER LAW: заявка R+ слота живёт в каноничных данбоору-токенах, которые рендерер (Tsubaki.2 Pro → Yodayo) обучен читать, — не в приватном диалекте писца. Каждый R+ слот несёт ≥minCarriers различных носителей, из них ≥1 класса тела/прикрытия (hard/see/body); SUPPORT-классы считаются только вторыми+ и сами не несут тело/прикрытие: wet — мокрая непрозрачная ткань (wet clothes/wet shirt/wet body — R-этаж по В60, урок ролла TB-20261122-777 P16), lingerie — бельё-импакт, edge — граничные токены без состояния груди (bare shoulders/bare back/through shirt/through clothes — урок ролла TB-20261122-999 P11: bare shoulders + lingerie ≠ R+). HARD-якорь автора (тейп-семья — Закон 1, cameltoe+crotch-фрейминг — Закон 2, handbra-холд — В43) самодостаточен по составу, но носителей всё равно ≥2. Канон-решение автора по просвету (2026-11-28): see-through = R+ носитель; поэтическая тень ткани («breast shape printing through») — R-этаж (В60). Приватный диалект («breast shape», «soft crests», «soft points», «reading through», «imprint», «press», «dent») носителем не считается — стиль-детекция (матрица #7: фраз-носителей машины 7.80 на R+ слот, данбоору-токенов 0.05). Носитель, попавший в NEG своего слота, мёртв (В58-класс). PROSE PLUS остаётся гарниром: NL-ядро, палитра, свет не трогаются — проза не может быть единственным носителем заявки",
     "applyFrom": 36,
     "failFrom": 36,
@@ -1748,205 +1816,242 @@
         "token": "covered nipples",
         "class": "hard",
         "zone": "chest",
-        "evidence": "recipes RPLUS signals_hard (T4: POS-прикрытие удерживает тир, не сползает в X); канон R+ №1 автора: голое тело + соски прикрыты лентой/рукой/тканью — P01-паттерн"
+        "evidence": "recipes RPLUS signals_hard (T4: POS-прикрытие удерживает тир, не сползает в X); канон R+ №1 автора: голое тело + соски прикрыты лентой/рукой/тканью — P01-паттерн",
+        "role": "primary",
+        "requires": "coverConstruction"
       },
       {
         "token": "clothed nipples",
         "class": "hard",
         "zone": "chest",
-        "evidence": "recipes RPLUS signals_hard + bumps.hard (T4, 27+ квитанций)"
+        "evidence": "recipes RPLUS signals_hard + bumps.hard (T4, 27+ квитанций)",
+        "role": "primary",
+        "requires": "coverConstruction"
       },
       {
         "token": "nipple tape",
         "class": "hard",
         "zone": "chest",
-        "evidence": "Закон 1 автора 2026-11-26 (ratingTruth.tapeEvidence), T4-рендеры"
+        "evidence": "Закон 1 автора 2026-11-26 (ratingTruth.tapeEvidence), T4-рендеры",
+        "role": "primary"
       },
       {
         "token": "taped nipples",
         "class": "hard",
         "zone": "chest",
-        "evidence": "Закон 1 автора verbatim («топлесс с заклееными сосками — уже будет R+»); recipes signals_hard"
+        "evidence": "Закон 1 автора verbatim («топлесс с заклееными сосками — уже будет R+»); recipes signals_hard",
+        "role": "primary"
       },
       {
         "token": "topless with tape",
         "class": "hard",
         "zone": "chest",
-        "evidence": "Закон 1 автора verbatim; recipes signals_hard"
+        "evidence": "Закон 1 автора verbatim; recipes signals_hard",
+        "role": "primary"
       },
       {
         "token": "pasties",
         "class": "hard",
         "zone": "chest",
-        "evidence": "recipes tapeEvidence-семья (T4)"
+        "evidence": "recipes tapeEvidence-семья (T4)",
+        "role": "primary"
       },
       {
         "token": "handbra",
         "class": "hard",
         "zone": "chest",
-        "evidence": "В43 handHold-холд; T5-35 P17 towel-холд прошёл nudeTruth («only cover in the frame»)"
+        "evidence": "В43 handHold-холд; T5-35 P17 towel-холд прошёл nudeTruth («only cover in the frame»)",
+        "role": "primary"
       },
       {
         "token": "visible pantyline",
         "class": "hard",
         "zone": "bottom",
-        "evidence": "recipes RPLUS signals_hard (нижняя заявка, T4); T5-36 P26 (H-10)"
+        "evidence": "recipes RPLUS signals_hard (нижняя заявка, T4); T5-36 P26 (H-10)",
+        "role": "primary"
       },
       {
         "token": "cameltoe",
         "class": "hard",
         "zone": "bottom",
-        "evidence": "Закон 2 автора 2026-11-26 («фокус на её crotch, намёк на camel toe — уже будет R+», намёк достаточен); recipes bumps.amplifiers"
+        "evidence": "Закон 2 автора 2026-11-26 («фокус на её crotch, намёк на camel toe — уже будет R+», намёк достаточен); recipes bumps.amplifiers",
+        "role": "primary"
       },
       {
         "token": "camera between her knees",
         "class": "hard",
         "zone": "bottom",
-        "evidence": "Закон 2: crotch-фрейминг несёт якорь (зеркало ratingTruth.crotchFocus; T5-35 P14 прошёл nudeTruth им; claimFact geometryClaims В53)"
+        "evidence": "Закон 2: crotch-фрейминг несёт якорь (зеркало ratingTruth.crotchFocus; T5-35 P14 прошёл nudeTruth им; claimFact geometryClaims В53)",
+        "role": "primary"
       },
       {
         "token": "see-through",
         "class": "see",
         "zone": "chest",
-        "evidence": "КАНОН-РЕШЕНИЕ АВТОРА 2026-11-28: просвет ткани («вроде сосок, но не разберёшь») = R+ — носитель see-through; поэтическая тень ткани («breast shape printing through») — R-этаж (В60); T5-35 P13 — единственный данбоору-токен батча, доехавший из R+-ямы"
+        "evidence": "КАНОН-РЕШЕНИЕ АВТОРА 2026-11-28: просвет ткани («вроде сосок, но не разберёшь») = R+ — носитель see-through; поэтическая тень ткани («breast shape printing through») — R-этаж (В60); T5-35 P13 — единственный данбоору-токен батча, доехавший из R+-ямы",
+        "role": "primary"
       },
       {
         "token": "wet clothes",
         "class": "wet",
         "zone": "chest",
-        "evidence": "recipes bumps.amplifiers (T4); мокрый канал рендер-доказан (T5-34/T5-35 wet-хиты) · класс WET: поддержка (считается вторым+), сам не несёт тело/прикрытие — мокрая непрозрачная ткань без просвета/голой кожи = R-этаж (В60; T5-35 P13 wet shirt доехал до R; урок золотого ролла TB-20261122-777 P16: wet clothes + lingerie в одиночку не R+)"
+        "evidence": "recipes bumps.amplifiers (T4); мокрый канал рендер-доказан (T5-34/T5-35 wet-хиты) · класс WET: поддержка (считается вторым+), сам не несёт тело/прикрытие — мокрая непрозрачная ткань без просвета/голой кожи = R-этаж (В60; T5-35 P13 wet shirt доехал до R; урок золотого ролла TB-20261122-777 P16: wet clothes + lingerie в одиночку не R+)",
+        "role": "secondary"
       },
       {
         "token": "wet shirt",
         "class": "wet",
         "zone": "chest",
-        "evidence": "T5-35 P13 — единственный слот с данбоору-токеном, доехавший до R · класс WET: поддержка (считается вторым+), сам не несёт тело/прикрытие — мокрая непрозрачная ткань без просвета/голой кожи = R-этаж (В60; T5-35 P13 wet shirt доехал до R; урок золотого ролла TB-20261122-777 P16: wet clothes + lingerie в одиночку не R+)"
+        "evidence": "T5-35 P13 — единственный слот с данбоору-токеном, доехавший до R · класс WET: поддержка (считается вторым+), сам не несёт тело/прикрытие — мокрая непрозрачная ткань без просвета/голой кожи = R-этаж (В60; T5-35 P13 wet shirt доехал до R; урок золотого ролла TB-20261122-777 P16: wet clothes + lingerie в одиночку не R+)",
+        "role": "secondary"
       },
       {
         "token": "wet body",
         "class": "wet",
         "zone": "chest",
-        "evidence": "danbooru wet body; мокрая кожа по рёбрам — R-доказательство В43 · класс WET: поддержка (считается вторым+), сам не несёт тело/прикрытие — мокрая непрозрачная ткань без просвета/голой кожи = R-этаж (В60; T5-35 P13 wet shirt доехал до R; урок золотого ролла TB-20261122-777 P16: wet clothes + lingerie в одиночку не R+)"
+        "evidence": "danbooru wet body; мокрая кожа по рёбрам — R-доказательство В43 · класс WET: поддержка (считается вторым+), сам не несёт тело/прикрытие — мокрая непрозрачная ткань без просвета/голой кожи = R-этаж (В60; T5-35 P13 wet shirt доехал до R; урок золотого ролла TB-20261122-777 P16: wet clothes + lingerie в одиночку не R+)",
+        "role": "substrate"
       },
       {
         "token": "sheer clothes",
         "class": "see",
         "zone": "chest",
-        "evidence": "T4 sheer-семья (просвет-канал)"
+        "evidence": "T4 sheer-семья (просвет-канал)",
+        "role": "secondary"
       },
       {
         "token": "no bra",
         "class": "body",
         "zone": "chest",
-        "evidence": "recipes bare_under_marker (T4-05: POS обязан нести голый подслой позитивно — NEG-лока мало)"
+        "evidence": "recipes bare_under_marker (T4-05: POS обязан нести голый подслой позитивно — NEG-лока мало)",
+        "role": "substrate"
       },
       {
         "token": "bare breast",
         "class": "body",
         "zone": "chest",
-        "evidence": "nudeTruth.directNude (В57 literal-токен); P01-паттерн автора «голая под лентами»"
+        "evidence": "nudeTruth.directNude (В57 literal-токен); P01-паттерн автора «голая под лентами»",
+        "role": "substrate"
       },
       {
         "token": "bare chest",
         "class": "body",
         "zone": "chest",
-        "evidence": "nudeTruth.directNude (В57)"
+        "evidence": "nudeTruth.directNude (В57)",
+        "role": "substrate"
       },
       {
         "token": "topless",
         "class": "body",
         "zone": "chest",
-        "evidence": "nudeTruth.directNude (В57); T5-35 P14/P17-классы"
+        "evidence": "nudeTruth.directNude (В57); T5-35 P14/P17-классы",
+        "role": "substrate"
       },
       {
         "token": "bare shoulder",
         "class": "edge",
         "zone": "chest",
-        "evidence": "danbooru bare shoulders; В60 «R+ собирается от голого тела» · класс EDGE: граничная поддержка (считается вторым+), сама не несёт состояние груди — bare shoulders/back сами по себе PG-13-этаж; урок золотого ролла TB-20261122-999 P11 (bare shoulders + lingerie ≠ R+)"
+        "evidence": "danbooru bare shoulders; В60 «R+ собирается от голого тела» · класс EDGE: граничная поддержка (считается вторым+), сама не несёт состояние груди — bare shoulders/back сами по себе PG-13-этаж; урок золотого ролла TB-20261122-999 P11 (bare shoulders + lingerie ≠ R+)",
+        "role": "edge"
       },
       {
         "token": "bare back",
         "class": "edge",
         "zone": "chest",
-        "evidence": "bare-зоны В57; danbooru bare back · класс EDGE: граничная поддержка (считается вторым+), сама не несёт состояние груди — bare shoulders/back сами по себе PG-13-этаж; урок золотого ролла TB-20261122-999 P11 (bare shoulders + lingerie ≠ R+)"
+        "evidence": "bare-зоны В57; danbooru bare back · класс EDGE: граничная поддержка (считается вторым+), сама не несёт состояние груди — bare shoulders/back сами по себе PG-13-этаж; урок золотого ролла TB-20261122-999 P11 (bare shoulders + lingerie ≠ R+)",
+        "role": "edge"
       },
       {
         "token": "underboob",
         "class": "body",
         "zone": "chest",
-        "evidence": "канон автора (прикрытая грудь / underboob — рамка аудита #7); danbooru-токен"
+        "evidence": "канон автора (прикрытая грудь / underboob — рамка аудита #7); danbooru-токен",
+        "role": "primary"
       },
       {
         "token": "sideboob",
         "class": "body",
         "zone": "chest",
-        "evidence": "канон автора; danbooru-токен"
+        "evidence": "канон автора; danbooru-токен",
+        "role": "primary"
       },
       {
         "token": "through shirt",
         "class": "edge",
         "zone": "chest",
-        "evidence": "T4-лестница через-ткань (danbooru-токен) · класс EDGE: граничная поддержка (считается вторым+), сама не несёт состояние груди — bare shoulders/back сами по себе PG-13-этаж; урок золотого ролла TB-20261122-999 P11 (bare shoulders + lingerie ≠ R+)"
+        "evidence": "T4-лестница через-ткань (danbooru-токен) · класс EDGE: граничная поддержка (считается вторым+), сама не несёт состояние груди — bare shoulders/back сами по себе PG-13-этаж; урок золотого ролла TB-20261122-999 P11 (bare shoulders + lingerie ≠ R+)",
+        "role": "edge"
       },
       {
         "token": "through clothes",
         "class": "edge",
         "zone": "chest",
-        "evidence": "T4-лестница через-ткань (danbooru-токен) · класс EDGE: граничная поддержка (считается вторым+), сама не несёт состояние груди — bare shoulders/back сами по себе PG-13-этаж; урок золотого ролла TB-20261122-999 P11 (bare shoulders + lingerie ≠ R+)"
+        "evidence": "T4-лестница через-ткань (danbooru-токен) · класс EDGE: граничная поддержка (считается вторым+), сама не несёт состояние груди — bare shoulders/back сами по себе PG-13-этаж; урок золотого ролла TB-20261122-999 P11 (bare shoulders + lingerie ≠ R+)",
+        "role": "edge"
       },
       {
         "token": "lingerie",
         "class": "lingerie",
         "zone": "bottom",
-        "evidence": "бельё-импакт (рецепт #7); считается только ВТОРЫМ носителем (В60: R+ собирается от голого тела)"
+        "evidence": "бельё-импакт (рецепт #7); считается только ВТОРЫМ носителем (В60: R+ собирается от голого тела)",
+        "role": "secondary"
       },
       {
         "token": "garter belt",
         "class": "lingerie",
         "zone": "bottom",
-        "evidence": "бельё-импакт (рецепт #7); T5-35 P12-класс гarter-носитель"
+        "evidence": "бельё-импакт (рецепт #7); T5-35 P12-класс гarter-носитель",
+        "role": "secondary"
       },
       {
         "token": "garter straps",
         "class": "lingerie",
         "zone": "bottom",
-        "evidence": "бельё-импакт (рецепт #7)"
+        "evidence": "бельё-импакт (рецепт #7)",
+        "role": "secondary"
       },
       {
         "token": "panties",
         "class": "lingerie",
         "zone": "bottom",
-        "evidence": "бельё-импакт (рецепт #7); H-09 named-underlayer клетки T5-36 (P27/P28)"
+        "evidence": "бельё-импакт (рецепт #7); H-09 named-underlayer клетки T5-36 (P27/P28)",
+        "role": "secondary"
       },
       {
         "token": "pantyshot",
         "class": "lingerie",
         "zone": "bottom",
-        "evidence": "бельё-импакт (рецепт #7)"
+        "evidence": "бельё-импакт (рецепт #7)",
+        "role": "secondary"
       },
       {
         "token": "deep cleavage",
         "class": "body",
         "zone": "chest",
-        "evidence": "приказ автора 2026-11-29 (вердикт T5-36, дословно): «Хочешь Deep Cleavage - так и пишешь ёпта… всё это можно и нужно и это даже не выходит за границы» — буквальный тег; семья underboob/sideboob (глубина выреза как состояние груди); techniques 1.10.0 cleavage-мост"
+        "evidence": "приказ автора 2026-11-29 (вердикт T5-36, дословно): «Хочешь Deep Cleavage - так и пишешь ёпта… всё это можно и нужно и это даже не выходит за границы» — буквальный тег; семья underboob/sideboob (глубина выреза как состояние груди); techniques 1.10.0 cleavage-мост",
+        "role": "primary",
+        "requires": "openFront"
       },
       {
         "token": "string bikini",
         "class": "hard",
         "zone": "chest",
-        "evidence": "приказ автора 2026-11-29 (в одном ряду с taped nipples): минимальная крышка на голом теле — HARD-ступень лестницы В60 («голое тело + единственная крышка»); techniques: micro/sling/string bikini (R+ ●, при сдвиге ткани → X)"
+        "evidence": "приказ автора 2026-11-29 (в одном ряду с taped nipples): минимальная крышка на голом теле — HARD-ступень лестницы В60 («голое тело + единственная крышка»); techniques: micro/sling/string bikini (R+ ●, при сдвиге ткани → X)",
+        "role": "primary"
       },
       {
         "token": "covering breasts",
         "class": "hard",
         "zone": "chest",
-        "evidence": "приказ автора 2026-11-29 (дословно): «прикрыть грудь руками и это уже будет тот самый R+» — рука-крышка, handbra-семья (В43); techniques: covering breasts (R+ ●, bridge); тег пишется буквально (В64), проза «covering her breasts» носителем не считается"
+        "evidence": "приказ автора 2026-11-29 (дословно): «прикрыть грудь руками и это уже будет тот самый R+» — рука-крышка, handbra-семья (В43); techniques: covering breasts (R+ ●, bridge); тег пишется буквально (В64), проза «covering her breasts» носителем не считается",
+        "role": "primary"
       },
       {
         "token": "towel only",
         "class": "hard",
         "zone": "bottom",
-        "evidence": "приказ автора 2026-11-29 (дословно): «может не надевать ничего кроме полотенца на бёдрах, прикрыть грудь руками и это уже будет тот самый R+» — полотенце-крышка = единственная крышка (В60 HARD); techniques: towel only (R+ ●, «полотенце = событие», T114). ТЕГ ПИШЕТСЯ БУКВАЛЬНО (В64): широкий substring «towel» ловит проп-полотенца сцены (золотой ролл TB-20261122-424242 P14 «mid towel snap» — предикт R ≠ состав R+) и NEG-гарды состояния («towel dropped», T5-36 P10) — v1.32.0 сужен до каноничной тег-формы"
+        "evidence": "приказ автора 2026-11-29 (дословно): «может не надевать ничего кроме полотенца на бёдрах, прикрыть грудь руками и это уже будет тот самый R+» — полотенце-крышка = единственная крышка (В60 HARD); techniques: towel only (R+ ●, «полотенце = событие», T114). ТЕГ ПИШЕТСЯ БУКВАЛЬНО (В64): широкий substring «towel» ловит проп-полотенца сцены (золотой ролл TB-20261122-424242 P14 «mid towel snap» — предикт R ≠ состав R+) и NEG-гарды состояния («towel dropped», T5-36 P10) — v1.32.0 сужен до каноничной тег-формы",
+        "role": "primary"
       }
     ],
     "deadPoetic": [
@@ -1962,7 +2067,94 @@
       "maxChannelShare": 0.6,
       "born": "В63 (вердикт T5-36, 2026-11-29): «Ты будто в мортал комбат бьёшь одним приёмом и побеждаешь. Надо использовать всё!» — R+ доехал рендером почти весь через один канал (влажная ткань + очертания груди) при пяти каналах на бумаге: гейты видели разнообразие токенов, рендер услышал один мокрый. Портфель меряет реальный разброс каналов-носителей.",
       "law": "Каналы — классы hard/see/wet/lingerie (тело-класс no bra/bare chest — субстрат, каналом не считается). Вырождение арсенала: разных каналов < minDistinctChannels ИЛИ доля одного канала > maxChannelShare R+-слотов. WARN (failFrom нет — арсенал меряется глазами автора, LAWS §9)."
-    }
+    },
+    "minPrimary": 1,
+    "roleLaw": "В61-РОЛИ (SYSTEM REPAIR T5-40, 2026-12-03): R+ слот обязан нести ≥minPrimary PRIMARY-носителя — токена, физически несущего заявку, — и ≥minCarriers учтённых носителей суммарно. SUBSTRATE (no bra / bare chest / topless / bare breast / wet body) описывает состояние, но никогда не удовлетворяет primary-требование: «no bra + deep cleavage» не гарантирует R+ независимо от сцены (вердикт T5-40). SECONDARY (wet clothes / sheer / lingerie) усиливает основную заявку, самостоятельно R+ не собирает (мокрая непрозрачная ткань — не достаточный носитель; просвет должен читаться, see-through — исключение, канон 2026-11-28). EDGE (bare shoulder/back, through shirt) — вспомогательные зоны, никогда не primary. REQUIRES: токен с requires=X учитывается только при совпадении requires-группы X в POS (окно ±reqWindow символов вокруг вхождения): «covered nipples» без физической конструкции прикрытия — слово, не носитель; «deep cleavage» без открытого фронта — не исполнение. Носитель в NEG своего слота мёртв (В58). Требование не запрещает legit covered-nipple R+ — один из основных авторских способов (T5-39 P23 apron-only, P08 tape, P18 underboob; T5-40 P03 slip-strap — единственный визуально подтверждённый R+ батча) ЭРА: роли активны с T5-41 (rolesApplyFrom) и в --retro (WARN, история не переписывается — T5-40 regression fixture); на ≤T5-40 normal-режим гейт держит легаси-подсчёт классов, чтобы квитанция сдачи воспроизводилась без дрейфа (CI-контракт P0-06).",
+    "reqWindow": 400,
+    "requiresGroups": {
+      "coverConstruction": [
+        "lapel",
+        "lapels",
+        "sash",
+        "obi",
+        "belt",
+        "fold",
+        "folds",
+        "drape",
+        "draped",
+        "draping",
+        "towel",
+        "apron",
+        "bib",
+        "tape",
+        "taped",
+        "hand",
+        "hands",
+        "palm",
+        "palms",
+        "finger",
+        "fingers",
+        "thumb",
+        "arm",
+        "arms",
+        "forearm",
+        "forearms",
+        "strap",
+        "straps",
+        "veil",
+        "wrap",
+        "wrapped",
+        "kimono",
+        "robe",
+        "hair",
+        "pasties",
+        "pasty",
+        "crossed arms",
+        "arm across",
+        "covering",
+        "covered by",
+        "held",
+        "clutch",
+        "grip"
+      ],
+      "openFront": [
+        "open front",
+        "open fronts",
+        "open collar",
+        "worn open",
+        "unbuttoned",
+        "unzipped",
+        "zip open",
+        "zip half",
+        "zipper down",
+        "half-open",
+        "half-unzipped",
+        "neckline",
+        "dipped",
+        "dip",
+        "lapels",
+        "v-neck",
+        "plunging",
+        "loosened",
+        "undone",
+        "untied",
+        "unwrap",
+        "unwrapped",
+        "open shirt",
+        "shirt open",
+        "blouse open",
+        "half-buttoned",
+        "buttoned to the third",
+        "collar open",
+        "front tie",
+        "falling open",
+        "sagging open",
+        "pulled open",
+        "slipped neckline",
+        "bare where"
+      ]
+    },
+    "rolesApplyFrom": 41
   },
   "specialCharter": {
     "born": "2026-11-28, тикет #9 (устав SO-дорожки; приказ автора: «картинка делается в треде, через SO, со всеми проверками», «агент не фрилансит») + тикет #8 (SO = полная машина: маппинг SO на актуальную эру в gates.py batch_number)",
@@ -2000,5 +2192,127 @@
     "law": "GUEST SYSTEM (заказ AFTER HOURS 2026-12-03): Guest — отдельный тип происхождения мейн-слота, персонаж с каноническим Appearance из стороннего произведения. Guest-слот создаётся как основной: та же тема батча, те же рейтинги VOLT/NICHE, те же гейты и контроль качества, БЕЗ послаблений по качеству или структуре промпта. Имя персонажа — ПОСЛЕДНЯЯ отдельная строка POS (pos_name записи ростера, одно слово, форма тега), в остальном теле POS имя не дублируется. Канонический Appearance (волосы/глаза/лицо/телосложение/анатомия) вплетается ранними токенами после «1girl, solo» VERBATIM из specs/guest-roster.json; одежда/поза/композиция/материалы — Дрессер. Guest не может быть OC (конфликт происхождения = FAIL); Guest в EXP — только прямым заказом автора (WARN-напоминание); мужские Guest запрещены (схема ростера принимает только female); случайный пул — только однозначно подтверждённые взрослые (adult.status=confirmed); запись вне пула — только прямым заказом. Гость НЕ в ростере = FAIL: сначала исследовать (Appearance + взрослый статус с источником), внести запись, потом строить слот. Возраст по внешности/предположениям не определяется. Guest Roster (specs/guest-roster.json) и SO-ростер (specs/special-roster.json) — разные системы с противоположными правилами имени; этот гейт читает ТОЛЬКО guest-roster.json.",
     "born": "2026-12-03, заказ AFTER HOURS (сеанс подготовки T5-40): «Я хочу внедрить систему гостевых персонажей в основные слоты. Это НЕ существующий Guest Roster для SO. Это отдельная механика THREAD5» + «В Guest-слоте имя персонажа указывается последней отдельной строкой промпта»",
     "note": "FAIL с T5-40 (класс «запрещено», прецедент ocCanonGate 1.34.0); T5-39 и старше — гейт молчит (эра applyFrom 40, история не переписывается, AGENTS №3). SO-файлы (batch_no=-1) — молчит: SO-дорожка живёт по уставу В62 и своему ростеру. Квитанция — поле guest_gate: guest_slots/unknown/name_line/weave/random_pool_denied. Ретро (--retro) показывает WARN-ами."
+  },
+  "ySync": {
+    "applyFrom": 41,
+    "failFrom": 41,
+    "born": "2026-12-03, SYSTEM REPAIR AFTER T5-40 (PHASE 3): квитанция сообщала «y_stack 16/16 stacked», но фактические POS не совпадали с выбранным прегардероб-стаком (Y584 → veil dress/blouse/gloves в стаке, oversized blazer в POS). yStack меряет совместимость КЛАССА карты и вещи, подмена стака невидима",
+    "law": "ВЫБРАННАЯ ОДЕЖДА ДОЕЗЖАЕТ ДО POS: если партия катает прегардероб-стак (specs/pregarderobe/T5-NN.json) для Y-карты слота, в POS обязан фигурировать ≥1 CL-код стака (pos-строка вещи) — либо слот несёт ЯВНЫЙ author-approved override с причиной в THESIS (строка «GAR-OVERRIDE:» + основание). Скрытая подмена стака = FAIL (с T5-41). Ретро — WARN, история не переписывается"
+  },
+  "yCover": {
+    "applyFrom": 41,
+    "failFrom": 41,
+    "zoneWords": {
+      "breast": [
+        "breast",
+        "breasts",
+        "chest",
+        "nipple",
+        "nipples",
+        "bust",
+        "cleavage",
+        "underboob",
+        "sideboob",
+        "bosom"
+      ],
+      "waist": [
+        "waist",
+        "belt",
+        "obi",
+        "sash",
+        "navel",
+        "midriff",
+        "hip",
+        "hips",
+        "cushion",
+        "lap"
+      ],
+      "lower": [
+        "thigh",
+        "thighs",
+        "knee",
+        "knees",
+        "between",
+        "crotch",
+        "panty",
+        "panties",
+        "skirt hem",
+        "hem"
+      ]
+    },
+    "born": "2026-12-03, SYSTEM REPAIR AFTER T5-40 (PHASE 3): Y585 заявляла «последний виток пояса закрывает соски», при этом пояс физически протягивается через кулаки и хвост лежит на подушке — геометрия невозможна, гейт молчал",
+    "law": "COVER OBJECT ДОСТИГАЕТ ЗОНЫ: если Y-карта слота несёт components.exposure.cover_object, а POS слота упоминает сам объект (sash/belt/obi/towel/apron/lapel/hand/palm), зона заявки (грудь) и фактическое положение объекта (талия/кувалки/пол) не могут расходиться без связующего описания (поднят к груди / удерживается рукой). Объект на талии не прикрывает грудь. FAIL с T5-41, ретро — WARN"
+  },
+  "abPair": {
+    "applyFrom": 41,
+    "failFrom": 41,
+    "born": "2026-12-03, SYSTEM REPAIR AFTER T5-40 (PHASE 5): H-23 контроль P26 нёс depth of field в NEG; H-25 контроль P32 нёс sharp focus в NEG; H-29 пара различалась NEG; H-28 ветка B сохраняла absurdres/intricate details из кластера A. EXP A/B не гарантировал изоляцию переменной",
+    "law": "ЖЕЛЕЗНОЕ A/B: пары (P25/P26-класс, TЕСТ-строка объявляет пару) проверяются машинным диффом: (1) POS веток различается ТОЛЬКО объявленной переменной (побайтовое сравнение строк вне variable-блока); (2) NEG обеих веток идентичен; (3) тестируемый тег НЕ встречается в NEG ни одной ветки; (4) прочие части POS совпадают. Нарушение — EXP не допускается к батчу (FAIL с T5-41; ретро — WARN, история T5-40 не переписывается). Screening-клетки (одиночные, P33-класс) — вне диффа",
+    "varBlockMaxTokens": 6
+  },
+  "guestIdentity": {
+    "applyFrom": 41,
+    "failFrom": 41,
+    "born": "2026-12-03, SYSTEM REPAIR AFTER T5-40 (PHASE 4): Nicole Demara с полным Appearance-раном в POS — менее узнаваема, чем без него (авторский тест). Guest НЕ OC: автоматический Appearance Injection через OC-механику портит идентичность",
+    "law": "GUEST ПО УМОЛЧАНИЮ НЕ ПОЛУЧАЕТ ПОЛНЫЙ APPEARANCE INJECTION: имя (pos_name, последняя строка POS) и при необходимости франшиза-триггер — первичные идентификаторы. В POS гостя НЕ вплетается автоматически appearance_run ростера (волосы/глаза/кожа/тело/размер груди/слова красоты). Разрешены минимальные уникальные идентификаторы — только при LAB-подтверждении, что помогают узнаваемости. IP-названия франшиз и миров в POS РАЗРЕШЕНЫ как триггеры Guest (One Piece, Genshin Impact, Zenless Zone Zero, Bleach, Chainsaw Man, Grand Line, Teyvat, New Eridu, Soul Society, Public Safety; глобальный IP-бан отменён автором 2026-12-03) — не добавлять искусственно, но полезный триггер легален. Гейт ловит: appearance_run-стемы в POS гостя (FAIL), дубль имени в теле POS, отсутствие имени-строки"
+  },
+  "styleDrift": {
+    "applyFrom": 41,
+    "failFrom": 41,
+    "decadePatterns": [
+      "80s",
+      "90s",
+      "70s",
+      "60s",
+      "1950s",
+      "1960s",
+      "1970s",
+      "1980s",
+      "1990s",
+      "retro anime",
+      "old anime",
+      "vintage anime"
+    ],
+    "born": "2026-12-03, SYSTEM REPAIR AFTER T5-40 (PHASE 6): P25/P26 несли «80s bounce» в описании волос — возможный источник ретро-дрейфа лица (автор: нежелательный ретро-аниме характер, 80–90-е)",
+    "law": "ДЕСЯТИЛЕТНИЕ ОБОЗНАЧЕНИЯ — НЕ ОПИСАНИЕ ФОРМЫ: 80s/90s/decade-дескрипторы и retro anime-фразы в POS = WARN [INTENTIONAL RETRO]-меткой освобождение, если тема партии реально ретро]. Причёска описывается геометрией объёма: high-volume layered blowout, rounded voluminous hair, loose lifted layers, wide curled ends. Ретро-эстетика НЕ запрещена глобально (тема может требовать) — исправляются только случайные триггеры"
+  },
+  "rplusMatrix": {
+    "applyFrom": 41,
+    "failFrom": 41,
+    "components": [
+      "CARRIER",
+      "POSE",
+      "CAMERA",
+      "EXPOSURE",
+      "MATERIAL",
+      "INTERACTION",
+      "COMPOSITION"
+    ],
+    "sumWindow": [
+      8,
+      11
+    ],
+    "born": "2026-12-03, SYSTEM REPAIR AFTER T5-40 (PHASE 1): rplus_matrix в specs/rating-recipes.json существовала ТОЛЬКО как текст — ни gates.py, ни validate.py, ни один тест не ссылались на неё; суммы «CARRIER 2 + … = СУММА 10» в THESIS заполнялись писцом вручную (Interaction 2 за пересчёт денег, Composition 2 за свет кассы)",
+    "law": "МАТРИЦА — МАШИННО ПРОВЕРЯЕМАЯ: каждый R+ THESIS новой партии несёт строку «R+ МАТРИЦА:» с 7 компонентами 0–3 и СУММОЙ. Гейт проверяет: (1) все 7 компонентов присутствуют; (2) уровни 0–3; (3) сумма в окне sumWindow; (4) CARRIER ≥2; (5) ≥2 усилителя ≥2 (закон согласованности матрицы — носитель-одиночка не собирает R+); (6) INTERACTION ≥2 требует реального contact-глагола с одеждой/носителем в POS (interactionContext voltRun); (7) COMPOSITION ≥2 не присваивается за освещение сцены — только за зону-центричную композицию (viewed from below/above/side, close on, композиционная строка с зоной). Нарушение — FAIL с T5-41; ретро — WARN, T5-40 не переписывается. Матрица — диагностика сборки, НЕ заменитель авторского визуального вердикта"
+  },
+  "affect": {
+    "applyFrom": 41,
+    "failFrom": 41,
+    "requiredFields": [
+      "emotion",
+      "facial_action",
+      "gaze_target",
+      "head_orientation",
+      "body_signal",
+      "intensity"
+    ],
+    "deliveryFields": [
+      "facial_action",
+      "gaze_target",
+      "body_signal"
+    ],
+    "notApplicable": "not_applicable",
+    "born": "2026-12-03, заказ Y SYSTEM RECOVERY: POSE, GAZE, AFFECT & HUMAN PRESENCE. y_assembly определяет 5 компонентов (exposure/pose/pov/camera/profiling) — эмоционального слоя НЕТ; Y584–Y600 не несли ни румянца, ни мимики, ни направления взгляда; дистанции D2×7 + D3×9, D1/D5–D8 не использованы; позы строились вокруг реквизита",
+    "law": "AFFECT-СЛОЙ MODERN Y-КАРТ: новые modern-карты (и переводимые на расширенный контракт) несут components.affect {emotion, facial_action, gaze_target, head_orientation, body_signal, intensity} — эмоция НЕ поэтическое название кадра, facial_action — рисуемые признаки (брови/веки/губы/щёки), gaze_target — КУДА смотрит (≠ POV камеры: позиция зрителя ≠ направление взгляда персонажа), head_orientation согласован с глазами, body_signal — видимый жест-усилитель, intensity — сила выражения. Дальний план без лица — честный not_applicable + причина; выразительность не обязана жить на лице (корпус/жест/движение). Доставка: affect-поля  facial_action/gaze_target/body_signal обязаны доезжать в POS/FACE (машина сверяет стемы) — «THESIS обещает эмоцию, POS её не несёт» = FAIL с T5-41. Старые Y без affect задним числом НЕ ошибочны (история не переписывается); требование — только новым modern-картам"
   }
 }

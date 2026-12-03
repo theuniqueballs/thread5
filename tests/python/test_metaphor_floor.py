@@ -50,7 +50,7 @@ class TestMetaphorObjects(unittest.TestCase):
         return [w for w in warns if "В66" in w[2]]
 
     def test_spec_pin(self):
-        self.assertEqual(gates.GATES.get("version"), "1.36.0")
+        self.assertEqual(gates.GATES.get("version"), "1.37.0")  # 1.36.0 — SYSTEM REPAIR T5-40
         mo = self.cfg["metaphorObjects"]
         for ph in ("chest map", "elbow's map", "map's every letter",
                    "no claim carried", "no claim riding"):

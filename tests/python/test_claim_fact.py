@@ -58,7 +58,7 @@ class TestClaimFactSpecs(unittest.TestCase):
         self.assertIn("tight", cfg["materialStates"], "тикет #6: tight забыт")
         self.assertNotIn("bib", cfg["chestPanels"],
                          "тикет #6: номер-нагрудник не глушит чтение")
-        self.assertEqual(gates.GATES.get("version"), "1.36.0")  # 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)  # 1.30.0 — carrierTruth (тикет #7): claimFact считает данбоору-носители
+        self.assertEqual(gates.GATES.get("version"), "1.37.0")  # 1.36.0 — SYSTEM REPAIR T5-40 (роли carrierTruth + ySync/yCover/abPair/guestIdentity/styleDrift/rplusMatrix/affect); 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)  # 1.30.0 — carrierTruth (тикет #7): claimFact считает данбоору-носители
 
     def test_registry_row(self):
         reg = json.loads((REPO / "specs" / "gate-registry.json").read_text(encoding="utf-8"))

@@ -121,6 +121,10 @@ REQUIRED_GATES_KEYS = [
     "skinCast", "ocCanonGate",
     # эра 1.36.0 (заказ AFTER HOURS 2026-12-03): Guest System — гости мейн-слотов
     "guestGate",
+    # эра 1.37.0 (SYSTEM REPAIR AFTER T5-40, 2026-12-03): роли carrierTruth
+    # + новые гейты; регистрация обязательна — молчание гейтов исключено
+    "ySync", "yCover", "abPair", "guestIdentity", "styleDrift",
+    "rplusMatrix", "affect",
 ]
 
 # режим CI: без проверки хука (в раннере хука нет — проверка №8 не про него)

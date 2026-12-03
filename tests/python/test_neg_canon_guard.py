@@ -54,7 +54,7 @@ class TestNegCanonSpec(unittest.TestCase):
         cls.reg = load("gate-registry.json")
 
     def test_gate_config(self):
-        self.assertEqual(self.gt["version"], "1.36.0")  # 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)  # 1.31.0 — specialCharter (тикеты #8/#9); 1.30.0 — carrierTruth (тикет #7/В61); 1.29.0 — nudeTruth (вердикт T5-35)
+        self.assertEqual(self.gt["version"], "1.37.0")  # 1.36.0 — SYSTEM REPAIR T5-40 (роли carrierTruth + ySync/yCover/abPair/guestIdentity/styleDrift/rplusMatrix/affect); 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)  # 1.31.0 — specialCharter (тикеты #8/#9); 1.30.0 — carrierTruth (тикет #7/В61); 1.29.0 — nudeTruth (вердикт T5-35)
         g = self.gt["negCanonGuard"]
         self.assertEqual(g["applyFrom"], 35)
         self.assertEqual(g["failFrom"], 35)
@@ -69,8 +69,8 @@ class TestNegCanonSpec(unittest.TestCase):
         self.assertEqual(er["order_invariants"], {"SO-09": ["pink glasses"]})
 
     def test_registry_chain(self):
-        self.assertEqual(self.reg["version"], "1.13.0")  # 1.11.0 — label секций (тикет #10); 1.10.0 — specialCharter (тикеты #8/#9); 1.9.0 — carrierTruth (тикет #7/В61)
-        self.assertEqual(len(self.reg["gates"]), 45)  # 44 — +guestGate (заказ AFTER HOURS 2026-12-03)  # 42 — +specialCharter (тикеты #8/#9); 41 — carrierTruth (тикет #7/В61)
+        self.assertEqual(self.reg["version"], "1.14.0")  # 1.13.0 — SYSTEM REPAIR T5-40: +ySync/yCover/abPair/guestIdentity/styleDrift/rplusMatrix/affect; 1.11.0 — label секций (тикет #10); 1.10.0 — specialCharter (тикеты #8/#9); 1.9.0 — carrierTruth (тикет #7/В61)
+        self.assertEqual(len(self.reg["gates"]), 52)  # 51 — +7 секций SYSTEM REPAIR T5-40 (ySync/yCover/abPair/guestIdentity/styleDrift/rplusMatrix/affect); 45 — +guestGate; 44 — +guestGate (заказ AFTER HOURS 2026-12-03)  # 42 — +specialCharter (тикеты #8/#9); 41 — carrierTruth (тикет #7/В61)
         row = next(g for g in self.reg["gates"]
                    if g["section"] == "negCanonGuard")
         self.assertEqual(row["impl"],

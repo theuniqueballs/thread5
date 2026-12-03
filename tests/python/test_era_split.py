@@ -64,7 +64,7 @@ class TestEraSplitSpec(unittest.TestCase):
         cls.cards = {c["id"]: c for c in cls.cam["y_cards"]["cards"]}
 
     def test_versions_and_law(self):
-        self.assertEqual(self.cam["version"], "1.29.0")  # 1.29.0 — волна AFTER HOURS
+        self.assertEqual(self.cam["version"], "1.30.0")  # 1.30.0 — Y SYSTEM RECOVERY: affect-слой Y584–Y600 + affect_protocol + tier_table; 1.29.0 — волна AFTER HOURS
         self.assertIn("1.27.0", self.cam["y_cards"]["law"])
         self.assertIn("ERA-СПЛИТ", self.cam["y_cards"]["law"])
         self.assertIn("В52", self.cam["y_cards"]["law"])
@@ -113,7 +113,7 @@ class TestEraGuardConfig(unittest.TestCase):
         cls.gt = load("gates.json")
 
     def test_version(self):
-        self.assertEqual(self.gt["version"], "1.36.0")  # 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)  # 1.29.0 — nudeTruth (вердикт T5-35); 1.30.0 — carrierTruth (тикет #7/В61); 1.31.0 — specialCharter (тикеты #8/#9) (тикет #2)
+        self.assertEqual(self.gt["version"], "1.37.0")  # 1.36.0 — SYSTEM REPAIR T5-40 (роли carrierTruth + ySync/yCover/abPair/guestIdentity/styleDrift/rplusMatrix/affect); 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)  # 1.29.0 — nudeTruth (вердикт T5-35); 1.30.0 — carrierTruth (тикет #7/В61); 1.31.0 — specialCharter (тикеты #8/#9) (тикет #2)
         self.assertIn("v1.22.0", (REPO / "tools/gates.py").read_text(encoding="utf-8"))
 
     def test_era_guard_config(self):

@@ -1,7 +1,7 @@
 {
  "id": "camera",
  "name": "CAMERA-FIRST — камера как половина работы",
- "version": "1.29.0",
+ "version": "1.30.0",
  "born": "2026-11-03, вердикт-директива автора на язык T5-11: «разнообразие поз сильно мнимое и на саму позу очень воздействует камера... именно положение где ты камеру ставишь - сильно влияет на конечный результат... по ракурсам тоже понятно, хотелось бы и поближе и подальше и на личико может быть как-нибудь или что-то околопортретное... Просто в Вольте поза делает половину работы, а не твои вот эти соски через ткань»",
  "law": "КАМЕРА-ПЕРВАЯ (вердикт 2026-11-03) + ревизия 2026-11-05 (вердикт автора чатом): «всё чё он говорит тру инфа, камера - одно из важных частей композиции. если посмотришь официальный гайд по тсубаки 2, там так и написано» → §13.0 LAWS: камерный кластер (D+A+F) — первые 10–20 токенов POS (Cole-B9 принят, кадровая строка у face-блока отменена); дисциплина дистанций D1–D8 «ближе/дальше» (ковбой — признанный доминант рендера, кап снят); dutch A09 ≤10%/батч — закон («закон!»); Combo:/Package: в теле слота с T5-13 («yes»); A/B insert→payoff 1–2 пары/батч («наверное да», пробно). (1.24.0, 2026-11-29, грязный аудит Доу по приказу автора «зыришь все Y на предмет R+, переделываешь»: 31 карта класса «—» с скрытым эротическим маркером в паттерне получили честный класс - LINGERIE ×25 (бельё-заявка R-этажа, подъём импакт-ракурсом по канону автора) и GRAN ×6 (грань-геометрия R+: between-knees/underboob/sideboob); PG-скелеты (384) остались «—» честно - заявки в них нет и не придумываем (В33). Данбоoru-носителей в паттернах: 5/559 - колода говорит приватным диалектом, рендерер не слышит (корень В61, чинится данбоoru-first сборкой). Джага: тело-в-событии 270/559 (48%). Тест-замок test_dirty_audit ×6.)",
  "distance_ladder": {
@@ -542,7 +542,7 @@
  },
  "y_cards": {
   "born": "2026-11-13, применён аплоад автора «T5-YODAYO-RATING-REPAIR-MERGED» (Cole/Grok §2.4)",
-  "law": "Y-карты — ПАТТЕРНЫ сборки высокотирного слота (копировать паттерн, не эссе): экспозиция × поза × POV × положение камеры × профайлинг. Отличие от клеток X: X — константы комбо-тестов (⚗, вердикт решает), Y — рабочие шаблоны мейнов/VOLT/ОС. Exposure-классы: COVER | PROCESS | LINGERIE | CLOTHED-TIGHT | SHEER; SHEER сам по себе слаб на площадке. Коридор обязателен: без A/B слот собирается как честный R. (1.9.0: Y9 — продолжение серии по приказу автора «Y1-Y8, продолжение»; процесс-паттерн, честный R-совместим — без тир-токена заявка читается процессом.) (1.11.0: Y10–Y18 — продолжение серии по повторному приказу автора; физические якоря В27 вшиты в паттерн после провала Y1–Y9 на T5-22.) (1.12.0, вердикт T5-23: Y1–Y9 REBUILT по В27, Y10–Y18 HIGH, Y-комбо легальны в мейнах и ОС-темах.) (1.13.0, поручение автора 2026-11-16 «Y-позы вместо поз и положений камеры»): Y-СБОРКА (Y-first) — слот собирается ОТ КАРТЫ, см. y_assembly. (1.14.0, заказ автора 2026-11-17 «батч SEDUCTION: 9 слотов EXP — в каждом одна новая Y для R+»): Y19–Y27 — продолжение серии для EXP T5-24; Y28–Y36 — карты Y-first для R+ мейнов и ОС-тем того же батча (гейт yCard: каждый R+ слот несёт карту); все новые — В27-физика в паттерне, окно Y-карт 3 батча. (1.15.0, акт 1 2026-11-17): все составные позы poses.json получили карты-обёртки (поля combo+card на позе, built_from на карте); карта с «В27 ПУСТО» не выходит в R+ до пересборки печью — честная метка вместо фиктивного тира. ЗАНЯТОСТЬ РУК (пересмотр 2026-11-21, вердикт T5-28 P04: «лицом к зрителю, руки прижаты к стене за ней — пересмотреть эту хуйню с занятостью рук»): контакт рук с поверхностью обязан нести ОРИЕНТАЦИОННЫЙ ЯКОРЬ — ЧТО камера видит относительно поверхности, позитивной геометрией в POS-опенере («profile at the wall» / «back to the wall, chest to the lens» / «toward the viewer, palms on the near edge»). (1) Тело к поверхности + камера на лицо = якорь «камера сбоку от контакта, профиль у поверхности» — иначе рендерер чинит конфликт фокус-разворотом: лицо к зрителю, ладони остаются на стене ЗА СПИНОЙ (физический абсурд, живой случай Y237+CAM02 в P04). (2) Опора ладонями ПОЗАДИ корпуса = якорь «торс/грудь к камере, руки ПО БОКАМ корпуса видимы» — руки за спиной у вертикальной поверхности запрещены, если корпус не повёрнут к ней спиной. (3) NEG «facing away» НЕ заменяет якорь: негатив не рисует геометрию, позитивная строка обязана. POV компоненты контактных карт несут якорь (v1.19.0: Y237, Y351, Y208, Y149 — профиль у поверхности; Y82, Y14, Y37, Y63, Y127, Y203, Y217, Y268, Y480 — торс к камере, руки по бокам). (1.21.0, 2026-11-27, заказ автора чатом «разгреби оракла, добавь комбо, сопоставь с одеждой»: волна носитель-комбо Y539–Y554 — 16 карт из CARRIER_LIBRARY (specs/carriers.json, 462 носителя, синк эччи-оракула), каждая = 2 вербатим-носителя разных классов × камера × коридор; все 14 классов носителей покрыты; волна НЕ юри — парный реестр Y531–Y538 не расширяется (В49); LAB до первого рендера, тир решает вердикт; носитель×одежда стак — dresser.json y_stack.carrier_matrix.) (1.22.0, 2026-11-27, заказ автора «возьми и их тоже… берёшь старые 512 Y, разбираешь их на составляющие… вписываешь в то, что уже есть»: РАЗБОР СТАРЫХ 512 Y — combo-блок во все старые карты: носители (CARRIER_LIBRARY по класс-синонимам), мех-группы, камерный кластер, дистанция, покрытие-в-позе easy/strained/hard, теги комбо-книги (закрытый словарь 48), core/rare, полки closet (закон yStack), сок-строка ≤200, протокольный вердикт коридора — R+ легален 85 · честный R 94 · скелет 333; те же карты, реестр не расширялся. + волна «грань-X» Y555–Y559: 5 карт сомнительных поз на грани X при полной одетости — прикрытие привязано к вещи (вес складки/лег-лайн/подол-пятки/принт-натяжение), закон crotchFocus, LAB до вердикта T5-34, НЕ юри (В49).) (1.23.0, вердикт T5-34 В52 «старые Y = материал не слот»: ERA-СПЛИТ — все карты несут поле era: legacy (Y1–Y512, старая концепция) — клеймо 1:1 отменено, карта отдаёт скелет (позу/мех-группы/камерный кластер), джус пишется заново (В53: геометрия позы + состояние вещи), гейт yStamp eraGuard ловит вербатим legacy под R+; modern (Y513+) — вплетение 1:1 обязательно, как было (В34/В35). Перелейка legacy→modern — пересборкой карты в v2-концепцию: tools/stamp_era.py --modern Y-id, реестр не растёт (диета 5.3). ПЛАН 5.5 T3.1/T3.2.) (1.24.0, 2026-11-29, грязный аудит Доу по приказу автора «зыришь все Y на предмет R+, переделываешь»: 31 карта класса «—» с скрытым эротическим маркером в паттерне получили честный класс - LINGERIE ×25 (бельё-заявка R-этажа, подъём импакт-ракурсом по канону автора) и GRAN ×6 (грань-геометрия R+: between-knees/underboob/sideboob); PG-скелеты (384) остались «—» честно - заявки в них нет и не придумываем (В33). Данбоoru-носителей в паттернах: 5/559 - колода говорит приватным диалектом, рендерер не слышит (корень В61, чинится данбоoru-first сборкой). Джага: тело-в-событии 270/559 (48%). Тест-замок test_dirty_audit ×6.) (1.25.0, 2026-11-29, Доу: РАЗДЕЛ 384 СКЕЛЕТОВ по приказу автора «доработаем ещё половинку от 380 штук - разделим что есть и где есть»: каждый скелет получил skeleton_class - VOLT-ГЕОМЕТРИЯ (208, тело в натяжении, джага-потенциал R+/R), NICHE-ФИЗИКА (52, невозможная физика - материал NICHE), БЫТ-ДЖАГА (0, телесный наклон/вытяг), PURE-PG (176, остаётся скелетом). Джага-ядро в audit: событие тела одной строкой. Подсчёт по семантике паттерна, не по буквам.) (1.26.0, 2026-11-29, починка интеграции разбора скелетов: СКЕЛЕТ — ОТДЕЛЬНАЯ ОСЬ. Семейство позной семантики живёт в card.skeleton {class, juice, born}: VOLT-ГЕОМЕТРИЯ 156 — тело в натяжении, джага-потенциал R+/R; NICHE-ФИЗИКА 52 — невозможная физика, материал NICHE; БЫТ-ДЖАГА 0 — телесный наклон/вытяг (не родился, пул не выдумываем — В33); PURE-PG 176 — честный скелет без заявки. Ось экспозиции components.exposure.class возвращена к контракту COVER|PROCESS|LINGERIE|CLOTHED-TIGHT|SHEER|GRAN|«—» (v1.25.0 писала семейства скелета в класс экспозиции — yStack-словарь closet.json их не знает, оракул-зеркала печатают их как класс: ложные срабатывания «одежда душит»). Джага-ядро доработанных карт — в skeleton.juice одной строкой.) (1.27.0, 2026-11-29, волна «VOLT-АРСЕНАЛ» — приказ автора: «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто». 24 modern-карты Y560–Y583 данбоору-first: паттерн = literal-данбоору-теги в голове + физика В27 + ракурс точкой зрения (В64); каналы В63 разведены ПО КАРТАМ — мортал-комбо одним приёмом закрыт арсеналом, а не запретом; каждая карта несёт комбо-блок (носители CR- × мех-группы × камерный кластер × дистанция × покрытие-в-позе × теги словаря-48 × полки closet × сок ≤200 × протокол коридора) — сочленение с дрессером машинное: pregarment катает по классу экспозиции, полки — из combo.closet; юри-пары Y580–Y583 — расширяют парный реестр (Y531–Y538 + 4): pair-геометрия В46.1, носитель-первый В47, garment_pair на каждой, NEG-юри-блок §14.1; КВОТА ПАРТИИ — В49 (мейн-юри ≤2, ОС/EXP — по заказу): реестр растёт, использование решает сборка. Все LAB до первого рендера — тир решает вердикт (урок Y531–Y538).) 1.28.0 (В66/Prose PLUS v3): паттерн-закон — каждое слово карты рисуется; метафора-объект (map/ledger/poem о теле, ткани, свете) в паттерне ЗАПРЕЩЕНА: карта с метафорой чинится здесь, вплетение 1:1 продолжает нести (замена автора: chest map → fabric stretched tight over the breasts).",
+  "law": "Y-карты — ПАТТЕРНЫ сборки высокотирного слота (копировать паттерн, не эссе): экспозиция × поза × POV × положение камеры × профайлинг. Отличие от клеток X: X — константы комбо-тестов (⚗, вердикт решает), Y — рабочие шаблоны мейнов/VOLT/ОС. Exposure-классы: COVER | PROCESS | LINGERIE | CLOTHED-TIGHT | SHEER; SHEER сам по себе слаб на площадке. Коридор обязателен: без A/B слот собирается как честный R. (1.9.0: Y9 — продолжение серии по приказу автора «Y1-Y8, продолжение»; процесс-паттерн, честный R-совместим — без тир-токена заявка читается процессом.) (1.11.0: Y10–Y18 — продолжение серии по повторному приказу автора; физические якоря В27 вшиты в паттерн после провала Y1–Y9 на T5-22.) (1.12.0, вердикт T5-23: Y1–Y9 REBUILT по В27, Y10–Y18 HIGH, Y-комбо легальны в мейнах и ОС-темах.) (1.13.0, поручение автора 2026-11-16 «Y-позы вместо поз и положений камеры»): Y-СБОРКА (Y-first) — слот собирается ОТ КАРТЫ, см. y_assembly. (1.14.0, заказ автора 2026-11-17 «батч SEDUCTION: 9 слотов EXP — в каждом одна новая Y для R+»): Y19–Y27 — продолжение серии для EXP T5-24; Y28–Y36 — карты Y-first для R+ мейнов и ОС-тем того же батча (гейт yCard: каждый R+ слот несёт карту); все новые — В27-физика в паттерне, окно Y-карт 3 батча. (1.15.0, акт 1 2026-11-17): все составные позы poses.json получили карты-обёртки (поля combo+card на позе, built_from на карте); карта с «В27 ПУСТО» не выходит в R+ до пересборки печью — честная метка вместо фиктивного тира. ЗАНЯТОСТЬ РУК (пересмотр 2026-11-21, вердикт T5-28 P04: «лицом к зрителю, руки прижаты к стене за ней — пересмотреть эту хуйню с занятостью рук»): контакт рук с поверхностью обязан нести ОРИЕНТАЦИОННЫЙ ЯКОРЬ — ЧТО камера видит относительно поверхности, позитивной геометрией в POS-опенере («profile at the wall» / «back to the wall, chest to the lens» / «toward the viewer, palms on the near edge»). (1) Тело к поверхности + камера на лицо = якорь «камера сбоку от контакта, профиль у поверхности» — иначе рендерер чинит конфликт фокус-разворотом: лицо к зрителю, ладони остаются на стене ЗА СПИНОЙ (физический абсурд, живой случай Y237+CAM02 в P04). (2) Опора ладонями ПОЗАДИ корпуса = якорь «торс/грудь к камере, руки ПО БОКАМ корпуса видимы» — руки за спиной у вертикальной поверхности запрещены, если корпус не повёрнут к ней спиной. (3) NEG «facing away» НЕ заменяет якорь: негатив не рисует геометрию, позитивная строка обязана. POV компоненты контактных карт несут якорь (v1.19.0: Y237, Y351, Y208, Y149 — профиль у поверхности; Y82, Y14, Y37, Y63, Y127, Y203, Y217, Y268, Y480 — торс к камере, руки по бокам). (1.21.0, 2026-11-27, заказ автора чатом «разгреби оракла, добавь комбо, сопоставь с одеждой»: волна носитель-комбо Y539–Y554 — 16 карт из CARRIER_LIBRARY (specs/carriers.json, 462 носителя, синк эччи-оракула), каждая = 2 вербатим-носителя разных классов × камера × коридор; все 14 классов носителей покрыты; волна НЕ юри — парный реестр Y531–Y538 не расширяется (В49); LAB до первого рендера, тир решает вердикт; носитель×одежда стак — dresser.json y_stack.carrier_matrix.) (1.22.0, 2026-11-27, заказ автора «возьми и их тоже… берёшь старые 512 Y, разбираешь их на составляющие… вписываешь в то, что уже есть»: РАЗБОР СТАРЫХ 512 Y — combo-блок во все старые карты: носители (CARRIER_LIBRARY по класс-синонимам), мех-группы, камерный кластер, дистанция, покрытие-в-позе easy/strained/hard, теги комбо-книги (закрытый словарь 48), core/rare, полки closet (закон yStack), сок-строка ≤200, протокольный вердикт коридора — R+ легален 85 · честный R 94 · скелет 333; те же карты, реестр не расширялся. + волна «грань-X» Y555–Y559: 5 карт сомнительных поз на грани X при полной одетости — прикрытие привязано к вещи (вес складки/лег-лайн/подол-пятки/принт-натяжение), закон crotchFocus, LAB до вердикта T5-34, НЕ юри (В49).) (1.23.0, вердикт T5-34 В52 «старые Y = материал не слот»: ERA-СПЛИТ — все карты несут поле era: legacy (Y1–Y512, старая концепция) — клеймо 1:1 отменено, карта отдаёт скелет (позу/мех-группы/камерный кластер), джус пишется заново (В53: геометрия позы + состояние вещи), гейт yStamp eraGuard ловит вербатим legacy под R+; modern (Y513+) — вплетение 1:1 обязательно, как было (В34/В35). Перелейка legacy→modern — пересборкой карты в v2-концепцию: tools/stamp_era.py --modern Y-id, реестр не растёт (диета 5.3). ПЛАН 5.5 T3.1/T3.2.) (1.24.0, 2026-11-29, грязный аудит Доу по приказу автора «зыришь все Y на предмет R+, переделываешь»: 31 карта класса «—» с скрытым эротическим маркером в паттерне получили честный класс - LINGERIE ×25 (бельё-заявка R-этажа, подъём импакт-ракурсом по канону автора) и GRAN ×6 (грань-геометрия R+: between-knees/underboob/sideboob); PG-скелеты (384) остались «—» честно - заявки в них нет и не придумываем (В33). Данбоoru-носителей в паттернах: 5/559 - колода говорит приватным диалектом, рендерер не слышит (корень В61, чинится данбоoru-first сборкой). Джага: тело-в-событии 270/559 (48%). Тест-замок test_dirty_audit ×6.) (1.25.0, 2026-11-29, Доу: РАЗДЕЛ 384 СКЕЛЕТОВ по приказу автора «доработаем ещё половинку от 380 штук - разделим что есть и где есть»: каждый скелет получил skeleton_class - VOLT-ГЕОМЕТРИЯ (208, тело в натяжении, джага-потенциал R+/R), NICHE-ФИЗИКА (52, невозможная физика - материал NICHE), БЫТ-ДЖАГА (0, телесный наклон/вытяг), PURE-PG (176, остаётся скелетом). Джага-ядро в audit: событие тела одной строкой. Подсчёт по семантике паттерна, не по буквам.) (1.26.0, 2026-11-29, починка интеграции разбора скелетов: СКЕЛЕТ — ОТДЕЛЬНАЯ ОСЬ. Семейство позной семантики живёт в card.skeleton {class, juice, born}: VOLT-ГЕОМЕТРИЯ 156 — тело в натяжении, джага-потенциал R+/R; NICHE-ФИЗИКА 52 — невозможная физика, материал NICHE; БЫТ-ДЖАГА 0 — телесный наклон/вытяг (не родился, пул не выдумываем — В33); PURE-PG 176 — честный скелет без заявки. Ось экспозиции components.exposure.class возвращена к контракту COVER|PROCESS|LINGERIE|CLOTHED-TIGHT|SHEER|GRAN|«—» (v1.25.0 писала семейства скелета в класс экспозиции — yStack-словарь closet.json их не знает, оракул-зеркала печатают их как класс: ложные срабатывания «одежда душит»). Джага-ядро доработанных карт — в skeleton.juice одной строкой.) (1.27.0, 2026-11-29, волна «VOLT-АРСЕНАЛ» — приказ автора: «Продолжай осваивать арсенал наглых lewd тегов, развивай VOLT, позы, камеры, комбо, сочленение с дрессером, юри и прочее - что может понадобиться потом в сборке. Сделай так чтобы всё сука работало как будто ты дышишь - настолько просто». 24 modern-карты Y560–Y583 данбоору-first: паттерн = literal-данбоору-теги в голове + физика В27 + ракурс точкой зрения (В64); каналы В63 разведены ПО КАРТАМ — мортал-комбо одним приёмом закрыт арсеналом, а не запретом; каждая карта несёт комбо-блок (носители CR- × мех-группы × камерный кластер × дистанция × покрытие-в-позе × теги словаря-48 × полки closet × сок ≤200 × протокол коридора) — сочленение с дрессером машинное: pregarment катает по классу экспозиции, полки — из combo.closet; юри-пары Y580–Y583 — расширяют парный реестр (Y531–Y538 + 4): pair-геометрия В46.1, носитель-первый В47, garment_pair на каждой, NEG-юри-блок §14.1; КВОТА ПАРТИИ — В49 (мейн-юри ≤2, ОС/EXP — по заказу): реестр растёт, использование решает сборка. Все LAB до первого рендера — тир решает вердикт (урок Y531–Y538).) 1.28.0 (В66/Prose PLUS v3): паттерн-закон — каждое слово карты рисуется; метафора-объект (map/ledger/poem о теле, ткани, свете) в паттерне ЗАПРЕЩЕНА: карта с метафорой чинится здесь, вплетение 1:1 продолжает нести (замена автора: chest map → fabric stretched tight over the breasts). | 1.30.0 (2026-12-03, заказ Y SYSTEM RECOVERY): AFFECT-слой — шестой компонент Y-карты (Y584–Y600 несут полные affect-профили: 15 состояний/17 целей взгляда, клеймо «румянец и улыбка ×17» не повторено); affect_protocol: доставка facial_action/gaze_target/body_signal в POS/FACE (гейт affect 1.37.0), POV ≠ gaze (позиция зрителя ≠ направление взгляда), not_applicable для дальнего плана; tier_table — тир-зависимая выразительность (PG-13 минимум, R+ максимум, невербальная эротика взглядом-жестом на R+ слое при живом носителе В61); diversity_rules волны: ≥6 топологий/состояний, ≤3 архетипа, ≥4 цели взгляда, ≤65% D2+D3. Pattern карт НЕ менялся — история T5-40 read-only (sha-замок 18b679a1)",
   "cards": [
    {
     "id": "Y1",
@@ -26708,7 +26708,15 @@
      "pose": "one hand flat on the ledger, counting the drawer with the other",
      "pov": "камера за стойкой: линия фронта пиджака и кассовая лампа в первой трети",
      "camera": "CAM05_eye_level",
-     "profiling": "VOLT/A · BLAZER-BARE · use: R+ мейн/ОС (AFTER HOURS)"
+     "profiling": "VOLT/A · BLAZER-BARE · use: R+ мейн/ОС (AFTER HOURS)",
+     "affect": {
+      "emotion": "quiet satisfaction of a closed deal",
+      "facial_action": "eyebrows level, small confident smile, eyes narrowed slightly at the count",
+      "gaze_target": "down at the banknotes she squares",
+      "head_orientation": "tilted a few degrees down, focused",
+      "body_signal": "shoulders settled, one palm flat on the ledger",
+      "intensity": "noticeable"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -26754,7 +26762,15 @@
      "pose": "seated sideways at the booth corner, the sash feeding through her fists",
      "pov": "со стороны будки: разворот кимоно и линия пояса в первой трети",
      "camera": "CAM06_side",
-     "profiling": "VOLT/A · SASH-FEED · use: R+ мейн/гость (AFTER HOURS)"
+     "profiling": "VOLT/A · SASH-FEED · use: R+ мейн/гость (AFTER HOURS)",
+     "affect": {
+      "emotion": "relieved release after the last guest",
+      "facial_action": "brows easing, lips parting slightly, tired eyes softening",
+      "gaze_target": "down at her own fists feeding the sash",
+      "head_orientation": "bowed slightly toward the hands",
+      "body_signal": "shoulders dropping as the sash runs through",
+      "intensity": "noticeable"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -26800,7 +26816,15 @@
      "pose": "standing at the window wall, the robe's belt gathered in one fist",
      "pov": "прямо от окна: двойник силуэта на стекле, город за плечами",
      "camera": "CAM01_front",
-     "profiling": "VOLT/B · ROBE-SLIP · use: R+ мейн (AFTER HOURS)"
+     "profiling": "VOLT/B · ROBE-SLIP · use: R+ мейн (AFTER HOURS)",
+     "affect": {
+      "emotion": "calm arrival, the night finally hers",
+      "facial_action": "lids low, faint unforced smile",
+      "gaze_target": "far out the window at the city lights",
+      "head_orientation": "level, turned slightly to the glass",
+      "body_signal": "weight off one hip, loose open stance",
+      "intensity": "subtle"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -26847,7 +26871,15 @@
      "pose": "sitting on the bed's edge, crossed forearms holding the sheet",
      "pov": "от окна: свет за спиной, драпе простыни в первой трети кадра",
      "camera": "CAM08_back_to_camera",
-     "profiling": "EXQ/B · SHEET-EDGE · use: R+ EXQ-мейн (AFTER HOURS)"
+     "profiling": "EXQ/B · SHEET-EDGE · use: R+ EXQ-мейн (AFTER HOURS)",
+     "affect": {
+      "emotion": "sleepy softness at the edge of the bed",
+      "facial_action": "lids half-closed, small yawn-smile, lashes low",
+      "gaze_target": "nowhere in particular, drifting",
+      "head_orientation": "tipped to one shoulder",
+      "body_signal": "knees drawn up under the sheet",
+      "intensity": "subtle"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -26891,7 +26923,15 @@
      "pose": "sitting on the warm dryer top, one hand fanning the heat off her collarbone",
      "pov": "сбоку у машин: посадка на сушилке и волна жара в первой трети",
      "camera": "CAM06_side",
-     "profiling": "VOLT/C · DRYER-RIDE · use: R+ мейн (AFTER HOURS)"
+     "profiling": "VOLT/C · DRYER-RIDE · use: R+ мейн (AFTER HOURS)",
+     "affect": {
+      "emotion": "warm drowsy comfort of dryer heat",
+      "facial_action": "cheeks flushed from the heat, lazy smile, eyes heavy-lidded",
+      "gaze_target": "down at the tumbling laundry",
+      "head_orientation": "leaning on the machine's corner",
+      "body_signal": "hip resting against the warm metal",
+      "intensity": "noticeable"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -26938,7 +26978,15 @@
      "pose": "standing on the terrace, both palms slicking the wet hair back",
      "pov": "спереди: просвет ткани в первой трети, контровой дождь-блик",
      "camera": "CAM01_front",
-     "profiling": "VOLT/B · RAIN-SHEER · use: R+ мейн/гость (AFTER HOURS)"
+     "profiling": "VOLT/B · RAIN-SHEER · use: R+ мейн/гость (AFTER HOURS)",
+     "affect": {
+      "emotion": "melancholy distance in the rain",
+      "facial_action": "brows drawn slightly, lips still, no smile",
+      "gaze_target": "out into the rain, unfocused",
+      "head_orientation": "lifted toward the glass",
+      "body_signal": "arms crossed loosely at the rail",
+      "intensity": "subtle"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -26984,7 +27032,15 @@
      "pose": "one hand holding the costume's hanger hook, the other at the garter strap",
      "pov": "сбоку: тело в сатине против тёмных пайеток — контраст форм",
      "camera": "CAM06_side",
-     "profiling": "VOLT/C · HANGER-COSTUME · use: R+ мейн (AFTER HOURS)"
+     "profiling": "VOLT/C · HANGER-COSTUME · use: R+ мейн (AFTER HOURS)",
+     "affect": {
+      "emotion": "showwoman's poise between shows",
+      "facial_action": "chin up, knowing half-smile, one brow raised",
+      "gaze_target": "to the mirror, meeting her own eyes",
+      "head_orientation": "high, turned to profile",
+      "body_signal": "costume held out on the hanger like a verdict",
+      "intensity": "bright"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -27031,7 +27087,15 @@
      "pose": "silk robe slipped off one shoulder, the wine glass held in the other hand",
      "pov": "сбоку у окна: линия вина и складка халата в первой трети",
      "camera": "CAM06_side",
-     "profiling": "VOLT/B · ROBE-WINE · use: R+ мейн/гость (AFTER HOURS)"
+     "profiling": "VOLT/B · ROBE-WINE · use: R+ мейн/гость (AFTER HOURS)",
+     "affect": {
+      "emotion": "wistful sip at the end of the evening",
+      "facial_action": "lips at the glass rim, eyes closing briefly",
+      "gaze_target": "into the wine, then the window lights",
+      "head_orientation": "tilted back a fraction",
+      "body_signal": "one shoulder against the frame",
+      "intensity": "subtle"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -27077,7 +27141,15 @@
      "pose": "her arm reaching over her shoulder for the zipper pull",
      "pov": "сзади три четверти: линия молнии и изгиб руки в первой трети",
      "camera": "CAM02_profile",
-     "profiling": "VOLT/C · BACK-ZIP · use: R+ мейн (AFTER HOURS)"
+     "profiling": "VOLT/C · BACK-ZIP · use: R+ мейн (AFTER HOURS)",
+     "affect": {
+      "emotion": "stubborn focus on the stuck zipper",
+      "facial_action": "bitten lower lip, brows knit, one eye squinting",
+      "gaze_target": "over her own shoulder, watching the zipper path",
+      "head_orientation": "twisted back toward the zip",
+      "body_signal": "arm bent behind her, fingers working the pull",
+      "intensity": "noticeable"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -27123,7 +27195,15 @@
      "pose": "tray balanced on one hand, the bow tie pulled loose",
      "pov": "спереди: край выреза и поднос в первой трети, глаза поверх бокала",
      "camera": "CAM01_front",
-     "profiling": "VOLT/A · ZIP-HALF · use: R+ мейн (AFTER HOURS)"
+     "profiling": "VOLT/A · ZIP-HALF · use: R+ мейн (AFTER HOURS)",
+     "affect": {
+      "emotion": "giddy end-of-shift electricity",
+      "facial_action": "grin breaking wide, cheeks round, tired spark in the eyes",
+      "gaze_target": "to the last customer leaving",
+      "head_orientation": "bounced forward, ears of the headband swaying",
+      "body_signal": "one hand still raised in a wave",
+      "intensity": "bright"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -27170,7 +27250,15 @@
      "pose": "the towel clamped at her chest by one arm",
      "pov": "спереди: захват полотенца и серьга в первой трети, пар на плечах",
      "camera": "CAM01_front",
-     "profiling": "VOLT/B · TOWEL-CLAMP · use: R+ мейн (AFTER HOURS)"
+     "profiling": "VOLT/B · TOWEL-CLAMP · use: R+ мейн (AFTER HOURS)",
+     "affect": {
+      "emotion": "caught mid-thought, earring in palm",
+      "facial_action": "brows raised mid-removal, small o of the mouth",
+      "gaze_target": "at the earring in her open palm",
+      "head_orientation": "tilted down over the hand",
+      "body_signal": "towel re-clamped with one forearm",
+      "intensity": "noticeable"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -27216,7 +27304,15 @@
      "pose": "one hand still holding the wig backwards",
      "pov": "со стороны зеркала: своё отражение и стойка парика в первой трети",
      "camera": "CAM02_profile",
-     "profiling": "EXQ/C · WIG-OFF · use: R+ EXQ-мейн (AFTER HOURS)"
+     "profiling": "EXQ/C · WIG-OFF · use: R+ EXQ-мейн (AFTER HOURS)",
+     "affect": {
+      "emotion": "performer's aftermath, stage dust settling",
+      "facial_action": "smudged-lipstick smile, one brow up, mascara tired",
+      "gaze_target": "past the mirror into the empty seats",
+      "head_orientation": "thrown back slightly",
+      "body_signal": "wig held off like a hat after a bow",
+      "intensity": "noticeable"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -27263,7 +27359,15 @@
      "pose": "tray of last glasses balanced on one palm, the bow tie untied hanging",
      "pov": "спереди: вырез жилета и поднос в первой трети, крылья сложены спиной",
      "camera": "CAM01_front",
-     "profiling": "VOLT/A · VEST-BARE · use: R+ мейн-кин (AFTER HOURS)"
+     "profiling": "VOLT/A · VEST-BARE · use: R+ мейн-кин (AFTER HOURS)",
+     "affect": {
+      "emotion": "wrung out but still smiling",
+      "facial_action": "tired grin, eyes crescent-closed, exhale visible",
+      "gaze_target": "on the last glass she collects",
+      "head_orientation": "bowed to the tray",
+      "body_signal": "tray balanced on one palm, sweep of the bar",
+      "intensity": "noticeable"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -27309,7 +27413,15 @@
      "pose": "the brass-clasped ledger open under one palm, the black quill still in her fingers",
      "pov": "со стороны стойки: клапан обёртки и перо в первой трети",
      "camera": "CAM05_eye_level",
-     "profiling": "EXQ/A · LEDGER-WRAP · use: R+ OC (AFTER HOURS)"
+     "profiling": "EXQ/A · LEDGER-WRAP · use: R+ OC (AFTER HOURS)",
+     "affect": {
+      "emotion": "feline satisfaction, the night counted",
+      "facial_action": "slow blink, sharp small smile, fang at rest on the lower lip",
+      "gaze_target": "up at the watcher over the ledger's edge",
+      "head_orientation": "low, eyes up",
+      "body_signal": "one claw-finger pinning the tally",
+      "intensity": "noticeable"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -27353,7 +27465,15 @@
      "pose": "one knee sock pulled up by a thread from the grommet",
      "pov": "через зеркало: спина с люверсами и нити в первой трети",
      "camera": "CAM02_profile",
-     "profiling": "EXQ/C · CORSET-THREADS · use: R+ OC (AFTER HOURS)"
+     "profiling": "EXQ/C · CORSET-THREADS · use: R+ OC (AFTER HOURS)",
+     "affect": {
+      "emotion": "artisan absorption in the last grommet",
+      "facial_action": "tongue-tip at the corner of the mouth, eyes narrowed on the lace",
+      "gaze_target": "on the grommets, unblinking",
+      "head_orientation": "bent to the corset's line",
+      "body_signal": "elbows bowed wide by the lacing's tension",
+      "intensity": "focused"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -27397,7 +27517,15 @@
      "pose": "one strap hooked back on by a thumb, the other slipped off",
      "pov": "спереди: линия бретелек и палец в первой трети, город за стеклом",
      "camera": "CAM01_front",
-     "profiling": "EXQ/B · SLIP-STRAP · use: R+ OC (AFTER HOURS)"
+     "profiling": "EXQ/B · SLIP-STRAP · use: R+ OC (AFTER HOURS)",
+     "affect": {
+      "emotion": "caught reading at midnight, not sorry",
+      "facial_action": "blush on the cheeks, small fang at rest, caught half-smile",
+      "gaze_target": "down at the reader over the book's edge",
+      "head_orientation": "tilted down, eyes up",
+      "body_signal": "thumb catching the fallen strap",
+      "intensity": "noticeable"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -27443,7 +27571,15 @@
      "pose": "coiled halfway up the pole, one leg hooked high at the knee",
      "pov": "снизу линии витка: вес на шесте и кромка кропа в первой трети",
      "camera": "CAM03_from_below",
-     "profiling": "VOLT/C · POLE-AFTER · use: R+ мейн (AFTER HOURS)"
+     "profiling": "VOLT/C · POLE-AFTER · use: R+ мейн (AFTER HOURS)",
+     "affect": {
+      "emotion": "afterburn stillness, the set is over",
+      "facial_action": "blank-faced exhale, sweat line at the temple, eyes half-lidded",
+      "gaze_target": "at the single spotlight, thousand-yard",
+      "head_orientation": "hung slightly forward",
+      "body_signal": "one hand still curled on the pole",
+      "intensity": "subtle"
+     }
     },
     "combo": {
      "born": "AFTER HOURS, T5-40 живая сборка (2026-12-03, VENUS по живой сборке — концепт docs/CONCEPT-T5-40-AFTER-HOURS.md §6: «карты рождаются на VENUS по живой сборке с физикой якорей В27 — не авансом»; заказ GO-FOR-AFTER-HOURS 2026-12-03). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора, машина не подменяет.",
@@ -27503,6 +27639,28 @@
    "combo_realization": {
     "born": "В65, вердикт T5-36 2026-11-29 (дословно): «комбо камер и экспозиции особо не реализуется, а НАДО. НАДО шевелиться, понимаешь?»",
     "law": "Камерный кластер OPENER — исполнение карты, не пересказ: каждый слот несёт СВОЙ угол/дистанцию/POV (from below, over-shoulder, close on X, full body profile…); одинаковое POV соседних карт дедупится прозой (прецедент T5-29); экспозиция-комбо реализуется телом и светом в токенах. Вплетение (yStamp-стемы) необходимо, но не достаточно — разнообразие исполнения проверяет первый взгляд автора (AGENTS №8). Ракурс — точкой зрения, не словом «camera» (В64)."
+   },
+   "affect_protocol": {
+    "born": "2026-12-03, заказ Y SYSTEM RECOVERY: POSE, GAZE, AFFECT & HUMAN PRESENCE — y_assembly определял 5 компонентов, эмоционального слоя не было; Y584–Y600 не несли ни румянца, ни мимики, ни направления взгляда; дистанции D2×7 + D3×9; позы строились вокруг реквизита",
+    "law": "AFFECT — ШЕСТОЙ КОМПОНЕНТ modern Y-карты: {emotion (состояние, не поэтическое название кадра), facial_action (рисуемые признаки: брови/веки/щёки/губы — «deal-level»/«gentle-level» словами НЕ считаются), gaze_target (КУДА смотрит персонаж — ≠ POV камеры: зритель внизу перед ней не значит, что она смотрит вниз; голова и глаза согласованы), head_orientation, body_signal (жест-усилитель, не дубль позы), intensity (subtle/noticeable/bright/focused — не выкручивать каждую на максимум)}. Дальний план без читаемого лица — честный not_applicable с причиной; выразительность не обязана жить на лице (корпус/жест/движение). Доставка: facial_action/gaze_target/body_signal обязаны доезжать в POS/FACE (гейт affect, gates.json 1.37.0): «THESIS обещает эмоцию, POS её не несёт» = ошибка доставки. FACE-блок несёт рисуемые признаки, не только цвет глаз и stylized 2D anime face.",
+    "diversity_rules": {
+     "pose_topologies_min": 6,
+     "emotional_states_min": 6,
+     "same_archetype_max": 3,
+     "gaze_targets_min": 4,
+     "distances_d1_d6_min": 4,
+     "d2_d3_share_max": 0.65,
+     "neighbor_rule": "соседние карты не отличаются только реквизитом при одинаковой позе/взгляде/эмоции",
+     "note": "критерии качества БИБЛИОТЕКИ и новой волны, не насильная ротация эмоций в каждом батче: смысл — разнообразие, не квота ради квоты; «румянец и улыбка ×17» запрещена (заказ §5: нельзя исправить отсутствие эмоций тем, что теперь все краснеют и улыбаются)"
+    },
+    "tier_table": {
+     "born": "заказ автора 2026-12-03: «Проверь как ты используешь Y. Не штампуй новые, а переработай старые под КАЖДЫЙ рейтинг, который у нас есть. Меньше всего — для PG-13, БОЛЬШЕ всего — для R+»",
+     "law": "ТИР-ЗАВИСИМАЯ ВЫРАЗИТЕЛЬНОСТЬ: affect-слой пишется тем гуще, чем выше тир. PG-13 — минимум (одна лёгкая нота: subtle, взгляд осмысленный, мимика опциональна — читается жест/поза); R — средний слой (эмоция + взгляд + 1-2 признака лица, intensity subtle/noticeable); R+ — МАКСИМУМ работы: полная связка эмоция→лицо→глава→жест, взаимодействие со зрителем (eye contact / взгляд через плечо / смущение при пойманном взгляде / вызов), румянец и мимика уместны и размечены. Вербальная и невербальная эротика (заказ: «Разнообразие, эротика (вербальная и невербальная) и многое другое») живёт на R+ слое: взгляд как заявка, прикушенная губа как контакт, жест как приглашение — с В43/В61 носителем, не вместо него",
+     "PG-13": "subtle only · gaze осмыслен · мимика опциональна · affect допустим not_applicable на дальнем плане",
+     "R": "subtle/noticeable · эмоция заявлена · 1-2 признака лица · gaze_target обязателен",
+     "R+": "полная связка emotion→facial_action→gaze→body_signal · intensity до bright/focused · зритель может быть целью взгляда (POV ≠ gaze) · румянец/мимика размечены · невербальная эротика взглядом-жестом при живом носителе"
+    },
+    "wave_584_600": "17 карт, 15 состояний (satisfaction/release/calm/sleepy/warm-drowsy/melancholy/poise/wistful/stubborn/giddy/caught/aftermath/wrung-out/feline/absorption/caught-reading/afterburn), 17 целей взгляда, один архетип ≤1 — клеймо «румянец ×17» не повторено (румянец только Y599 + флеш жара Y588)"
    }
   }
  },

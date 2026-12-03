@@ -1,5 +1,5 @@
 {
- "version": "1.13.0",
+ "version": "1.13.1",
  "born": "2026-09-19",
  "reforged": "2026-09-21 (v1.2.0) — RENDER verdict T4-03 (author's eye on 24 renders): R 7/7 ✅, X 2/2 ✅, R+ 1/15 ❌ («еле-еле» P10), OC R+ 0/3 ❌. v1.1.0 made claims prompt-honest but put the weight on cameltoe/tape — tags the renderer will not draw. v1.2.0 is built from what the renders actually did: the edge reads through WET/SEE-THROUGH thin fabric with NO underlayer; cameltoe is flavor, never the claim. 2026-09-21 (v1.3.0) — техника-карта автора (rating-techniques.json v1.0.0): X counter_neg расширен блоком X Cut hold (блок 9: + penis, cum, uncensored, spread legs, nude lower body); закон суммы факторов (блок 8) и слой-карта живут в техника-карте и гейтятся отдельно (technique-layers) | 2026-10-08 (v1.5.0) — вердикт T4-25 (закон №14 NEG-смежности): through_fabric counter_neg разгружен от nipple-терминов. | 2026-10-12 (v1.7.0) — авторский приказ из чата (ретро-фикс T4-28, закон №25 «NEG-гигиена»): banned_terms в NEG (15 терминов: visible pantyline, topless, exposed breasts, naked, nude, bare breasts, nsfw, nipples through clothing, clothed nipples, extreme fanservice, exposed genitals, vulva, pubic hair, sex, sexual act); X-блок удалён из универсальной сборки NEG; through_fabric counter_neg = подслой-лок (bra/camisole/bandeau/undershirt), nudity-слой снят; on_skin держит nipples exposed/areola + подслой; R/PG13 counter_neg без exposed genitals.",
  "source": "author's tier table (2026-09-19) + 3.2 CARRIER_LIBRARY science + Claude-thread N30/N31 empirics + author's rating-techniques table (2026-09-21, X Cut hold блок 9)",
@@ -755,7 +755,72 @@
     "Carrier 2 (wrap последний виток) + Pose 2 (kneeling settle) + Interaction 2 (wrap в кулаке) + Exposure 2 (covered nipples под витком) = сумма 8 — T5-39 P01-класс, коридор A"
    ]
   },
-  "note": "Писец-слой (как В65 combo_realization): гейт не строится, критерий зрячий — сборщик читает матрицу при Y-сборке VENUS и сборке EARTH; квитанция печет счётчики signal-сумм уже сегодня (volt_run, claimFact, carrierTruth). Оценка результата — ТОЛЬКО вердикт автора (заказ 2026-12-03: «Мои визуальные вердикты — главный источник истины. Не подменяй их автоматической оценкой модели»). Матрица не переписывает render_law/sum_rules/nudeTruth/arsenal_law — она ИХ компонентная проекция: те же законы, разложенные по осям сборки."
+  "note": "Писец-слой (как В65 combo_realization): гейт не строится, критерий зрячий — сборщик читает матрицу при Y-сборке VENUS и сборке EARTH; квитанция печет счётчики signal-сумм уже сегодня (volt_run, claimFact, carrierTruth). Оценка результата — ТОЛЬКО вердикт автора (заказ 2026-12-03: «Мои визуальные вердикты — главный источник истины. Не подменяй их автоматической оценкой модели»). Матрица не переписывает render_law/sum_rules/nudeTruth/arsenal_law — она ИХ компонентная проекция: те же законы, разложенные по осям сборки.",
+  "calibration": {
+   "born": "2026-12-03, заказ SYSTEM REPAIR T5-40 §1.4 «Проверенные исторические ориентиры — не игнорируй прошлые авторские примеры»",
+   "law": "КАЛИБРОВОЧНЫЙ КОРПУС R+: рендер-подтверждённые автором примеры — эталон того, как носитель доезжает физикой, а не словами. Пять эталонов + один дефект-урок; каждый разбор = почему сработало (носитель + конструкция + камера в одну сторону).",
+   "cases": [
+    {
+     "id": "CAL-1",
+     "source": "T5-39 P23 (apron-only)",
+     "tokens": [
+      "apron only",
+      "covered only by the linen bib",
+      "no bra beneath",
+      "bare back"
+     ],
+     "carrier": "apron bib = primary cover (конструкция: физически заметный bib держит форму груди)",
+     "why_it_worked": "передник — ЕДИНСТВЕННАЯ одежда, bib физически работает покрытием, спина открыта, объект и зона согласованы"
+    },
+    {
+     "id": "CAL-2",
+     "source": "T5-39 P08 (tape/jacket)",
+     "tokens": [
+      "taped nipples",
+      "topless with tape"
+     ],
+     "carrier": "tape = primary (Закон 1 автора — hard-якорь)",
+     "why_it_worked": "тейп остаётся единственным прикрытием при полностью сползшей куртке; руки над головой открывают зону — HARD-канал + геометрия"
+    },
+    {
+     "id": "CAL-3",
+     "source": "T5-39 P18 (underboob)",
+     "tokens": [
+      "underboob",
+      "no bra"
+     ],
+     "carrier": "underboob = primary (body-геометрия) + тонкий топ единственная вещь",
+     "why_it_worked": "обе руки подняты за полкой, вес на носки, ткань и нижняя линия груди открываются ДВИЖЕНИЕМ, ракурс снизу — комбо, а не тег"
+    },
+    {
+     "id": "CAL-4",
+     "source": "T5-36 P20 (mid-change)",
+     "tokens": [
+      "mid-change",
+      "one sleeve",
+      "shirt caught at the elbow"
+     ],
+     "carrier": "PROCESS: рукав капканит руку — транзиентное состояние вещи",
+     "why_it_worked": "одна рука в рукаве, другая уже вне: состояние одежды физически неизбежно, поймано в середине действия"
+    },
+    {
+     "id": "CAL-5",
+     "source": "T5-40 P03 (slip-strap) — единственный подтверждённый R+ T5-40",
+     "tokens": [
+      "covered nipples by the slip's drape",
+      "no bra beneath the satin slip",
+      "deep cleavage at the slipped neckline"
+     ],
+     "carrier": "драп слипа = primary cover + открытый перед = openFront; бретелька поймана пальцем = interaction с носителем",
+     "why_it_worked": "обе бретельки сошли — слип ОБЯЗАН сползти; палец ловит одну, вторая висит; камера видит событие; 4 компонента в одну сторону"
+    },
+    {
+     "id": "CAL-DEFECT",
+     "source": "T5-40 16 из 17 R+ — НЕ доставлены",
+     "why_failed": "слова есть, физики нет: заявки на плечах/ключицах, процесс-носители без объекта, вторые панели глушат зону, Interaction за пересчёт денег, Composition за свет кассы; carrierTruth 17/17 при визуальном провале — гейты мерили токены"
+    }
+   ]
+  }
  },
  "rplus_acceptance": {
   "born": "2026-12-03, заказ AFTER HOURS: «R+ должен оцениваться по фактическому результату, а не по наличию слов R+ в промпте... Сделай систему фиксации ожидаемого эффекта и фактического результата»",

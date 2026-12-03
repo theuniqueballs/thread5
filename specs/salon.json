@@ -68,7 +68,7 @@
   {"id": "HS31", "shelf": "BR", "name": "Box Braids, Long, Beaded Tips", "pos": "long box braids with beaded tips"},
   {"id": "HS32", "shelf": "PX", "name": "Bixie Cut (Pixie-Shag Hybrid)", "pos": "bixie cut"},
   {"id": "HS33", "shelf": "WT", "name": "Wet Slick Low Bun, Stray Drip", "pos": "wet slick low bun with a stray drip"},
-  {"id": "HS34", "shelf": "MD", "name": "Volume Blowout, 80s Bounce", "pos": "voluminous blowout with 80s bounce"},
+  {"id": "HS34", "shelf": "MD", "name": "Volume Blowout, Layered Lift", "pos": "high-volume layered blowout, wide curled ends", "note": "v1.37.0 SYSTEM REPAIR T5-40 PHASE 6: «80s bounce» убран — десятилетнее обозначение не описание формы (ретро-дрейф лица T5-40 P25/P26, автор видел аниме 80–90-х); замена — геометрия объёма по заказу автора"},
   {"id": "HS35", "shelf": "LN", "name": "Micro-Fringe (Baby Bangs) + Long Straight", "pos": "micro-fringe with long straight hair"},
   {"id": "HS36", "shelf": "PX", "name": "Side Shave + Long Sweep-Over", "pos": "side shave with a long sweep-over"},
   {"id": "HS37", "shelf": "UP", "name": "Bubble Ponytail (Sectioned)", "pos": "sectioned bubble ponytail"},

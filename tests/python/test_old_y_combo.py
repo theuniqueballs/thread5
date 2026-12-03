@@ -47,7 +47,7 @@ class TestOldYCombo(unittest.TestCase):
         cls.old = {f"Y{i}": cls.cards[f"Y{i}"] for i in range(1, 513)}
 
     def test_versions(self):
-        self.assertEqual(self.cam["version"], "1.29.0")  # 1.29.0 — волна AFTER HOURS
+        self.assertEqual(self.cam["version"], "1.30.0")  # 1.30.0 — Y SYSTEM RECOVERY: affect-слой Y584–Y600 + affect_protocol + tier_table; 1.29.0 — волна AFTER HOURS
         self.assertIn("1.22.0", self.cam["y_cards"]["law"])
         self.assertIn("1.28.0", self.cam["y_cards"]["law"])  # 1.28.0 — В66 паттерн-закон (живёт в law навсегда); 1.23.0 — era-сплит (В52)
         notes = " ".join(str(e) for e in self.cam.get("changelog", []))
