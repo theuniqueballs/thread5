@@ -3821,23 +3821,58 @@ def check_ycover(slots, warns, fails, batch_no=-1, retro=False):
             continue
         # связка «объект на груди» / «поднят к груди»?
         bridged = any(b in pos_l for b in LIFT_BRIDGE)
-        on_zone = any(z in pos_l for z in breast_zs)
-        if bridged or on_zone:
+        # v1.37.0 (калибровка Y585 T5-40): объект, физически живущий на
+        # талии/в кулаках/на подушке (строка с объектом БЕЗ слов зоны
+        # груди), грудь не прикрывает — даже если ДРУГАЯ строка заявляет
+        # зону: «пояс сквозь кулаки + хвост на подушке» и «виток поверх
+        # груди» без моста = геометрический промах (автор: невозможно без
+        # описания, КАК пояс поднят и чем удерживается). Границы слов
+        # обязательны: «lap» ⊄ «lapel», «waist» ⊄ «waistline»
+        def _wb(word):
+            return re.compile(r"(?<![\w-])" + re.escape(word) + r"(?![\w-])")
+        obj_res = [_wb(o) for o in obj_hits]
+        zone_res = [_wb(z) for z in breast_zs]
+        WAIST_CONTEXT = [
+            "cushion", "lap", "waist", "fists", "feeding", "pooling",
+            "pooled", "navel", "hips", "midriff", "on the seat", "seat",
+            "her fists", "through her fists", "table",
+        ]
+        waist_res = [_wb(w) for w in WAIST_CONTEXT]
+        waist_lines = [
+            ln for ln in pos_lines_l
+            if any(rx.search(ln) for rx in obj_res)
+            and not any(rx.search(ln) for rx in zone_res)
+            and any(rx.search(ln) for rx in waist_res)
+        ]
+        # v1.37.0 (калибровка P11/Y589: false positive): полные вещи
+        # (платье/халат/фартук-bib) легально живут на бёдрах И закрывают
+        # грудь — hem на бёдрах не противоречит sheer-заявке на груди.
+        # Противоречие — только для КОРОТКИХ талиевых объектов, которые
+        # физически не дотягиваются до груди без моста: sash/belt/obi/
+        # band/ribbon (Y585-класс: пояс сквозь кулаки)
+        SHORT_WAIST_OBJS = {"sash", "belt", "obi", "band", "ribbon"}
+        short_objs = [o for o in obj_hits if o in SHORT_WAIST_OBJS]
+        if not short_objs:
+            waist_lines = []
+        on_zone = any(
+            any(rx.search(ln) for rx in zone_res) for ln in pos_lines_l)
+        if bridged or (on_zone and not waist_lines):
             st["ok"] += 1
             continue
-        # объект на талии/в руках БЕЗ моста к зоне — геометрический промах
-        waist_only = any(z in pos_l for z in waist_zs) and not on_zone
-        if waist_only or True:
+        if waist_lines and not bridged:
             st["geometry_miss"].append(s.sid)
             entry = (
                 s.sid, "y-cover",
                 f"cover_object карты {s.y_card} заявляет прикрытие груди "
-                f"(«{cov[:60]}»), но объект ({', '.join(obj_hits[:3])}) живёт "
-                "на талии/в руках/на подушке без связки к зоне — пояс на "
-                "талии не прикрывает соски; либо перестроить карту (объект "
-                "поднят к груди и удерживается), либо сменить вещь/класс "
-                "экспозиции — красивое название карты ≠ физическая геометрия "
-                "(SYSTEM REPAIR T5-40, PHASE 3: Y585)")
+                f"(«{cov[:60]}»), но объект ({', '.join(obj_hits[:3])}) "
+                "физически живёт на талии/в кулаках/на подушке "
+                "(«feeding through her fists / tail pooling on the "
+                "cushion») без связки «поднят к груди/удерживается» — "
+                "пояс на талии не прикрывает соски; либо перестроить "
+                "карту (объект поднят и удержан: «held taut across her "
+                "chest»), либо сменить вещь/класс экспозиции — красивое "
+                "название карты ≠ физическая геометрия (SYSTEM REPAIR "
+                "T5-40, PHASE 3: Y585)")
             (fails if hard_era else warns).append(entry)
     return st
 

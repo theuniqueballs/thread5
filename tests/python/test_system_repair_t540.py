@@ -880,3 +880,23 @@ class TestLabFixtures(unittest.TestCase):
 
 import json  # noqa: E402  (для фикстур выше)
 from collections import Counter  # noqa: E402
+
+
+class TestYCoverCalibration(unittest.TestCase):
+    """v1.37.0 калибровка yCover: Y585 (P07 T5-40) — единственный
+    геометрический промах ретро-фикстуры; границы слов («lap» ⊄ «lapel»);
+    полные вещи (hem на бёдрах) промахом не являются."""
+
+    def test_retro_y585_caught_p11_not(self):
+        text, header, slots = gates.parse_batch(
+            ROOT / "batches" / "T5-40.md")
+        warns, fails = [], []
+        st = gates.check_ycover(slots, warns, fails, batch_no=40, retro=True)
+        # Y585 P07 — авторский случай: пояс сквозь кулаки не прикрывает грудь
+        self.assertEqual(st["geometry_miss"], ["P07"])
+        self.assertTrue(any(w[1] == "y-cover" and w[0] == "P07"
+                            for w in warns))
+        # P04 (лацканы на зоне) и P11 (wet dress: hem на бёдрах легален
+        # для полных вещей) — НЕ промахи
+        self.assertNotIn("P04", st["geometry_miss"])
+        self.assertNotIn("P11", st["geometry_miss"])
