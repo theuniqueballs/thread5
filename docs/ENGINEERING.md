@@ -68,7 +68,7 @@ T5-25/T5-26, SO-07…10 и 3-значные Y-карты. Апгрейд 2026-11
 4. **validate.py** — проверки №1–№17 (№1–15 fail-ядро: спеки, реестры,
    отчёт≡квитанция, delivery-index, y-trust; №16/№17 — WARN-режим
    «пробуем»), ДО гейтов и в pre-commit.
-5. **gates.py** — 42 секции по `specs/gate-registry.json` («гейт →
+5. **gates.py** — 45 секций по `specs/gate-registry.json` («гейт →
    impl-код → тест → receiptField»); прогон `python3 tools/gates.py
    batches/T5-NN.md`.
 6. **квитанция** — `specs/gate-receipts/*.json` + `gate-report.md`
@@ -376,3 +376,19 @@ python — честность label↔fact в печи берётся у сер�
   приём несёт проза на живущей физике (rating-techniques 1.3.0, правило
   «какая физика несёт бугорок?»).
 
+**ПОДГОТОВКА AFTER HOURS (2026-12-03, заказ T5-40):** Guest System —
+новый тип происхождения мейн-слота (Guest: Имя в скобках шапки):
+specs/guest-roster.json (реестр: канон-ран + взрослость с источником +
+random_pool), гейт guestGate v1.36.0 (FAIL с T5-40: гость вне ростера /
+имя не последняя строка POS / Guest≠OC; эры уважают историю), валидатор
+№18 (целостность ростера + дизъюнктность с SO-ростером), парсер
+прилавка (T5Slot.guest); 19 py + 3 bun тестов. R+-матрица и критерии
+приёмки — rating-recipes 1.13.0 (rplus_matrix/rplus_acceptance,
+писец-слой). Концепт T5-40 (три направления) —
+docs/CONCEPT-T5-40-AFTER-HOURS.md; отчёт приёмки —
+docs/PREP-T5-40-AFTER-HOURS.md. Эксперимент финального перехода Motion —
+bot-forge/templates/MOTION-FINAL-ST.template.md (буквы имени на статике
+заглавника, не в видео). SO-25 v3 (Ana, R+ титульник по прямому заказу) —
+единственный титульник эры T5-39; Forge-аудит —
+bot-forge/audits/2026-12-03-FORGE-REFRESH.md (Mora получила недостающий
+MOTION-пак; миграция остальных ботов — под заказы рендера).

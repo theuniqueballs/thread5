@@ -1,4 +1,4 @@
-# MOTION-B10 - анимация B-10 · hover-лупы заставки · v1
+# MOTION-B10 - анимация B-10 · hover-лупы заставки + переходы двухкадровки + финальный переход (ЭКСПЕРИМЕНТ) · v2
 
 > **Собран полным паком с рождения, под ЗАКОН БОБОВ** (вердикт автора
 > 2026-11-04: ~2000 бобов ушли на один луп из-за перегруженного промпта на
@@ -8,26 +8,33 @@
 > движения «стойковые»: дыхание, хвост, крылья, записка - никакой сложной
 > хореографии; её физика - сдержанность, которая чуть-чуть выдаёт себя.
 >
+> **v2 (заказ AFTER HOURS 2026-12-03, фазы 5/6):** (1) заголовок v1
+> «Переходов двухкадровки НЕТ: кадра А (SO-AV) не существует» - УСТАРЕЛ
+> и снят: кадр А существует и собран - SO-25 «ЗАПИСКА ПОД ЖУРНАЛОМ»
+> (thread5, v2 PG-13 / v3 R+ титульник по заказу «верхняя планка R»);
+> (2) кадр Б двухкадровки для титульника - ST-05 «Записка подана»
+> (IE-B10 v2, дельта на рендер SO-25 v3): пара А+Б уходит в img2video
+> по стандарту B-05…B-09, порядок «кадр А → кадр Б → луп»; (3) добавлен
+> **финальный переход-ЭКСПЕРИМЕНТ** (не правило): цепочка ST-01 →
+> ST-02 → [ST-03 мост при необходимости] → ST-04 заглавник - по шаблону
+> bot-forge/templates/MOTION-FINAL-ST.template.md (буквы имени и фон
+> палитры уже живут на ST-04 статикой; переход их проявляет, не рисует).
+> Запуск эксперимента - только по слову автора.
+>
 > **Корневой закон B-07:** ни один пресет не описывает язык - только
 > физику. Пропов в промптах нет.
 >
-> **Переходов двухкадровки НЕТ:** кадра А (SO-AV) не существует - дорожка
-> SO не заказана автором (бриф 2026-12-03). Лупы ниже - заставка из одного
-> кадра. Если титульник будет заказан: ST-01 «Reception shift» (IE-B10) -
-> кандидат кадра Б; тогда добавить переходный пресет по стандарту
-> (B-08/B-09) и собрать луп в порядке «кадр А → кадр Б → луп».
->
 > Как работает: готовый рендер + промпт отсюда уходят вместе в
 > img2video-нейронку. На выходе - короткий почти-луп: на заставке при
-> наведении мышки она слегка двигается. База и анти-морф-хвост вшиты в
-> каждый пресет - скопировал → вставил → запустил. Кадр-источник остаётся
+> наведении мышки она слегка двигается. База и анти-морф-хвост вшиты
+> в каждый пресет - скопировал → вставил → запустил. Кадр-источник остаётся
 > статичным стоп-краном: луп делается ИЗ рендера, а не вместо него.
 >
 > **Хвост, крылья и веера-плавники в видео:** фирменная физика B-10, но
 > хвосты/крылья/плавники в видео-нейронках плывут, как жидкости (урок
 > хвостов B-08): пресеты помечены рискованными, поплыло - откат на
 > «Дыхание». Пресет «Записка» применим только к кадрам, где записка в
-> поле (ST-02/ST-03 из IE-B10) - руки в видео рискованнее всего.
+> поле (ST-02/ST-03/ST-05 из IE-B10) - руки в видео рискованнее всего.
 
 ## BASE
 ```
@@ -43,6 +50,32 @@ seamless loop, subtle motion only, everything else stays still, no morphing, fac
 ```
 morphing, warping, melting, face distortion, extra fingers, deformed hands, extra limbs, body rotation, walking, scene change, background change, zoom out, fast movement, jumping, text, watermark, logo, glitch
 ```
+
+## PRESET · Записка подана (переход двухкадровки, пара А+Б - ТИТУЛЬНИК)
+> Сюжет перехода: титульник SO-25 v3 (кадр А: упор на журнале, записка
+> под ним, платье распахнуто поверх кружева) → ST-05 «Записка подана»
+> (кадр Б: она поднимает записку и протягивает зрителю). Один сюжет,
+> три коротких медленных шага - «she wrote you a note» одним движением.
+> Руки - самый рискованный элемент (урок живых лупов): движение одно,
+> медленное, поплыло - откат на «Дыхание». Без «seamless loop» -
+> переход не зациклен.
+```
+3d model, no 2d, subtle animation, she lifts the folded pale lilac note from under the journal and holds it out toward the viewer, her eyes on the viewer, everything else stays still, no morphing, face stays consistent, no distortion, no camera shake
+```
+
+## PRESET · Финальный переход - ЭКСПЕРИМЕНТ (цепочка ST-01 → ST-02 → [ST-03] → ST-04 заглавник)
+> Эксперимент по шаблону MOTION-FINAL-ST.template.md (заказ 5.2):
+> Motion начинается с ST-01/ST-02, при необходимости мостится ST-03
+> (день→ночь), финальный кадр - ST-04 (заглавник: фон P74 + типографика
+> ANNETTE/ANA). Буквы имени НЕ рисуются видео-нейронкой - они уже на
+> ST-04; переход проявляет кадр. Запуск - ТОЛЬКО по слову автора
+> («собери финальный переход Ana»). Без «seamless loop» - переход
+> фиксируется на заглавнике (стоп-кран финала).
+```
+3d model, no 2d, subtle animation, she settles onto the title frame's pose, her fin-fans settle half-spread, the warm hall light softens into her own amber-honey colors, everything else stays still, no morphing, face stays consistent, no distortion, no camera shake
+```
+> NEG финального перехода = серийный NEG выше + `letter animation,
+> moving text, glowing letters, dissolving body, face swap`.
 
 ## PRESET · Дыхание (луп заставки, дефолт)
 > Самый дешёвый и самый безопасный: грудь дышит, всё остальное стоит.
@@ -68,11 +101,11 @@ morphing, warping, melting, face distortion, extra fingers, deformed hands, extr
 3d model, no 2d, subtle idle animation, the edges of her folded cyan-teal wings settle a fraction and hold, chest rises and falls with calm breathing, seamless loop, subtle motion only, everything else stays still, no morphing, face stays consistent, no distortion, no camera shake
 ```
 
-## PRESET · Записка (сигнатура, риск: руки)
+## PRESET · Записка (сигнатура, риск: руки - луп из ОДНОГО кадра)
 > Одно движение: большой палец прижимает сложенную записку к столу
 > плоско, один раз, медленно - руки всегда найдут работу, пока голос
-> собирается. Только для кадров с запиской в поле (ST-02/ST-03). Руки в
-> видео рискованнее всего; поплыло - откат на «Дыхание».
+> собирается. Только для кадров с запиской в поле (ST-02/ST-03).
+> Руки в видео рискованнее всего; поплыло - откат на «Дыхание».
 ```
 3d model, no 2d, subtle idle animation, her thumb presses the small folded note flat against the desk once, slowly, chest rises and falls with calm breathing, seamless loop, subtle motion only, everything else stays still, no morphing, face stays consistent, no distortion, no camera shake
 ```
@@ -98,6 +131,7 @@ morphing, warping, melting, face distortion, extra fingers, deformed hands, extr
 - the cyan fin-fans fold flat and hold | веера прижимаются и остаются - «нажали» (риск)
 - her thumb presses the folded note flat against the desk, once | большой палец прижимает записку - «голос собирается» (риск: руки)
 - she folds the note one corner smaller, slowly | сгиб записки ещё меньше - «руки нашли работу» (риск: руки; только кадры с запиской)
+- she lifts the folded note from under the journal and holds it out | поднимает записку из-под журнала и протягивает - «записка подана» (риск: руки; кадр Б титульника)
 - she aligns the gold pen parallel to the ledger edge | выравнивает перо к кромке - «перед трудным» (риск: руки)
 - her thumb smooths the pale lilac ribbon at her throat | большой палец разглаживает ленту - «собраться» (риск: руки)
 - she blinks once, slowly | один медленный блинк - самое безопасное движение лица

@@ -66,7 +66,7 @@ class TestSpecialCharterGate(unittest.TestCase):
         return st, warns, fails
 
     def test_spec_pin(self):
-        self.assertEqual(gates.GATES.get("version"), "1.35.0")  # 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)
+        self.assertEqual(gates.GATES.get("version"), "1.36.0")  # 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)
         self.assertEqual(self.cfg["applyFromSo"], 22)
         self.assertEqual(self.cfg["minQuoteChars"], 20)
         self.assertEqual(self.cfg["mode"], "fail")

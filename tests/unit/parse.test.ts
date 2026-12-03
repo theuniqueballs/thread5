@@ -161,11 +161,32 @@ describe('parseSlotHeader — чистая функция меты', () => {
       genre: null,
       experimental: false,
       character: null,
+      guest: null,
       rating: null,
       pose: null,
       yCard: null,
       palette: null,
     });
+  });
+
+  test('Guest System — «Guest: Имя» достаёт гостя, character остаётся полным', () => {
+    const h = parseSlotHeader('VOLT · Guest: Nicole Demara · R+ · Y513 · P40_AMBER_NIGHT');
+    expect(h.genre).toBe('VOLT');
+    expect(h.character).toBe('Guest: Nicole Demara');
+    expect(h.guest).toBe('Nicole Demara');
+    expect(h.rating).toBe('R+');
+    expect(h.yCard).toBe('Y513');
+  });
+
+  test('Guest System — обычный слот без гостя даёт guest: null', () => {
+    const h = parseSlotHeader('OC · Sol · R+ · Y521');
+    expect(h.guest).toBeNull();
+    expect(h.character).toBe('Sol');
+  });
+
+  test('Guest System — гостевая декларация с алиасом «Guest: Nicole ZZZ»', () => {
+    const h = parseSlotHeader('VOLT · Guest: Nicole ZZZ · R · Y561');
+    expect(h.guest).toBe('Nicole ZZZ');
   });
 
   test('Y-карта не путается с персонажем', () => {

@@ -2254,6 +2254,11 @@ def check_oc_canon(slots, warns, fails, batch_no=-1, retro=False, oc_names=()):
         toks = [t.strip() for t in s.paren.split("·")]
         # имя живёт во ВТОРОЙ позиции скобок (после жанра); рейтинги,
         # Y-карты и коды после имени — конец именной зоны
+        # v1.36.0 Guest System: «Guest: <имя>» — НЕ OC-заявка: это гостевой
+        # тип происхождения, его проверяет guestGate (check_guest_gate);
+        # ocCanonGate на гостевую декларацию не реагирует
+        if any(t.startswith("Guest:") for t in toks[1:]):
+            continue
         for t in toks[1:]:
             if (not t or t in {"R+", "R", "PG-13", "—"}
                     or re.match(r"^(Y\d|P\d{1,3}_|R\d|PL\d|CR-|H-|K\d|D\d)", t)):
@@ -3301,6 +3306,164 @@ def _token_has_stem(token, stems):
     return any(s in t for s in stems)
 
 
+def _guest_norm(name):
+    """v1.36.0 Guest System: нормализация имён гостей для сверки —
+    «Nicole Demara» == «nicole_demara» == «Nicole Demara» (пробелы и
+    подчёркивания равны, регистр не важен)."""
+    return re.sub(r"[\s_]+", " ", str(name or "").strip().lower()).strip()
+
+
+def load_guest_roster():
+    try:
+        return json.loads(
+            (ROOT / "specs" / "guest-roster.json").read_text(encoding="utf-8")
+        )
+    except Exception:
+        return {}
+
+
+def check_guest_gate(slots, warns, fails, batch_no=-1, retro=False,
+                     oc_names=()):
+    """v1.36.0 guestGate — GUEST SYSTEM (заказ AFTER HOURS 2026-12-03).
+
+    Guest — отдельный тип происхождения мейн-слота: персонаж с каноническим
+    Appearance из стороннего произведения. Проверяет:
+    - гость числится в specs/guest-roster.json (не исследован = FAIL);
+    - Guest не OC (имя не совпадает с активным каноном OC = FAIL);
+    - мужчина = FAIL (схема ростера принимает только female — двойной барьер);
+    - Guest в EXP — WARN-напоминание (только прямой заказ автора);
+    - запись вне случайного пула — WARN (только прямой заказ автора);
+    - имя гостя — ПОСЛЕДНЯЯ отдельная строка POS (pos_name записи);
+    - имя не дублируется в теле POS до финальной строки;
+    - Appearance-ран гостя вплетён ранними токенами (стемы в первых
+      строках POS — как канон-ран OC у check_oc_canon);
+    - запись usage партии — WARN-напоминание о синке после сдачи.
+    Эра: FAIL с T5-40 (applyFrom 40); T5-39 и старше — молчит; --retro —
+    WARN-ами; SO-файлы (batch_no=-1) — молчит (SO-дорожка = устав В62)."""
+    cfg = GATES.get("guestGate")
+    zero = {"mode": "silent", "guest_slots": 0, "unknown": 0,
+            "name_line": 0, "weave": 0, "random_pool_denied": 0}
+    if not cfg:
+        return zero
+    live = (not retro) and (0 <= batch_no >= int(cfg.get("applyFrom", 10 ** 9)))
+    if not live and not retro:
+        return zero
+    zero["mode"] = "FAIL" if live else "RETRO-WARN"
+    st = dict(zero)
+    roster = load_guest_roster()
+    index = {}
+    for g in roster.get("guests", []):
+        index[_guest_norm(g.get("canonical_name"))] = g
+        for a in g.get("aliases", []) or []:
+            index[_guest_norm(a)] = g
+    oc_set = {_guest_norm(n) for n in oc_names if n}
+    batch_label = f"T5-{batch_no}" if batch_no > 0 else None
+    for s in slots:
+        toks = [t.strip() for t in s.paren.split("·")]
+        guest_decl = None
+        for t in toks[1:]:
+            m = re.match(r"^[Gg]uest:\s*(.+?)\s*$", t)
+            if m:
+                guest_decl = m.group(1).strip()
+                break
+            if (not t or t in {"R+", "R", "PG-13", "X", "—"}
+                    or re.match(r"^(Y\d|P\d{1,3}_|R\d|PL\d|CR-|H-|K\d|D\d)", t)):
+                break
+        if not guest_decl:
+            continue
+        st["guest_slots"] += 1
+        canon_name = str(guest_decl)
+        # v1.36.0: Guest≠OC проверяется ДО поиска в ростере — имя OC в
+        # гостевой позиции это конфликт происхождения, а не «не исследован»
+        if _guest_norm(guest_decl) in oc_set:
+            (fails if live else warns).append(
+                (s.sid, "guest",
+                 f"Guest «{guest_decl}» не может быть OC: имя конфликтует "
+                 "с действующим каноном OC — происхождения не смешиваются "
+                 "(заказ 2026-12-03)"))
+            continue
+        entry = index.get(_guest_norm(guest_decl))
+        if entry is None:
+            st["unknown"] += 1
+            (fails if live else warns).append(
+                (s.sid, "guest",
+                 f"гость «{guest_decl}» не числится в specs/guest-roster.json — "
+                 "сначала исследовать (канонический Appearance + взрослый "
+                 "статус с источником), внести запись, потом строить слот "
+                 "(заказ AFTER HOURS 2026-12-03)"))
+            continue
+        canon_name = str(entry.get("canonical_name", ""))
+        if _guest_norm(canon_name) in oc_set:
+            (fails if live else warns).append(
+                (s.sid, "guest",
+                 f"Guest «{canon_name}» не может быть OC: имя конфликтует "
+                 "с действующим каноном OC — происхождения не смешиваются "
+                 "(заказ 2026-12-03)"))
+            continue
+        if str(entry.get("gender", "female")).lower() != "female":
+            (fails if live else warns).append(
+                (s.sid, "guest",
+                 "мужской Guest-персонаж запрещён (заказ 2026-12-03)"))
+            continue
+        if s.mark == "⚗":
+            warns.append(
+                (s.sid, "guest",
+                 "Guest в EXP-слоте — только по прямому заказу автора "
+                 "(заказ 2026-12-03); проверь бриф: заказ должен звучать "
+                 "в явном виде"))
+        adult = entry.get("adult", {}) or {}
+        if not entry.get("random_pool", False):
+            st["random_pool_denied"] += 1
+            warns.append(
+                (s.sid, "guest",
+                 f"«{canon_name}» вне случайного пула (adult.status="
+                 f"{adult.get('status', '?')}): использование — только "
+                 "прямым заказом автора, бросок по random_pool не легален"))
+        pos_name = str(entry.get("pos_name", "")).strip()
+        pos_lines = [ln for ln in (s.pos_lines or []) if ln.strip()]
+        last = pos_lines[-1].strip() if pos_lines else ""
+        if not pos_name:
+            (fails if live else warns).append(
+                (s.sid, "guest",
+                 f"запись «{canon_name}» без pos_name — ростер бит, починить "
+                 "до сборки (валидатор №18)"))
+        elif _guest_norm(last) != _guest_norm(pos_name):
+            st["name_line"] += 1
+            (fails if live else warns).append(
+                (s.sid, "guest",
+                 f"имя гостя — ПОСЛЕДНЯЯ отдельная строка POS: ожидался "
+                 f"«{pos_name}», последняя строка сейчас «{last[:48]}» "
+                 "(заказ 2026-12-03: не в середине, не дублировать)"))
+        body = " ".join(pos_lines[:-1]) if len(pos_lines) > 1 else ""
+        if pos_name and _guest_norm(pos_name) in _guest_norm(body):
+            warns.append(
+                (s.sid, "guest",
+                 "имя гостя дублируется в теле POS до финальной строки — "
+                 "имя живёт ровно один раз, последней строкой"))
+        run = str(entry.get("appearance_run", "") or "").lower()
+        stems = {w for w in re.findall(r"[a-z][a-z\-]{4,}", run)
+                 if w not in {"hair", "eyes", "skin"}}
+        early = " ".join((s.pos_lines or [])[:8]).lower()
+        hits = sum(1 for w in stems if w in early)
+        if stems and hits < max(2, len(stems) // 3):
+            st["weave"] += 1
+            warns.append(
+                (s.sid, "guest",
+                 f"канонический Appearance гостя «{canon_name}» вплетён "
+                 f"слабо ({hits}/{len(stems)} стемов в первых строках POS) — "
+                 "ран обязан ехать ранними токенами после «1girl, solo», "
+                 "как канон ОС (крафт T5-39 P03)"))
+        usage = entry.get("usage", []) or []
+        if usage and batch_label and \
+                not any(str(u.get("batch")) == batch_label for u in usage):
+            warns.append(
+                (s.sid, "guest",
+                 f"запись «{canon_name}» не несёт usage партии {batch_label} "
+                 "— после сдачи допиши {batch, slot, date, mode} в ростер "
+                 "(EARTH-чеклист сдачи)"))
+    return st
+
+
 def check_char_spec(slots, fails, warns, batch_no=-1):
     """Директива автора 2026-11-01 (рендер Hana для закрепления, чат):
     «ВЕЗДЕ должно быть указано ВСЁ о персонаже… палитра это епта не
@@ -3852,7 +4015,7 @@ def main():
         print(__doc__)
         sys.exit(0 if argv else 2)
     if argv[0] in ("-v", "--version"):
-        print(f"tools/gates.py v1.31.0 · specs/gates.json v{GATES.get('version', '?')}")
+        print(f"tools/gates.py v1.36.0 · specs/gates.json v{GATES.get('version', '?')}")
         sys.exit(0)
 
     # 2026-11-21: отчёт ИЗ квитанции — MD не перегоняет батч заново (это
@@ -3965,6 +4128,7 @@ def main():
     check_slot_format(slots, warns)
     check_oc_class_floor(slots, fails, warns, batch_no, oc_names)
     occanon_stats = check_oc_canon(slots, warns, fails, batch_no, retro, oc_names)  # v1.34.0 вердикт T5-38: OC без приказа запрещён
+    guest_stats = check_guest_gate(slots, warns, fails, batch_no, retro, oc_names)  # v1.36.0 Guest System (заказ AFTER HOURS)
     check_char_spec(slots, fails, warns, batch_no)
     # v1.18.0: уроки T5-29 (В39–В43) — FAIL-эра с T5-30, T5-29 и старше
     # задним числом не бьются (эра applyFrom 30); --retro показывает WARN-ами
@@ -4127,6 +4291,15 @@ def main():
             "mode": occanon_stats.get("mode", "silent"),
             "name_claims": occanon_stats.get("name_claims", 0),
             "unknown": occanon_stats.get("unknown", 0),
+            "retro": bool(retro),
+        },
+        "guest_gate": {  # v1.36.0 Guest System (заказ AFTER HOURS 2026-12-03)
+            "mode": guest_stats.get("mode", "silent"),
+            "guest_slots": guest_stats.get("guest_slots", 0),
+            "unknown": guest_stats.get("unknown", 0),
+            "name_line": guest_stats.get("name_line", 0),
+            "weave": guest_stats.get("weave", 0),
+            "random_pool_denied": guest_stats.get("random_pool_denied", 0),
             "retro": bool(retro),
         },
         "special_charter": {  # v1.31.0 В62 (тикет #9): устав SO-дорожки
@@ -4351,6 +4524,15 @@ def main():
         print(
             f"ocCanon [вердикт T5-38]: имя-заявок {occ['name_claims']} · "
             f"вне канона {occ['unknown']} · режим {occ['mode']}"
+        )
+    # v1.36.0 Guest System: печать в эре гостевых партий (или retro)
+    if receipt["guest_gate"].get("mode") != "silent":
+        gg = receipt["guest_gate"]
+        print(
+            f"guestGate [AFTER HOURS 2026-12-03]: Guest-слотов "
+            f"{gg['guest_slots']} · вне ростера {gg['unknown']} · имя-строка "
+            f"промахов {gg['name_line']} · слабое вплетение {gg['weave']} · "
+            f"вне пула {gg['random_pool_denied']} · режим {gg['mode']}"
         )
     for a, b, c in fails:
         print(f"  FAIL [{a}] {b}: {c}")

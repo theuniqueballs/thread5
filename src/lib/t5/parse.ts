@@ -12,7 +12,8 @@ export interface T5Slot {
   rawMeta: string; // "OC · Sol · R+ · PL163 · P52_MEIJI_DUSK"
   genre: string | null; // "OC" | "NICHE" | "VOLT" | "EXQUISITE" | "EXP"
   experimental: boolean; // ⚗ в шапке
-  character: string | null; // имя OC / раса ("Sol", "Cat-kin", "—")
+  character: string | null; // имя OC / раса / "Guest: Имя" (гость мейн-слота)
+  guest: string | null; // "Nicole Demara" — гость из «Guest: Имя» (Guest System, 2026-12-03)
   rating: string | null; // "PG-13" | "R" | "R+" | "X"
   pose: string | null; // "PL163"
   yCard: string | null; // "Y14" — Y-first (camera.json 1.13.0 y_assembly)
@@ -102,11 +103,17 @@ interface SlotHeader {
   genre: string | null;
   experimental: boolean;
   character: string | null;
+  guest: string | null;
   rating: string | null;
   pose: string | null;
   yCard: string | null;
   palette: string | null;
 }
+
+/** Guest System (заказ AFTER HOURS 2026-12-03): «Guest: Имя» в именной
+ * позиции слота — отдельный тип происхождения персонажа мейн-слота.
+ * character остаётся полной строкой (для отображения), guest — чистое имя. */
+const GUEST_DECL_RE = /^Guest:\s*(.+?)\s*$/iu;
 
 export function parseSlotHeader(rawMeta: string): SlotHeader {
   const parts = rawMeta.split('·').map((p) => p.trim()).filter(Boolean);
@@ -147,7 +154,15 @@ export function parseSlotHeader(rawMeta: string): SlotHeader {
     if (character === null && clean.length > 0 && clean !== '—') character = clean;
   }
 
-  return { genre, experimental, character, rating, pose, yCard, palette };
+  // Guest System (2026-12-03): гостевая декларация — отдельный тип
+  // происхождения; имя гостя вытаскивается из character-позиции
+  let guest: string | null = null;
+  if (character) {
+    const gm = character.match(GUEST_DECL_RE);
+    if (gm) guest = gm[1].trim();
+  }
+
+  return { genre, experimental, character, guest, rating, pose, yCard, palette };
 }
 
 function extractExpMarker(thesis: string | null): { letter: string | null; half: string | null } {

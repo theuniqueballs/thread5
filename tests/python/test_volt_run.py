@@ -70,7 +70,7 @@ class TestVoltRunSpec(unittest.TestCase):
         self.assertIn("В45", vr["born"])
 
     def test_gate_config(self):
-        self.assertEqual(self.gt["version"], "1.35.0")  # 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)  # 1.31.0 — specialCharter (тикеты #8/#9); 1.30.0 — carrierTruth (тикет #7/В61); 1.29.0 — nudeTruth (вердикт T5-35)
+        self.assertEqual(self.gt["version"], "1.36.0")  # 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)  # 1.31.0 — specialCharter (тикеты #8/#9); 1.30.0 — carrierTruth (тикет #7/В61); 1.29.0 — nudeTruth (вердикт T5-35)
         g = self.gt["voltRun"]
         self.assertEqual(g["applyFrom"], 35)
         self.assertEqual(g["mode"], "WARN")
@@ -78,8 +78,8 @@ class TestVoltRunSpec(unittest.TestCase):
         self.assertEqual(g["groupMin"], 2)
 
     def test_registry(self):
-        self.assertEqual(self.reg["version"], "1.12.0")  # 1.11.0 — label секций (тикет #10); 1.10.0 — specialCharter (тикеты #8/#9); 1.9.0 — carrierTruth (тикет #7/В61)
-        self.assertEqual(len(self.reg["gates"]), 44)  # 42 — +specialCharter (тикеты #8/#9); 41 — carrierTruth (тикет #7/В61)
+        self.assertEqual(self.reg["version"], "1.13.0")  # 1.11.0 — label секций (тикет #10); 1.10.0 — specialCharter (тикеты #8/#9); 1.9.0 — carrierTruth (тикет #7/В61)
+        self.assertEqual(len(self.reg["gates"]), 45)  # 44 — +guestGate (заказ AFTER HOURS 2026-12-03)  # 42 — +specialCharter (тикеты #8/#9); 41 — carrierTruth (тикет #7/В61)
         row = next(g for g in self.reg["gates"] if g["section"] == "voltRun")
         self.assertEqual(row["impl"], ["check_volt_run"])
         self.assertEqual(row["receiptField"], "volt_run")

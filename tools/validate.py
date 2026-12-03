@@ -119,6 +119,8 @@ REQUIRED_GATES_KEYS = [
     "specialCharter",
     # эра 1.34.0 (вердикт T5-38): реестр догоняет живые гейты
     "skinCast", "ocCanonGate",
+    # эра 1.36.0 (заказ AFTER HOURS 2026-12-03): Guest System — гости мейн-слотов
+    "guestGate",
 ]
 
 # режим CI: без проверки хука (в раннере хука нет — проверка №8 не про него)
@@ -692,6 +694,99 @@ def main():
             )
         else:
             print("палитры (№17): самозапретов 0 — суть волн не гасится")
+
+    # ── №18 (заказ AFTER HOURS 2026-12-03): целостность guest-roster.json ─
+    gr_path = SPEC / "guest-roster.json"
+    if gr_path.is_file():
+        try:
+            gr = json.loads(gr_path.read_text(encoding="utf-8"))
+        except Exception as e:
+            fail(f"guest-roster.json: битый JSON — {e} (проверка №18)")
+        else:
+            ids, names_norm = [], {}
+            def _gn(x):
+                return re.sub(r"[\s_]+", " ", str(x or "").strip().lower()).strip()
+            for g in gr.get("guests", []):
+                gid = str(g.get("id", "")).strip()
+                if not gid:
+                    fail("guest-roster.json: запись без id (проверка №18)")
+                elif gid in ids:
+                    fail(f"guest-roster.json: дубль id {gid} (проверка №18)")
+                ids.append(gid)
+                cname = str(g.get("canonical_name", "")).strip()
+                if not cname:
+                    fail(f"guest-roster.json [{gid}]: пустой canonical_name (проверка №18)")
+                for label in [cname] + [a for a in (g.get("aliases") or []) if a]:
+                    key = _gn(label)
+                    if key in names_norm and names_norm[key] != gid:
+                        fail(
+                            f"guest-roster.json: коллизия имён «{label}» "
+                            f"(записи {names_norm[key]} и {gid}) — дубликаты "
+                            "из-за написания/алиасов запрещены (проверка №18)")
+                    names_norm.setdefault(key, gid)
+                if str(g.get("gender", "female")).lower() != "female":
+                    fail(
+                        f"guest-roster.json [{gid}]: мужской Guest запрещён "
+                        "(заказ 2026-12-03; ростер принимает только female — "
+                        "проверка №18)")
+                adult = g.get("adult", {}) or {}
+                if adult.get("status") not in ("confirmed", "unconfirmed"):
+                    fail(
+                        f"guest-roster.json [{gid}]: adult.status обязан быть "
+                        "confirmed|unconfirmed (проверка №18)")
+                if not str(adult.get("basis", "")).strip():
+                    fail(
+                        f"guest-roster.json [{gid}]: пустой basis взрослости — "
+                        "возраст по внешности не определяется, источник обязателен "
+                        "(проверка №18)")
+                if g.get("random_pool") and adult.get("status") != "confirmed":
+                    fail(
+                        f"guest-roster.json [{gid}]: random_pool=true при "
+                        "adult.status!=confirmed — случайный пул только для "
+                        "однозначно подтверждённых взрослых (проверка №18)")
+                pos_name = str(g.get("pos_name", "")).strip()
+                if not pos_name or re.search(r"\s", pos_name):
+                    fail(
+                        f"guest-roster.json [{gid}]: pos_name обязателен и без "
+                        "пробелов (одно слово — последняя строка POS; "
+                        "проверка №18)")
+                if not str(g.get("appearance_run", "")).strip():
+                    fail(
+                        f"guest-roster.json [{gid}]: пустой appearance_run — "
+                        "повторное использование не должно требовать "
+                        "повторного исследования (проверка №18)")
+                if not str(g.get("franchise", "")).strip():
+                    fail(
+                        f"guest-roster.json [{gid}]: пустой franchise (проверка №18)")
+            # гости не пересекаются с OC-каноном: Guest≠OC (происхождения)
+            try:
+                oc = json.loads((SPEC / "oc-canon.json").read_text(encoding="utf-8"))
+                oc_norm = {_gn(k) for k, v in oc.get("ocs", {}).items()
+                           if v.get("active", True)}
+                for g in gr.get("guests", []):
+                    if _gn(g.get("canonical_name")) in oc_norm:
+                        fail(
+                            f"guest-roster.json [{g.get('id')}]: «{g.get('canonical_name')}» "
+                            "числится в oc-canon — Guest не может быть OC "
+                            "(проверка №18)")
+            except FileNotFoundError:
+                pass
+            # Guest Roster ≠ SO-ростер: имена не пересекаются (системы разные,
+            # правила имени противоположны — одна запись не может жить в обеих)
+            try:
+                so = json.loads((SPEC / "special-roster.json").read_text(encoding="utf-8"))
+                so_norm = {_gn(g.get("name")) for g in so.get("guests", []) if g.get("name")}
+                for g in gr.get("guests", []):
+                    if _gn(g.get("canonical_name")) in so_norm:
+                        fail(
+                            f"guest-roster.json [{g.get('id')}]: «{g.get('canonical_name')}» "
+                            "числится в special-roster (SO-ростер) — системы "
+                            "не смешиваются (проверка №18)")
+            except FileNotFoundError:
+                pass
+            if not fails:
+                print(f"guest-roster (№18): записей {len(ids)} · коллизий 0 · "
+                      "взрослость/pos_name/ран на месте")
 
     # ── вердикт ──────────────────────────────────────────────────────────
     if fails:
