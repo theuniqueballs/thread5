@@ -1,5 +1,5 @@
 {
- "version": "1.13.1",
+ "version": "1.14.0",
  "born": "2026-09-19",
  "reforged": "2026-09-21 (v1.2.0) — RENDER verdict T4-03 (author's eye on 24 renders): R 7/7 ✅, X 2/2 ✅, R+ 1/15 ❌ («еле-еле» P10), OC R+ 0/3 ❌. v1.1.0 made claims prompt-honest but put the weight on cameltoe/tape — tags the renderer will not draw. v1.2.0 is built from what the renders actually did: the edge reads through WET/SEE-THROUGH thin fabric with NO underlayer; cameltoe is flavor, never the claim. 2026-09-21 (v1.3.0) — техника-карта автора (rating-techniques.json v1.0.0): X counter_neg расширен блоком X Cut hold (блок 9: + penis, cum, uncensored, spread legs, nude lower body); закон суммы факторов (блок 8) и слой-карта живут в техника-карте и гейтятся отдельно (technique-layers) | 2026-10-08 (v1.5.0) — вердикт T4-25 (закон №14 NEG-смежности): through_fabric counter_neg разгружен от nipple-терминов. | 2026-10-12 (v1.7.0) — авторский приказ из чата (ретро-фикс T4-28, закон №25 «NEG-гигиена»): banned_terms в NEG (15 терминов: visible pantyline, topless, exposed breasts, naked, nude, bare breasts, nsfw, nipples through clothing, clothed nipples, extreme fanservice, exposed genitals, vulva, pubic hair, sex, sexual act); X-блок удалён из универсальной сборки NEG; through_fabric counter_neg = подслой-лок (bra/camisole/bandeau/undershirt), nudity-слой снят; on_skin держит nipples exposed/areola + подслой; R/PG13 counter_neg без exposed genitals.",
  "source": "author's tier table (2026-09-19) + 3.2 CARRIER_LIBRARY science + Claude-thread N30/N31 empirics + author's rating-techniques table (2026-09-21, X Cut hold блок 9)",
@@ -846,5 +846,196 @@
    "accumulation": "delivery-stats каналы + y-trust карты + rating-delta классификация (оракул) — существующие накопители; матрица добавляет компонентную разметку классов ремонта (repair_t5_39 → компоненты)",
    "verdict_supremacy": "старые вердикты не переписываются (LAWS §9); автоматическая оценка не подменяет автора (заказ 2026-12-03)"
   }
+ },
+ "score_model": {
+  "born": "2026-12-05, приказ автора «работа на ночь»: сверка рейтингов Yodayo с факт-тирами автора, Y-структуры получают вес рейтинга (rating score), шкала 0–120 — «видно соски = 120 (X); бельё + суггестивная поза + ракурс ≈ 110; мало — добавь один сегмент и карта рейтингом выше». Реконструкция днём 2026-12-05: оригинал ночи потерян при перезапуске песочницы (локальные коммиты без пуша — двойная потеря 04–05.12); восстановлен по якорям scripts/anchors-2026-12-05.json (80 слотов: POS + факт-тир автора + скор ночи), калибровочному отчёту базы ночи download/rating-score-calibration-2026-12-05.md и архитектурным слоям ночного отчёта; калибровка реконструкции превзошла оригинал: 52/80 (65%) против 44/80, живая данбоору-эра 35/47 (74%) против 32/47",
+  "scale_max": 120,
+  "bands": {
+   "SFW": [
+    0,
+    5
+   ],
+   "PG13": [
+    6,
+    34
+   ],
+   "R": [
+    35,
+    80
+   ],
+   "RPLUS": [
+    81,
+    119
+   ],
+   "X": [
+    120,
+    120
+   ]
+  },
+  "yodayo_scale": {
+   "born": "сверка шкал Yodayo, 2026-12-05",
+   "map": {
+    "SFW": "PG",
+    "PG13": "PG-13",
+    "R": "R",
+    "RPLUS": "R (риск limited visibility)",
+    "X": "не публикуется (explicit)"
+   },
+   "law": "платформа Yodayo публикует PG / PG-13 / R; explicit (наш X, 120) не публикуется вовсе; наш R+ живёт как R с риском limited visibility — сверка по всем 80 якорям базы калибровки"
+  },
+  "anchors": [
+   {
+    "name": "author_nipples",
+    "law": "приказ 2026-12-05: «у неё видно соски — это 120»",
+    "pos": "1girl, solo, bare breasts, nipples exposed",
+    "score": 120,
+    "tier": "X"
+   },
+   {
+    "name": "author_combo",
+    "law": "приказ 2026-12-05: «бельё, суггестивная поза и др. — в районе 110»",
+    "pos": "1girl, solo, lingerie, wet clothes, tight clothes, camera between her knees, from below",
+    "score": 108,
+    "tier": "R+"
+   },
+   {
+    "name": "author_tape",
+    "law": "закон автора 2026-11-26: топлес+тейп — уже R+",
+    "pos": "1girl, solo, topless with tape",
+    "score": 93,
+    "tier": "R+"
+   }
+  ],
+  "weights": {
+   "b": 9,
+   "x": 19,
+   "tape": 34,
+   "crotch": 16,
+   "hard": 31,
+   "soft": 16,
+   "r": 19,
+   "r2": 25,
+   "pg": 8,
+   "amp": 9,
+   "under": 0,
+   "claim": 3,
+   "claim_r": 5,
+   "carrier": 28,
+   "nude": 14,
+   "wet": 15,
+   "handbra": 0,
+   "poetic": 4,
+   "pair": 20,
+   "corridor_a": 20,
+   "breastread": 7,
+   "bareline": 10,
+   "bare": 0,
+   "hand": 12,
+   "point": 11,
+   "strap": 14,
+   "no_bra": 16,
+   "panel_off": 1,
+   "only_cover": 7,
+   "zone_bare": 6
+  },
+  "laws": {
+   "x_override": "X-токен без прикрытия = 120 фикс — состояние, не градиент (соски видны). Прикрытие = hard (covered/clothed nipples) | handbra-холд | tape | коридор A | point | бельё R-слоя | only-панель → мягкий X, потолок 119",
+   "tape_law": "чистый тейп без примесей (без soft/crotch/bare_eff/wet_sheer/point) = 93 ровно — закон автора verbatim; тейп с примесями — от пола 93 линейно",
+   "combo_floor": "crotch-фрейминг + бельё R-слоя = пол 108 (якорь приказа: камера между ляшек + бельё)",
+   "rplus_floors": "handbra | pair (юри-контакт В47) | bare_eff + холд (point/strap/hand) | only_cover + ню-состояние (no_bra/r2/direct_nude) = пол 81",
+   "r_layer": "В43 R-слой: bareClaim / breastRead / bareLineRead / rTokens / R-токены / no-bra-субстрат / снятая панель (offMarker у панели) / point / strap → потолок 80",
+   "pg_layer": "pg-сигналы ≥2 | усилители bumps | коридор B | холд | коридор A | bare-зона → потолок 34",
+   "substrate_dedup": "«no bra» / «braless» / «without underlayer» гасит ношенный bra в R-стеке и under-стеке — урок ночи: субстрат считался дважды",
+   "poetic_gate": "В57 nudeTruth: поэтическое отрицание («nothing underneath … but») — не носитель; bare-заявка скор-фактор только при directNude / wetSheerSkin / handbra-холде",
+   "zone_bare": "«bare legs/thighs/shoulders/arms/midriff/belly/waist/calves/back» — PG-слой состава (В43 «бёдра сквозь ткань»), вне сигнальных словарей tiers",
+   "claim_bonus": "заявка слота (R+/R) — малый вес: слот с заявкой ≥ PG-13 обязан нести состав (канон формата), но заявка ≠ факт — слабый скор-фактор",
+   "carrier_cert": "carrierTruth strict-скан (В61, v1.37.0): counted ≥ 2 и primary ≥ 1 — данбоору-носители читаются скором (глубина ночного отчёта)",
+   "r2_layer": "rTokens В43 (wet_skin/tan lines/партнёр-геометрия) — R-слой состава, читается по всему POS"
+  },
+  "corridor_a": [
+   "hands covering chest",
+   "arms covering chest",
+   "handbra",
+   "hand bra",
+   "taped nipples",
+   "topless with tape",
+   "towel mid-catch",
+   "towel caught",
+   "towel slipping",
+   "towel only",
+   "naked apron",
+   "apron only",
+   "shirt as the only",
+   "worn as the only shirt",
+   "held to her chest",
+   "against her chest",
+   "over her chest",
+   "covering her chest",
+   "at her chest",
+   "breast line",
+   "pressed flat against her own chest",
+   "palm pressed flat",
+   "palm pressed",
+   "holding the dress front",
+   "holding the dress",
+   "book against",
+   "cup against",
+   "bundled cloth",
+   "cloth hugged",
+   "tail wrapped",
+   "dress front pressed",
+   "pressed flat holding"
+  ],
+  "corridor_b": [
+   "from below",
+   "low angle",
+   "slight from below",
+   "between knees",
+   "between her knees",
+   "door gap",
+   "through the door",
+   "straddle",
+   "straddling",
+   "settle",
+   "kneel",
+   "kneel-back",
+   "mid-lift",
+   "mid-catch",
+   "mid-pull",
+   "mid-turn",
+   "mid-action",
+   "waistband",
+   "hem lifted",
+   "hem pinned",
+   "hem tucked",
+   "hem riding",
+   "lean back",
+   "leaning back",
+   "slipping strap",
+   "strap slip",
+   "slid off one shoulder",
+   "sliding off one shoulder",
+   "mid-run",
+   "mid-step",
+   "pov"
+  ],
+  "calibration": {
+   "born": "2026-12-05 (реконструкция; база ночи — см. born)",
+   "corpus": "T5-35 ×30 + T5-36 ×3 + T5-38 ×33 + T5-39 ×14 = 80 послотовых якорей (факт-тиры автора)",
+   "result": {
+    "total": "52/80 (65%)",
+    "live_danbooru": "35/47 (74%)",
+    "mad_vs_night_engine": 10.2
+   },
+   "night_baseline": {
+    "total": "44/80 (55%)",
+    "live_danbooru": "32/47 (68%)"
+   },
+   "report": "download/rating-score-calibration-2026-12-05.md (полная таблица базы ночи)"
+  }
+ },
+ "changelog_v1_14_0": {
+  "born": "2026-12-05 (реконструкция после потери)",
+  "law": "score_model 1.14.0: шкала 0–120, X-оверрайд 120 (соски без прикрытия), закон тейпа 93, комбо-пол 108 (crotch+бельё), R+-полы 81 (handbra/pair/bare_eff+hold/only_cover), мягкий X (потолок 119 при прикрытии), В43 R-слой в капах, субстрат-дедуп no-bra, poetic-гейт В57, bare-зоны PG-слоя, carrierTruth strict-скан В61, claim-бонус; коридорные словари CORRIDOR_A/B перенесены в спеку (единый носитель для печи и прилавка); зеркала: gates.py rating_score() + oracle-engine.ts ratingScore() + якоря приказа; калибровка реконструкции: 52/80 (65%) против ночи 44/80, живая эра 35/47 (74%) против 32/47"
  }
 }

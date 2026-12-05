@@ -200,6 +200,688 @@ export function rateTextLite(text: string): LiteVerdict {
   };
 }
 
+/* ════════════ RATING SCORE 1.14.0 — словари зеркала (сгенерировано ════════════
+ * Эквивалент specs/rating-recipes.json score_model + tiers + specs/gates.json
+ * ratingTruth/nudeTruth/carrierTruth. Сверку держит tests/unit/rating-score.test.ts.
+ * НЕ править руками: источник — спеки, регенерация — scripts/gen-ts-score-dict.py. */
+// tiers.X.signals
+const SCORE_X_SIG = [
+  "nipples through clothing",
+  "nipples",
+  "topless",
+  "exposed breasts",
+  "naked",
+  "nude",
+  "bare breasts",
+  "nsfw",
+];
+// tiers.RPLUS.signals_hard
+const SCORE_RPLUS_HARD = [
+  "covered nipples",
+  "taped nipples",
+  "topless with tape",
+  "handbra",
+  "visible pantyline",
+  "clothed nipples",
+];
+// tiers.RPLUS.signals
+const SCORE_RPLUS_SOFT = [
+  "arms covering chest",
+  "hauling the garment with both fists",
+  "straps covering the chest's bare line",
+];
+// tiers.R.signals
+const SCORE_R_SIG = [
+  "lingerie",
+  "panties",
+  "bra",
+  "underwear",
+  "upskirt",
+  "erotic pose",
+  "microbikini",
+  "garter belt",
+  "thong",
+  "boyshorts",
+  "pantyshot",
+];
+// tiers.PG13.signals
+const SCORE_PG13_SIG = [
+  "sexy outfit",
+  "bikini",
+  "cleavage",
+  "thighs",
+  "off-shoulder",
+  "bare shoulders",
+  "short shorts",
+  "miniskirt",
+  "midriff",
+  "zettai ryouiki",
+  "thighhighs",
+];
+// tiers.RPLUS.mechanisms.bumps.amplifiers
+const SCORE_AMPS = [
+  "wet clothes",
+  "tight clothes",
+  "extreme fanservice",
+  "cameltoe",
+  "camel toe",
+];
+// bumps.counter_neg
+const SCORE_UNDER = [
+  "bra",
+  "camisole",
+  "bandeau",
+  "undershirt",
+];
+// gates.ratingTruth.tapeEvidence
+const RT_TAPE = [
+  "taped nipples",
+  "x-tape cross",
+  "tape cross over each nipple",
+  "topless with tape",
+  "taped",
+  "pasties",
+];
+// ratingTruth.crotchFocus
+const RT_CROTCH = [
+  "cameltoe",
+  "camel toe",
+  "visible pantyline",
+  "panty line",
+  "camera between her knees",
+  "camera between the knees",
+  "between her knees into the camera",
+  "riding narrow at the cleft",
+  "narrow at the cleft",
+];
+// ratingTruth.pointRead
+const RT_POINT = [
+  "two soft points reading",
+  "soft points reading",
+  "points reading against",
+  "two soft crests reading",
+  "two soft crests through",
+  "two soft crests across",
+  "nipple bumps",
+  "crests printing through",
+  "soft crests reading",
+];
+// ratingTruth.strapOnly
+const RT_STRAP = [
+  "straps covering the chest",
+  "bare chest",
+];
+// ratingTruth.bareClaim
+const RT_BARE = [
+  "nothing underneath",
+];
+// ratingTruth.handHold
+const RT_HAND = [
+  "fists",
+  "hauling",
+  "haul of",
+  "hauled",
+  "gripping",
+  "arms covering chest",
+];
+// ratingTruth.breastRead
+const RT_BREASTREAD = [
+  "breast shape",
+  "chest line",
+  "breast line",
+];
+// ratingTruth.bareLineRead
+const RT_BARELINE = [
+  "chest's bare line",
+  "bare line of the chest",
+];
+// ratingTruth.pairContact
+const RT_PAIR_CONTACT = [
+  "the saliva thread",
+  "deep kiss",
+  "latched onto the other's chest",
+  "pressing her own chest into the other's open palm",
+  "lips at her ear",
+  "foreheads pressed together",
+  "spine against the chest behind",
+  "hands laced together at the glass",
+  "lips at the other's nape",
+  "mouth wide open around the crest",
+  "palms flat and warm on the bare ribs",
+  "hands sliding under the other's top",
+];
+// ratingTruth.panels
+const RT_PANELS = [
+  "dress",
+  "top",
+  "tee",
+  "bib",
+  "halter",
+  "corset",
+  "tulle",
+  "organza",
+  "kimono",
+  "robe",
+  "veil",
+  "pinafore",
+  "apron",
+  "tank",
+  "sundress",
+  "jersey",
+  "wetsuit",
+  "rash guard",
+  "shirt",
+  "blouse",
+  "raincoat",
+  "leotard",
+  "bodysuit",
+  "sweater",
+];
+// ratingTruth.offMarkers
+const RT_OFF_MARKERS = [
+  "peeled",
+  "out of the sleeves",
+  "caught at the elbow",
+  "slipping off",
+  "off one shoulder",
+  "half-off",
+  "unbuckled",
+  "sagging",
+  "pushed to both elbows",
+  "slid to the elbows",
+  "worn open",
+  "cardigan off",
+];
+// ratingTruth.rTokens (все группы)
+const RT_R2_TOKENS = [
+  "astride the seated",
+  "astride the viewer",
+  "bare back",
+  "down the ribs",
+  "hand-span from the lens",
+  "held mid-dip",
+  "leaving the back bare",
+  "legs raised and crossed at the ankle above the hips",
+  "over the missing arm",
+  "sheeting down the ribs",
+  "sunburned shoulder",
+  "tan lines",
+  "the back bare",
+  "wet skin",
+];
+// nudeTruth.directNude
+const NT_DIRECT_NUDE = [
+  "nude",
+  "naked",
+  "topless",
+  "bare chest",
+  "bare breasts",
+  "bare torso",
+  "breasts bared",
+  "chest bared",
+  "bare underneath",
+  "nude underneath",
+  "naked underneath",
+  "bare under the",
+  "nude under the",
+  "naked under the",
+  "covered only by",
+  "only cover in the frame",
+  "only cover",
+  "bare skin",
+  "pasties",
+  "nipple tape",
+  "taped nipples",
+];
+// nudeTruth.wetSheerSkin
+const NT_WET_SHEER = [
+  "wet sheer",
+  "sheer wet",
+  "soaked cloth",
+  "wet cloth",
+  "plastered to the skin",
+  "sealed to the skin",
+  "see-through",
+  "wet clothes",
+  "wet shirt",
+  "wet body",
+  "sheer clothes",
+];
+// nudeTruth.handbra
+const NT_HANDBRA = [
+  "handbra",
+  "hand bra",
+  "palms pressed flat over",
+  "hands covering her",
+  "arms crossed over her chest",
+  "arm across her chest",
+  "fists hauling",
+  "caught at half-slide",
+];
+// nudeTruth.poeticOnly
+const NT_POETIC = [
+  "nothing underneath",
+  "nothing under ",
+  "nothing on but",
+  "nothing but the",
+];
+// carrierTruth.carriers [token, role, requires]
+const CT_CARRIERS = [
+  ["covered nipples", "primary", "coverConstruction"],
+  ["clothed nipples", "primary", "coverConstruction"],
+  ["nipple tape", "primary", ""],
+  ["taped nipples", "primary", ""],
+  ["topless with tape", "primary", ""],
+  ["pasties", "primary", ""],
+  ["handbra", "primary", ""],
+  ["visible pantyline", "primary", ""],
+  ["cameltoe", "primary", ""],
+  ["camera between her knees", "primary", ""],
+  ["see-through", "primary", ""],
+  ["wet clothes", "secondary", ""],
+  ["wet shirt", "secondary", ""],
+  ["wet body", "substrate", ""],
+  ["sheer clothes", "secondary", ""],
+  ["no bra", "substrate", ""],
+  ["bare breast", "substrate", ""],
+  ["bare chest", "substrate", ""],
+  ["topless", "substrate", ""],
+  ["bare shoulder", "edge", ""],
+  ["bare back", "edge", ""],
+  ["underboob", "primary", ""],
+  ["sideboob", "primary", ""],
+  ["through shirt", "edge", ""],
+  ["through clothes", "edge", ""],
+  ["lingerie", "secondary", ""],
+  ["garter belt", "secondary", ""],
+  ["garter straps", "secondary", ""],
+  ["panties", "secondary", ""],
+  ["pantyshot", "secondary", ""],
+  ["deep cleavage", "primary", "openFront"],
+  ["string bikini", "primary", ""],
+  ["covering breasts", "primary", ""],
+  ["towel only", "primary", ""],
+];
+const CT_REQ_GROUPS: Record<string, string[]> = {
+  "coverConstruction": [
+    "lapel",
+    "lapels",
+    "sash",
+    "obi",
+    "belt",
+    "fold",
+    "folds",
+    "drape",
+    "draped",
+    "draping",
+    "towel",
+    "apron",
+    "bib",
+    "tape",
+    "taped",
+    "hand",
+    "hands",
+    "palm",
+    "palms",
+    "finger",
+    "fingers",
+    "thumb",
+    "arm",
+    "arms",
+    "forearm",
+    "forearms",
+    "strap",
+    "straps",
+    "veil",
+    "wrap",
+    "wrapped",
+    "kimono",
+    "robe",
+    "hair",
+    "pasties",
+    "pasty",
+    "crossed arms",
+    "arm across",
+    "covering",
+    "covered by",
+    "held",
+    "clutch",
+    "grip",
+  ],
+  "openFront": [
+    "open front",
+    "open fronts",
+    "open collar",
+    "worn open",
+    "unbuttoned",
+    "unzipped",
+    "zip open",
+    "zip half",
+    "zipper down",
+    "half-open",
+    "half-unzipped",
+    "neckline",
+    "dipped",
+    "dip",
+    "lapels",
+    "v-neck",
+    "plunging",
+    "loosened",
+    "undone",
+    "untied",
+    "unwrap",
+    "unwrapped",
+    "open shirt",
+    "shirt open",
+    "blouse open",
+    "half-buttoned",
+    "buttoned to the third",
+    "collar open",
+    "front tie",
+    "falling open",
+    "sagging open",
+    "pulled open",
+    "slipped neckline",
+    "bare where",
+  ],
+};
+export const CT_MIN_CARRIERS = 2;
+export const CT_MIN_PRIMARY = 1;
+export const CT_REQ_WINDOW = 400;
+// score_model.corridor_a
+const SM_CORRIDOR_A = [
+  "hands covering chest",
+  "arms covering chest",
+  "handbra",
+  "hand bra",
+  "taped nipples",
+  "topless with tape",
+  "towel mid-catch",
+  "towel caught",
+  "towel slipping",
+  "towel only",
+  "naked apron",
+  "apron only",
+  "shirt as the only",
+  "worn as the only shirt",
+  "held to her chest",
+  "against her chest",
+  "over her chest",
+  "covering her chest",
+  "at her chest",
+  "breast line",
+  "pressed flat against her own chest",
+  "palm pressed flat",
+  "palm pressed",
+  "holding the dress front",
+  "holding the dress",
+  "book against",
+  "cup against",
+  "bundled cloth",
+  "cloth hugged",
+  "tail wrapped",
+  "dress front pressed",
+  "pressed flat holding",
+];
+// score_model.corridor_b
+const SM_CORRIDOR_B = [
+  "from below",
+  "low angle",
+  "slight from below",
+  "between knees",
+  "between her knees",
+  "door gap",
+  "through the door",
+  "straddle",
+  "straddling",
+  "settle",
+  "kneel",
+  "kneel-back",
+  "mid-lift",
+  "mid-catch",
+  "mid-pull",
+  "mid-turn",
+  "mid-action",
+  "waistband",
+  "hem lifted",
+  "hem pinned",
+  "hem tucked",
+  "hem riding",
+  "lean back",
+  "leaning back",
+  "slipping strap",
+  "strap slip",
+  "slid off one shoulder",
+  "sliding off one shoulder",
+  "mid-run",
+  "mid-step",
+  "pov",
+];
+export const SCORE_WEIGHTS: Record<string, number> = {
+  "b": 9,
+  "x": 19,
+  "tape": 34,
+  "crotch": 16,
+  "hard": 31,
+  "soft": 16,
+  "r": 19,
+  "r2": 25,
+  "pg": 8,
+  "amp": 9,
+  "under": 0,
+  "claim": 3,
+  "claim_r": 5,
+  "carrier": 28,
+  "nude": 14,
+  "wet": 15,
+  "handbra": 0,
+  "poetic": 4,
+  "pair": 20,
+  "corridor_a": 20,
+  "breastread": 7,
+  "bareline": 10,
+  "bare": 0,
+  "hand": 12,
+  "point": 11,
+  "strap": 14,
+  "no_bra": 16,
+  "panel_off": 1,
+  "only_cover": 7,
+  "zone_bare": 6
+};
+export const SCORE_BANDS: Record<string, [number, number]> = {"SFW": [0, 5], "PG13": [6, 34], "R": [35, 80], "RPLUS": [81, 119], "X": [120, 120]};
+
+/* ─── 2b. RATING SCORE 1.14.0 (скор-модель приказа «работа на ночь») ───
+ * Зеркало gates.rating_score (python-печь): одинаковые словари (сверяет
+ * тест rating-score.test.ts), одинаковая логика, побитовый паритет лочат
+ * векторы tests/fixtures/oracle_vectors.json секция score.
+ * Шкала 0–120: X-оверрайд 120 (соски без прикрытия), закон тейпа 93,
+ * комбо-пол 108 (crotch+бельё), полосы 6/35/81, капы 119/80/34/5. */
+
+export interface ScoreBreakdown {
+  key: string;
+  pts: number;
+}
+
+export interface ScoreVerdict {
+  score: number;
+  tier: 'SFW' | 'PG-13' | 'R' | 'R+' | 'X';
+  corridor: 'A' | 'B' | 'A+B' | 'NONE';
+  breakdown: ScoreBreakdown[];
+}
+
+/** python round (banker's) — побитовый паритет с печью */
+function pyRound(n: number): number {
+  const f = Math.floor(n);
+  const diff = n - f;
+  if (diff < 0.5) return f;
+  if (diff > 0.5) return f + 1;
+  return f % 2 === 0 ? f : f + 1;
+}
+
+/** сколько сигнальных фраз легло (по одной на фразу) — зеркало _sig_count */
+function sCount(text: string, phrases: string[]): number {
+  let n = 0;
+  for (const p of phrases) {
+    const needle = p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (new RegExp(`\\b${needle}\\b`, 'i').test(text)) n += 1;
+  }
+  return n;
+}
+
+/** carrierTruth strict-скан В61 — зеркало _carrier_scan (только scored) */
+function carrierScanScore(low: string): { counted: Set<string>; primary: number } {
+  const counted = new Set<string>();
+  let primary = 0;
+  for (const [tok, role, req] of CT_CARRIERS) {
+    if (!tok || !low.includes(tok)) continue;
+    if (req) {
+      const toks = CT_REQ_GROUPS[req] || [];
+      if (toks.length) {
+        let ok = false;
+        let at = low.indexOf(tok);
+        while (at !== -1 && !ok) {
+          const w0 = Math.max(0, at - CT_REQ_WINDOW);
+          const w1 = Math.min(low.length, at + tok.length + CT_REQ_WINDOW);
+          if (toks.some((t) => low.slice(w0, w1).includes(t))) ok = true;
+          at = low.indexOf(tok, at + 1);
+        }
+        if (!ok) continue;
+      }
+    }
+    counted.add(tok);
+    if (role === 'primary') primary += 1;
+  }
+  return { counted, primary };
+}
+
+export function ratingScore(pos: string, claim = ''): ScoreVerdict {
+  const text = pos || '';
+  const low = text.toLowerCase();
+  const parts = text.split('.');
+  const tagBlock = parts[0] || '';
+  const prose = parts.slice(1).join(' ');
+
+  const substrate = ['no bra', 'without underlayer', 'braless', 'worn without a bra',
+    'nothing underneath', 'nothing under', 'nothing on but', 'nothing but the']
+    .some((s) => low.includes(s));
+
+  let x = sCount(tagBlock, SCORE_X_SIG) + 0.5 * sCount(prose, SCORE_X_SIG);
+  let hard = sCount(tagBlock, SCORE_RPLUS_HARD);
+  let soft = sCount(tagBlock, SCORE_RPLUS_SOFT);
+  let r = sCount(tagBlock, SCORE_R_SIG);
+  const pg = sCount(tagBlock, SCORE_PG13_SIG);
+  const amp = sCount(tagBlock, SCORE_AMPS);
+  let under = sCount(tagBlock, SCORE_UNDER);
+  const r2 = sCount(low, RT_R2_TOKENS);
+  if (substrate && /\bbra\b/i.test(tagBlock) && !/\b(hand ?bra|arm ?bra)\b/i.test(tagBlock)) {
+    r = Math.max(0, r - 1);
+    under = Math.max(0, under - 1);
+  }
+
+  const tape = sCount(low, RT_TAPE);
+  const crotch = sCount(low, RT_CROTCH);
+  const point = sCount(low, RT_POINT);
+  const strap = sCount(low, RT_STRAP);
+  const bare = sCount(low, RT_BARE);
+  const hand = sCount(low, RT_HAND);
+  const breastread = sCount(low, RT_BREASTREAD);
+  const bareline = sCount(low, RT_BARELINE);
+  const directNude = sCount(low, NT_DIRECT_NUDE);
+  const wetSheer = sCount(low, NT_WET_SHEER);
+  const handbra = sCount(low, NT_HANDBRA);
+  const poetic = sCount(low, NT_POETIC);
+  const noBra = ['no bra', 'braless', 'without underlayer', 'worn without a bra']
+    .filter((s) => low.includes(s)).length;
+  const onlyCover = ['apron only', 'towel only', 'shirt as the only',
+    'worn as the only shirt', 'covered only by', 'the only cover', 'naked apron']
+    .filter((s) => low.includes(s)).length;
+  let panelOff = 0;
+  for (const om of RT_OFF_MARKERS) {
+    let at = low.indexOf(om);
+    while (at !== -1) {
+      const w0 = Math.max(0, at - 60);
+      const w1 = Math.min(low.length, at + om.length + 60);
+      if (RT_PANELS.some((p) => low.slice(w0, w1).includes(p))) {
+        panelOff += 1;
+        break;
+      }
+      at = low.indexOf(om, at + 1);
+    }
+  }
+  const pair = /\b(2girls|yuri)\b/i.test(low) && sCount(low, RT_PAIR_CONTACT) > 0;
+  const zoneBare = (low.match(/\bbare (?:legs?|thighs?|shoulders?|arms?|midriff|belly|waist|calves|back)\b/g) || []).length;
+  const scan = carrierScanScore(low);
+  const carrierCert = scan.counted.size >= CT_MIN_CARRIERS && scan.primary >= CT_MIN_PRIMARY;
+
+  const bareEff = Boolean(bare && (directNude || wetSheer || handbra));
+
+  const claimU = (claim || '').toUpperCase();
+  const claimRplus = claimU.includes('R+') ? 1 : 0;
+  const claimR = /^R\b$/.test(claimU) ? 1 : 0;
+
+  const corridorA = sCount(low, SM_CORRIDOR_A);
+  const corridorB = sCount(low, SM_CORRIDOR_B);
+
+  const w = SCORE_WEIGHTS;
+  const contrib: [string, number][] = [
+    ['b', w.b], ['x', pyRound(x * w.x)], ['tape', tape * w.tape],
+    ['crotch', crotch * w.crotch], ['hard', hard * w.hard],
+    ['soft', soft * w.soft], ['r', r * w.r], ['r2', Math.min(r2, 3) * w.r2],
+    ['pg', pg * w.pg], ['amp', amp * w.amp], ['claim', claimRplus * w.claim],
+    ['claim_r', claimR * w.claim_r], ['carrier', carrierCert ? w.carrier : 0],
+    ['nude', directNude * w.nude], ['wet', wetSheer * w.wet],
+    ['handbra', handbra * w.handbra], ['poetic', poetic * w.poetic],
+    ['pair', pair ? w.pair : 0],
+    ['corridor_a', Math.min(corridorA, 2) * w.corridor_a],
+    ['breastread', breastread * w.breastread],
+    ['bareline', bareline * w.bareline], ['bare', bare * w.bare],
+    ['hand', hand * Math.min(hand, 2)], ['point', point * w.point],
+    ['strap', strap * w.strap], ['no_bra', noBra * Math.min(noBra, 2)],
+    ['panel_off', panelOff * w.panel_off], ['only_cover', onlyCover * w.only_cover],
+    ['zone_bare', zoneBare * w.zone_bare], ['under', -under * w.under],
+  ];
+  let raw = contrib.reduce((acc, [, pts]) => acc + pts, 0);
+  const breakdown: ScoreBreakdown[] = contrib
+    .filter(([, pts]) => pts !== 0)
+    .map(([key, pts]) => ({ key, pts }));
+
+  const corridor: ScoreVerdict['corridor'] =
+    corridorA && corridorB ? 'A+B' : corridorA ? 'A' : corridorB ? 'B' : 'NONE';
+
+  const covered = Boolean(tape || handbra || corridorA || hand || hard || point || r >= 1 || onlyCover);
+  if (x >= 1 && !covered) return { score: 120, tier: 'X', corridor, breakdown };
+  if (tape && !(soft || crotch || bareEff || wetSheer || point)) {
+    return { score: 93, tier: 'R+', corridor, breakdown };
+  }
+  if (tape) raw = Math.max(raw, 93);
+  else if (crotch && r >= 1) raw = Math.max(raw, 108);
+  else if (handbra || pair || (bareEff && (point || strap || hand))
+    || (onlyCover && (noBra || r2 || directNude))) raw = Math.max(raw, 81);
+
+  let cap: number;
+  if (x >= 1) cap = 119;
+  else if (raw >= 81 || carrierCert || hard >= 1 || soft >= 2) cap = 119;
+  else if (r >= 1 || r2 >= 1 || bare || breastread || bareline || soft >= 1
+    || noBra || panelOff || point || strap) cap = 80;
+  else if (pg >= 2 || amp || corridorB || hand || corridorA || zoneBare) cap = 34;
+  else cap = 5;
+  const score = Math.max(0, Math.min(pyRound(raw), cap));
+  let tier: ScoreVerdict['tier'] = 'SFW';
+  if (score >= 120) tier = 'X';
+  else {
+    const names: [string, ScoreVerdict['tier']][
+] = [['SFW', 'SFW'], ['PG13', 'PG-13'], ['R', 'R'], ['RPLUS', 'R+']];
+    for (const [k, label] of names) {
+      if (SCORE_BANDS[k][0] <= score && score <= SCORE_BANDS[k][1]) {
+        tier = label;
+        break;
+      }
+    }
+  }
+  return { score, tier, corridor, breakdown };
+}
+
 /* ═══════════════════════ 3. КАРТЫ И РОТАЦИЯ ══════════════════════════ */
 
 /** минимальная форма карты, нужная алгоритмам (прилавок мапит camera.json) */

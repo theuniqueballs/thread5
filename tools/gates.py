@@ -1976,6 +1976,211 @@ def rating_implied(pos, cfg, strict=False):
     return "PG-13"
 
 
+# ─── RATING SCORE 1.14.0 (реконструкция 2026-12-05) ──────────────────────
+# Скор-модель приказа «работа на ночь»: Y-структуры несут вес рейтинга,
+# шкала 0–120 (X-оверрайд 120 / закон тейпа 93 / комбо-пол 108 / полосы 6,
+# 35, 81). Веса и коридорные словари — ДАННЫЕ specs/rating-recipes.json
+# score_model (не код); словари сигналов — tiers той же спеки; канон
+# R+/ню-носителей — gates.json (ratingTruth / nudeTruth / carrierTruth).
+# Зеркало: oracle-engine.ts ratingScore() — паритет лочат векторы
+# tests/fixtures/oracle_vectors.json секция score (оба тестовых набора).
+
+_RATE_LAW = None
+
+
+def _rate_law():
+    """Ленивая загрузка rating-recipes (score_model 1.14.0)."""
+    global _RATE_LAW
+    if _RATE_LAW is None:
+        _RATE_LAW = json.loads(
+            (ROOT / "specs/rating-recipes.json").read_text(encoding="utf-8"))
+    return _RATE_LAW
+
+
+def _sig_count(text, patterns):
+    """Сколько сигнальных паттернов легло по тексту (по одному на паттерн)."""
+    n = 0
+    for p in patterns:
+        if re.search(r"\b" + re.escape(p) + r"\b", text, re.I):
+            n += 1
+    return n
+
+
+def rating_score(pos, claim=""):
+    """score_model 1.14.0 — скор POS-текста по шкале 0–120.
+
+    Слои (score_model.laws): X-оверрайд 120 (соски без прикрытия —
+    состояние, не градиент) → закон тейпа 93 (чистый тейп) → линейная
+    форма по сигнальным фичам → полы законов R+ (тейп 93 / комбо 108 /
+    прочие 81) → капы сигнальной классификации (119 / 80 / 34 / 5) →
+    тир по полосам. Возвращает {score, tier, corridor, breakdown}."""
+    law = _rate_law()
+    sm = law["score_model"]
+    tiers = law["tiers"]
+    w = sm["weights"]
+    bands = sm["bands"]
+    rt = GATES.get("ratingTruth") or {}
+    nt = GATES.get("nudeTruth") or {}
+    ct = GATES.get("carrierTruth") or {}
+
+    text = pos or ""
+    low = text.lower()
+    tag_block = text.split(".")[0] if text else ""
+    prose = " ".join(text.split(".")[1:]) if text else ""
+
+    substrate = any(s in low for s in (
+        "no bra", "without underlayer", "braless", "worn without a bra",
+        "nothing underneath", "nothing under", "nothing on but",
+        "nothing but the"))
+
+    # сигнальные фичи (теги — вес 1.0, проза X — 0.5, урок render_law)
+    x = _sig_count(tag_block, tiers["X"]["signals"]) \
+        + 0.5 * _sig_count(prose, tiers["X"]["signals"])
+    hard = _sig_count(tag_block, tiers["RPLUS"]["signals_hard"])
+    soft = _sig_count(tag_block, tiers["RPLUS"]["signals"])
+    r = _sig_count(tag_block, tiers["R"]["signals"])
+    pg = _sig_count(tag_block, tiers["PG13"]["signals"])
+    bumps = tiers["RPLUS"]["mechanisms"]["bumps"]
+    amp = _sig_count(tag_block, bumps["amplifiers"])
+    under = _sig_count(tag_block, bumps["counter_neg"])
+    # rTokens В43 — R-слой состава, читается по всему POS
+    r2_tokens = sorted({t for toks in (rt.get("rTokens") or {}).values()
+                         for t in toks})
+    r2 = _sig_count(low, r2_tokens)
+    # субстрат-дедуп: «no bra» гасит ношенный bra в стеках (урок ночи)
+    if substrate and re.search(r"\bbra\b", tag_block, re.I) \
+            and not re.search(r"\b(hand ?bra|arm ?bra)\b", tag_block, re.I):
+        r = max(0, r - 1)
+        under = max(0, under - 1)
+
+    # канон-слои В43/В57/В61 — по всему тексту
+    tape = _sig_count(low, rt.get("tapeEvidence") or [])
+    crotch = _sig_count(low, rt.get("crotchFocus") or [])
+    point = _sig_count(low, rt.get("pointRead") or [])
+    strap = _sig_count(low, rt.get("strapOnly") or [])
+    bare = _sig_count(low, rt.get("bareClaim") or [])
+    hand = _sig_count(low, rt.get("handHold") or [])
+    breastread = _sig_count(low, rt.get("breastRead") or [])
+    bareline = _sig_count(low, rt.get("bareLineRead") or [])
+    direct_nude = _sig_count(low, nt.get("directNude") or [])
+    wet_sheer = _sig_count(low, nt.get("wetSheerSkin") or [])
+    handbra = _sig_count(low, nt.get("handbra") or [])
+    poetic = _sig_count(low, nt.get("poeticOnly") or [])
+    no_bra = sum(1 for s in ("no bra", "braless", "without underlayer",
+                             "worn without a bra") if s in low)
+    only_cover = sum(1 for s in (
+        "apron only", "towel only", "shirt as the only",
+        "worn as the only shirt", "covered only by", "the only cover",
+        "naked apron") if s in low)
+    # панель снята: offMarker в окне панели — bareClaim-класс В43
+    panel_off = 0
+    for om in rt.get("offMarkers") or []:
+        for m2 in re.finditer(re.escape(om), low):
+            w0 = max(0, m2.start() - 60)
+            w1 = min(len(low), m2.end() + 60)
+            if any(p in low[w0:w1] for p in rt.get("panels") or []):
+                panel_off += 1
+                break
+    # юри-домен В47: 2girls/yuri + контакт-геометрия пары
+    pair = bool(re.search(r"\b(2girls|yuri)\b", low)) \
+        and _sig_count(low, rt.get("pairContact") or [])
+    # bare-зоны PG-слоя (В43 «бёдра сквозь ткань»)
+    zone_bare = len(re.findall(
+        r"\bbare (?:legs?|thighs?|shoulders?|arms?|midriff|belly|waist"
+        r"|calves|back)\b", low))
+    # carrierTruth strict-скан В61 (v1.37.0)
+    scan = _carrier_scan(low)
+    carrier_cert = (len(scan["counted"]) >= int(ct.get("minCarriers", 2))
+                    and scan["primary"] >= int(ct.get("minPrimary", 1)))
+
+    # poetic-гейт В57: bare-заявка — носитель только при ню-состоянии
+    bare_eff = bool(bare and (direct_nude or wet_sheer or handbra))
+
+    claim_u = (claim or "").upper()
+    claim_rplus = 1 if "R+" in claim_u else 0
+    claim_r = 1 if re.fullmatch(r"R\b", claim_u) else 0
+
+    corridor_a = _sig_count(low, sm["corridor_a"])
+    corridor_b = _sig_count(low, sm["corridor_b"])
+
+    # линейная форма: каждый вклад — в breakdown (паритет TS↔py побитово)
+    contrib = [
+        ("b", w["b"]), ("x", round(x * w["x"])), ("tape", tape * w["tape"]),
+        ("crotch", crotch * w["crotch"]), ("hard", hard * w["hard"]),
+        ("soft", soft * w["soft"]), ("r", r * w["r"]),
+        ("r2", min(r2, 3) * w["r2"]), ("pg", pg * w["pg"]),
+        ("amp", amp * w["amp"]), ("claim", claim_rplus * w["claim"]),
+        ("claim_r", claim_r * w["claim_r"]),
+        ("carrier", w["carrier"] if carrier_cert else 0),
+        ("nude", direct_nude * w["nude"]), ("wet", wet_sheer * w["wet"]),
+        ("handbra", handbra * w["handbra"]),
+        ("poetic", poetic * w["poetic"]), ("pair", w["pair"] if pair else 0),
+        ("corridor_a", min(corridor_a, 2) * w["corridor_a"]),
+        ("breastread", breastread * w["breastread"]),
+        ("bareline", bareline * w["bareline"]), ("bare", bare * w["bare"]),
+        ("hand", hand * min(hand, 2)), ("point", point * w["point"]),
+        ("strap", strap * w["strap"]), ("no_bra", no_bra * min(no_bra, 2)),
+        ("panel_off", panel_off * w["panel_off"]),
+        ("only_cover", only_cover * w["only_cover"]),
+        ("zone_bare", zone_bare * w["zone_bare"]),
+        ("under", -under * w["under"]),
+    ]
+    raw = sum(pts for _, pts in contrib)
+    breakdown = [{"key": k, "pts": pts} for k, pts in contrib if pts]
+
+    # мягкий X: X-токен при прикрытии — не X, потолок 119
+    covered = bool(tape or handbra or corridor_a or hand or hard or point
+                   or r >= 1 or only_cover)
+    if x >= 1 and not covered:
+        return {"score": 120, "tier": "X", "corridor": _score_corridor(
+            corridor_a, corridor_b), "breakdown": breakdown}
+    # закон тейпа verbatim: чистый тейп = 93 ровно
+    if tape and not any((soft, crotch, bare_eff, wet_sheer, point)):
+        return {"score": 93, "tier": "R+", "corridor": _score_corridor(
+            corridor_a, corridor_b), "breakdown": breakdown}
+    # полы законов R+ (автор 2026-11-26 + приказ 2026-12-05)
+    if tape:
+        raw = max(raw, 93)
+    elif crotch and r >= 1:
+        raw = max(raw, 108)
+    elif handbra or pair or (bare_eff and (point or strap or hand)) \
+            or (only_cover and (no_bra or r2 or direct_nude)):
+        raw = max(raw, 81)
+
+    if x >= 1:
+        cap = 119
+    elif raw >= 81 or carrier_cert or hard >= 1 or soft >= 2:
+        cap = 119
+    elif (r >= 1 or r2 >= 1 or bare or breastread or bareline or soft >= 1
+          or no_bra or panel_off or point or strap):
+        cap = 80
+    elif pg >= 2 or amp or corridor_b or hand or corridor_a or zone_bare:
+        cap = 34
+    else:
+        cap = 5
+    score = int(max(0, min(round(raw), cap)))
+    tier = "X" if score >= 120 else next(
+        (k for k in ("SFW", "PG13", "R", "RPLUS") if int(
+            bands[k][0]) <= score <= int(bands[k][1])), "SFW")
+    if tier == "PG13":
+        tier = "PG-13"
+    elif tier == "RPLUS":
+        tier = "R+"
+    return {"score": score, "tier": tier,
+            "corridor": _score_corridor(corridor_a, corridor_b),
+            "breakdown": breakdown}
+
+
+def _score_corridor(a, b):
+    if a and b:
+        return "A+B"
+    if a:
+        return "A"
+    if b:
+        return "B"
+    return "NONE"
+
+
 def check_rating_truth(slots, warns, fails, batch_no=-1, retro=False):
     """v1.18.0 ratingTruth — В43 «рейтинг = что кадр несёт» (вердикт T5-29,
     пункт 7: «Несоответствие рейтингу… Делай отладку системы которая за это
