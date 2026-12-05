@@ -64,11 +64,11 @@ class TestEraSplitSpec(unittest.TestCase):
         cls.cards = {c["id"]: c for c in cls.cam["y_cards"]["cards"]}
 
     def test_versions_and_law(self):
-        self.assertEqual(self.cam["version"], "1.31.0")  # 1.31.0 — rating-stamp (score_model 1.14.0: 600 карт с rating_weight/rating_tier); 1.30.0 — Y SYSTEM RECOVERY: affect-слой Y584–Y600 + affect_protocol + tier_table; 1.29.0 — волна AFTER HOURS
+        self.assertEqual(self.cam["version"], "1.32.5")  # 1.32.5 — волна BIZZARE GUILD Y601–Y617 (T5-41, +17) + правки гейтов; 1.31.0 — rating-stamp (score_model 1.14.0: 600 карт с rating_weight/rating_tier); 1.30.0 — Y SYSTEM RECOVERY: affect-слой Y584–Y600 + affect_protocol + tier_table; 1.29.0 — волна AFTER HOURS
         self.assertIn("1.27.0", self.cam["y_cards"]["law"])
         self.assertIn("ERA-СПЛИТ", self.cam["y_cards"]["law"])
         self.assertIn("В52", self.cam["y_cards"]["law"])
-        self.assertIn("1.29.0", json.dumps(self.cam["changelog"][0]))  # 1.29.0 — волна AFTER HOURS (голова changelog = текущая версия; 1.28.0 — В66, строкой ниже)
+        self.assertIn("1.32.5", json.dumps(self.cam["changelog"][0]))  # 1.29.0 — волна AFTER HOURS (голова changelog = текущая версия; 1.28.0 — В66, строкой ниже)
 
     def test_every_card_has_era(self):
         for c in self.cam["y_cards"]["cards"]:
@@ -90,7 +90,7 @@ class TestEraSplitSpec(unittest.TestCase):
     def test_modern_is_y513_plus(self):
         modern = {c["id"] for c in self.cam["y_cards"]["cards"]
                   if c.get("era") == "modern"}
-        self.assertEqual(len(modern), 88)  # 600 − 512 (47 + волна VOLT-АРСЕНАЛ Y560–Y583 + волна AFTER HOURS Y584–Y600)
+        self.assertEqual(len(modern), 105)  # 600 − 512 (47 + волна VOLT-АРСЕНАЛ Y560–Y583 + волна AFTER HOURS Y584–Y600)
         for yid in modern:
             self.assertGreater(int(yid[1:]), 512, f"{yid}: modern вне диапазона")
 

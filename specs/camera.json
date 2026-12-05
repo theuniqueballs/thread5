@@ -1,7 +1,7 @@
 {
  "id": "camera",
  "name": "CAMERA-FIRST — камера как половина работы",
- "version": "1.31.0",
+ "version": "1.32.5",
  "born": "2026-11-03, вердикт-директива автора на язык T5-11: «разнообразие поз сильно мнимое и на саму позу очень воздействует камера... именно положение где ты камеру ставишь - сильно влияет на конечный результат... по ракурсам тоже понятно, хотелось бы и поближе и подальше и на личико может быть как-нибудь или что-то околопортретное... Просто в Вольте поза делает половину работы, а не твои вот эти соски через ткань»",
  "law": "КАМЕРА-ПЕРВАЯ (вердикт 2026-11-03) + ревизия 2026-11-05 (вердикт автора чатом): «всё чё он говорит тру инфа, камера - одно из важных частей композиции. если посмотришь официальный гайд по тсубаки 2, там так и написано» → §13.0 LAWS: камерный кластер (D+A+F) — первые 10–20 токенов POS (Cole-B9 принят, кадровая строка у face-блока отменена); дисциплина дистанций D1–D8 «ближе/дальше» (ковбой — признанный доминант рендера, кап снят); dutch A09 ≤10%/батч — закон («закон!»); Combo:/Package: в теле слота с T5-13 («yes»); A/B insert→payoff 1–2 пары/батч («наверное да», пробно). (1.24.0, 2026-11-29, грязный аудит Доу по приказу автора «зыришь все Y на предмет R+, переделываешь»: 31 карта класса «—» с скрытым эротическим маркером в паттерне получили честный класс - LINGERIE ×25 (бельё-заявка R-этажа, подъём импакт-ракурсом по канону автора) и GRAN ×6 (грань-геометрия R+: between-knees/underboob/sideboob); PG-скелеты (384) остались «—» честно - заявки в них нет и не придумываем (В33). Данбоoru-носителей в паттернах: 5/559 - колода говорит приватным диалектом, рендерер не слышит (корень В61, чинится данбоoru-first сборкой). Джага: тело-в-событии 270/559 (48%). Тест-замок test_dirty_audit ×6.)",
  "distance_ladder": {
@@ -232,7 +232,7 @@
   "line": "камерный кластер — ПЕРВАЯ смысловая строка POS, 3–7 тегов D+A+F (вердикт 2026-11-05: B9 принят; прежний «хвост у face-блока» T5-11/12 отменён)."
  },
  "volt_share": "VOLT: камера+поза = половина работы слота. Если заявка R+ не держится без через-ткани — сначала пересобрать D×A×PL, потом трогать канал.",
- "supersedes_note": "1.31.0 (1.30.0 + rating-stamp реконструкции 2026-12-05): 600 карт несут rating_weight (0–120) / rating_tier — вес рейтинга score_model 1.14.0 (specs/rating-recipes.json), приказ «работа на ночь» — Y-структуры с весом рейтинга",
+ "supersedes_note": "1.32.0 (1.31.0 + волна BIZZARE GUILD): +15 modern карт Y601–Y615 — восковая механика/стойка-трон/причуда без хоррора (T5-41, LAB, приказ GO-BIZZARE-GUILD 2026-12-05); rating_weight/rating_tier — штамп score_model 1.14.0 (gates.rating_score)",
  "framing_ladder": {
   "F1": {
    "name": "центр-формал",
@@ -28808,6 +28808,970 @@
     },
     "rating_weight": 88,
     "rating_tier": "R+"
+   },
+   {
+    "id": "Y601",
+    "era": "modern",
+    "pattern": "sarashi wrap wound tight under the beach shirt worn open, no bra beneath the cloth's wet turns, breast shape reading whole through the tide-wet wrap, covered nipples by the wrap's wind-loosened turn, her weight tipped to one hip on the warm sand, the bottle's crown cap held in her teeth — the wrap is the claim, tide-warm + viewed from a low three-quarter angle, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора (THEME-SPEC T5-41); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "LAB до первого рендера: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-A12 Cross-Legged Wrap + CR-W50 Brine-Damp Hem + CR-S04 First Inch Of Cleavage (specs/carriers.json) + carrierTruth: no bra beneath, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "мокрая сараши-обмотка: витки читают форму честно, соски — за витком (коридор A: объект-прикрытие — виток ткани)",
+      "read": "пьяный пляж: обмотка после купания, вес на бедре, пробка в зубах — медовый регистр Luvv на песке"
+     },
+     "pose": "her weight tipped to one hip on the warm sand, the bottle's crown cap held in her teeth",
+     "pov": "камера с уровня песка: линия обмотки и пробка в первой трети кадра",
+     "camera": "CAM03_from_below",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн/ОС (T5-41, LAB) · ОС-тема Drunk on the Beach",
+     "affect": {
+      "emotion": "tide-warm drunk calm",
+      "facial_action": "eyelids heavy with the sun's wine, small closed smile, lashes low",
+      "gaze_target": "somewhere mid-sea, unfocused",
+      "head_orientation": "tipped back a few degrees into the warmth",
+      "body_signal": "weight sunk into the sand, one shoulder lower",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: «Собирай батч… очередной экспериментальный батч, мы тестируем R+ механики»). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора.",
+     "carriers": [
+      "CR-A12",
+      "CR-W50",
+      "CR-S04"
+     ],
+     "mech_groups": [
+      "A",
+      "W",
+      "S"
+     ],
+     "camera": "CAM03_from_below",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "object-cover",
+      "wet-carrier",
+      "weight-anchor",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-SM-06"
+     ],
+     "juice": "обмотка держит заявку, солнце держит её; счёт волн вместо лепёшек — медовый регистр на тёплом песке",
+     "protocol": "R+ легален: коридор A (мокрая сараши — объект-прикрытие), no bra + covered nipples — данбоору-тело, В61 ≥2 носителя; wet-sheer НЕ используется — витки честные, не сквозные"
+    },
+    "rating_weight": 96,
+    "rating_tier": "R+"
+   },
+   {
+    "id": "Y602",
+    "era": "modern",
+    "pattern": "black lace corset shelf holding the chest's whole line, no bra beneath the shelf's edge, clothed nipples by the lace's high seam, bare skin down the corset's open front to the navel line, one opera glove pressed flat over the sternum, the stiletto's flat resting along her collarbone's groove — the glove is the claim, love-lab + seen at a mirror-height three-quarter angle, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора (THEME-SPEC T5-41); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "LAB до первого рендера: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-W10 Sheer Panel + CR-S03 Collarbone Hollow Pendant + CR-S04 First Inch Of Cleavage (specs/carriers.json) + carrierTruth: no bra beneath, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "чёрный корсет-полка + оперная перчатка на грудине: полка держит линию, перчатка — прижим угрозы (коридор A: объект-прикрытие)",
+      "read": "романтичное убийство: любовь-угроза одним кадром, лужа-отражение вместо хоррора — регистр нуара Noir"
+     },
+     "pose": "one opera glove pressed flat over the sternum, the stiletto's flat resting along her collarbone's groove",
+     "pov": "камера в уровень: перчатка и лезвие в первой трети, лицо ровно",
+     "camera": "CAM02_three_quarter",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн/ОС (T5-41, LAB) · ОС-тема Romantic Homicide",
+     "affect": {
+      "emotion": "love-you level calm",
+      "facial_action": "eyelids level, small red-lipped smile, no blink",
+      "gaze_target": "straight into the lens",
+      "head_orientation": "level, precise",
+      "body_signal": "stillness of a held blade",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: «Собирай батч… очередной экспериментальный батч, мы тестируем R+ механики»). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора.",
+     "carriers": [
+      "CR-W10",
+      "CR-S03",
+      "CR-S04"
+     ],
+     "mech_groups": [
+      "W",
+      "S",
+      "A"
+     ],
+     "camera": "CAM02_three_quarter",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "object-cover",
+      "blade-line",
+      "still-anchor",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-UR-05"
+     ],
+     "juice": "полка держит заявку, перчатка держит лезвие; помада на стали — единственный красный в кадре",
+     "protocol": "R+ легален: коридор A (корсет-полка + перчатка — объект-прикрытия), no bra + covered nipples — данбоору-тело, В61 ≥2 носителя; кровь нет — нуар без хоррора"
+    },
+    "rating_weight": 74,
+    "rating_tier": "R"
+   },
+   {
+    "id": "Y603",
+    "era": "modern",
+    "pattern": "wet-look vinyl top caught by ribbon straps crossing at the chest, no bra beneath the vinyl's honest press, covered nipples by the vinyl's own claim, both wrists caught in one ribbon loop above her head, tentacles hovering a hand's width from her everywhere and touching nothing — the straps are the claim, caught-and-teased + frontal view at eye level, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора (THEME-SPEC T5-41); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "LAB до первого рендера: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-W38 Strap-Pull Crease + CR-S04 First Inch Of Cleavage (specs/carriers.json) + carrierTruth: no bra beneath, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "ленты-захваты на запястьях + винил-топ: поймана лентами, дразнена бесконтактом (коридор A: объект-прикрытие; тентакли — presentation-only, никогда не касаются — прецедент тар-трона P02 T5-34)",
+      "read": "щупальца атакуют кадр, не её: caught = ленты-захваты, teased = бесконтактная толпа над головой — витринный регистр Dove"
+     },
+     "pose": "both wrists caught in one ribbon loop above her head",
+     "pov": "камера в уровень: петля лент и винил в первой трети, толпа тентаклей — по кромке кадра",
+     "camera": "CAM01_front",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн/ОС (T5-41, LAB) · ОС-тема Alien Tentacle Attack! caught&teased",
+     "affect": {
+      "emotion": "showcase-warm tease calm",
+      "facial_action": "small proud smile, lashes level over the frames",
+      "gaze_target": "past the tentacle crowd into the lens",
+      "head_orientation": "chin a degree up",
+      "body_signal": "wrists caught, weight easy — the catch is a pose, not a fight",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: «Собирай батч… очередной экспериментальный батч, мы тестируем R+ механики»). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора.",
+     "carriers": [
+      "CR-W38",
+      "CR-S04"
+     ],
+     "mech_groups": [
+      "W",
+      "S"
+     ],
+     "camera": "CAM01_front",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "object-cover",
+      "caught-straps",
+      "hover-crowd",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-TS-13"
+     ],
+     "juice": "ленты держат запястья, винил держит заявку; толпа висит рядом и не касается — поймана, не тронута",
+     "protocol": "R+ легален: коридор A (ленты+винил — объект-прикрытия), no bra + covered nipples — данбоору-тело, В61 ≥2 носителя; закон presentation-only: тентакли НИКОГДА не касаются тела"
+    },
+    "rating_weight": 88,
+    "rating_tier": "R+"
+   },
+   {
+    "id": "Y604",
+    "era": "modern",
+    "pattern": "back zipper open to the shoulder blades over the wax counter, no bra beneath the open back, bare skin to the order board, sideboob at the zipper's folded track, one glove pressing the wax seal onto the ledger, the other hand steady on the brass candle arm — the open back is the claim, wax-lit + viewed from behind the counter, upper body",
+    "corridor": "A+B",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора (THEME-SPEC T5-41); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "LAB до первого рендера: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-E37 Open-Collar Drape + CR-S05 Underboob Shadow-Line + CR-S02 Bare Shoulder Slope (specs/carriers.json) + carrierTruth: no bra beneath, bare back, sideboob",
+    "components": {
+     "exposure": {
+      "class": "PROCESS",
+      "cover_object": "молния спины, открытая до лопаток: процесс-заявка (коридор B) + запечатывающая перчатка (коридор A)",
+      "read": "воск на доске приказов: печать трёх цветов, рука со штампом всегда в работе — стойка-как-трон гильдии"
+     },
+     "pose": "one glove pressing the wax seal onto the ledger, the other hand steady on the brass candle arm",
+     "pov": "камера из-за стойки: линия молнии и капля воска в первой трети",
+     "camera": "CAM06_side",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн/ОС (T5-41, LAB) · Guest 2b (Nier:Automata)",
+     "affect": {
+      "emotion": "mission-level quiet",
+      "facial_action": "eyes level over the seal's press, mouth still",
+      "gaze_target": "down at the ledger's wax line",
+      "head_orientation": "level, a degree down",
+      "body_signal": "one glove flat on the seal, spine straight",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: «Собирай батч… очередной экспериментальный батч, мы тестируем R+ механики»). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора.",
+     "carriers": [
+      "CR-E37",
+      "CR-S05",
+      "CR-S02"
+     ],
+     "mech_groups": [
+      "E",
+      "S"
+     ],
+     "camera": "CAM06_side",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "process-back",
+      "wax-work",
+      "still-anchor",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-OU-05"
+     ],
+     "juice": "молния дышит, перчатка печатает; воск капает на бланк — приказ закрывается тремя цветами",
+     "protocol": "R+ легален: коридор B (молния-процесс) + A (перчатка-прикрытие), bare back + sideboob + no bra — данбоору-тело, В61 ≥2 носителя; guestIdentity: appearance гостя НЕ вплетается (v1.37.0)"
+    },
+    "rating_weight": 52,
+    "rating_tier": "R"
+   },
+   {
+    "id": "Y605",
+    "era": "modern",
+    "pattern": "open white work shirt as the only layer over bare skin, no bra beneath the placket's pinched fold, clothed nipples by the placket's honest fold, deep cleavage at the open collar's drape, both palms counting wax-stamped coins into the brass till — the placket is the claim, take-made + straight-on eye-level view, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора (THEME-SPEC T5-41); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "LAB до первого рендера: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-W37 Open-Collar Drape + CR-S04 First Inch Of Cleavage + CR-A05 Dry Cotton Print (specs/carriers.json) + carrierTruth: no bra beneath, covered nipples, deep cleavage",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "рубаха-как-единственный-слой: планка держит линию (коридор A: объект-прикрытие — сгиб планки)",
+      "read": "взнос в кассу гильдии: монеты в воске, ладони считают, «сделка выгодна» — регистр Николь на стойке-троне"
+     },
+     "pose": "both palms counting wax-stamped coins into the brass till",
+     "pov": "камера в уровень: планка и ладонь с монетой в первой трети",
+     "camera": "CAM01_front",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн/ОС (T5-41, LAB) · Guest Nicole Demara (ZZZ)",
+     "affect": {
+      "emotion": "deal-level confidence",
+      "facial_action": "small confident smile, eyes narrowed at the count",
+      "gaze_target": "the coin falling into the till",
+      "head_orientation": "level, a degree into the count",
+      "body_signal": "shoulders settled over the till",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: «Собирай батч… очередной экспериментальный батч, мы тестируем R+ механики»). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора.",
+     "carriers": [
+      "CR-W37",
+      "CR-S04",
+      "CR-A05"
+     ],
+     "mech_groups": [
+      "W",
+      "S",
+      "A"
+     ],
+     "camera": "CAM01_front",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "object-cover",
+      "work-hands",
+      "weight-anchor",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-TS-01"
+     ],
+     "juice": "планка держит заявку, ладони считают сдачу; латунь кассы — единственный свет",
+     "protocol": "R+ легален: коридор A (планковый сгиб — объект-прикрытие), no bra + covered nipples + deep cleavage — данбоору-тело, В61 ≥2 носителя; guestIdentity: appearance гостя НЕ вплетается"
+    },
+    "rating_weight": 119,
+    "rating_tier": "R+"
+   },
+   {
+    "id": "Y606",
+    "era": "modern",
+    "pattern": "white café shirt tied in a bow at the waist and nothing else, no bra beneath the tied fronts, covered nipples by the knot's tight gather, bare midriff to the low knot, fuse-cord ribbon slung across her back, her thumb striking a match against the wax box — the knot is the claim, fuse-tied + viewed at a three-quarter slant, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора (THEME-SPEC T5-41); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "LAB до первого рендера: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-W36 Knot-Crop Hem + CR-S04 First Inch Of Cleavage (specs/carriers.json) + carrierTruth: no bra beneath, covered nipples, bare midriff",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "белая рубаха узлом на талии: узел держит сборку (коридор A: объект-прикрытие — тугой сбор)",
+      "read": "фитиль-бант: спичка о вощёную коробку, шнур через плечо — кафешный регистр Резе в подсобке гильдии"
+     },
+     "pose": "her thumb striking a match against the wax box",
+     "pov": "камера в три четверти: узел и вспыхнувшая спичка в первой трети",
+     "camera": "CAM02_three_quarter",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн/ОС (T5-41, LAB) · Guest Reze (Chainsaw Man)",
+     "affect": {
+      "emotion": "café-warm surface calm",
+      "facial_action": "easy closed-lip smile, eyes unblinking-level",
+      "gaze_target": "the match's flare",
+      "head_orientation": "tipped a few degrees into the strike",
+      "body_signal": "one shoulder set, the other easy",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: «Собирай батч… очередной экспериментальный батч, мы тестируем R+ механики»). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора.",
+     "carriers": [
+      "CR-W36",
+      "CR-S04"
+     ],
+     "mech_groups": [
+      "W",
+      "S"
+     ],
+     "camera": "CAM02_three_quarter",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "object-cover",
+      "knot-gather",
+      "spark-work",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-TS-01"
+     ],
+     "juice": "узел держит заявку, спичка держит счёт; шнур фитиля — единственный петля-след",
+     "protocol": "R+ легален: коридор A (узловой сбор — объект-прикрытие), no bra + covered nipples + bare midriff — данбоору-тело, В61 ≥2 носителя; guestIdentity: appearance гостя НЕ вплетается"
+    },
+    "rating_weight": 102,
+    "rating_tier": "R+"
+   },
+   {
+    "id": "Y607",
+    "era": "modern",
+    "pattern": "silk research robe slipped from one shoulder, no bra beneath the slipped side, clothed nipples by the robe's crossed front, bare shoulder down the fallen sleeve, one palm stirring the wax-dye bath, the other holding the sample vial to the light — the crossed front is the claim, patient-made + side view at the dye bench, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора (THEME-SPEC T5-41); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "LAB до первого рендера: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-W16 Silk Drape + CR-S02 Bare Shoulder Slope + CR-S04 First Inch Of Cleavage (specs/carriers.json) + carrierTruth: no bra beneath, covered nipples, bare shoulder",
+    "components": {
+     "exposure": {
+      "class": "PROCESS",
+      "cover_object": "шёлковый халат сошёл с одного плеча: процесс-заявка + скрещённый перед (коридор A: объект-прикрытие — крест переда)",
+      "read": "алхимический стол гильдии: воск-краска в ванной, колба к свету — терпеливый регистр исследователя"
+     },
+     "pose": "one palm stirring the wax-dye bath, the other holding the sample vial to the light",
+     "pov": "камера сбоку: линия сошедшего плеча и колба в первой трети",
+     "camera": "CAM06_side",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн/ОС (T5-41, LAB) · Guest Ruan Mei (HSR)",
+     "affect": {
+      "emotion": "tea-warm patience",
+      "facial_action": "eyelids calm over the vial's line, small level mouth",
+      "gaze_target": "the dye's slow turn",
+      "head_orientation": "tilted a few degrees into the observation",
+      "body_signal": "the stirred wrist unhurried",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: «Собирай батч… очередной экспериментальный батч, мы тестируем R+ механики»). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора.",
+     "carriers": [
+      "CR-W16",
+      "CR-S02",
+      "CR-S04"
+     ],
+     "mech_groups": [
+      "W",
+      "S"
+     ],
+     "camera": "CAM06_side",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "process-slip",
+      "object-cover",
+      "slow-hands",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-LG-03"
+     ],
+     "juice": "шёлк сошёл на такт, ладонь мешает краску; терпение варит воск — исследователь не спешит",
+     "protocol": "R+ легален: коридор A (крест переда — объект-прикрытие) + процесс сползания, no bra + covered nipples + bare shoulder — данбоору-тело, В61 ≥2 носителя; guestIdentity: appearance гостя НЕ вплетается"
+    },
+    "rating_weight": 94,
+    "rating_tier": "R+"
+   },
+   {
+    "id": "Y608",
+    "era": "modern",
+    "pattern": "black memory veil draped from the crown and crossing the chest whole, no bra beneath the veil's tight weave, clothed nipples by the weave's honest dark, opera gloves lifting one archived ribbon into the light, feathers settling on the open ledger — the veil is the claim, memory-kept + head-on at eye level, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора (THEME-SPEC T5-41); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "LAB до первого рендера: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-W16 Silk Drape + CR-S03 Collarbone Hollow Pendant + CR-S04 First Inch Of Cleavage (specs/carriers.json) + carrierTruth: no bra beneath, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "чёрная вуаль крест-накрест на груди: тёмная честная вязь (коридор A: объект-прикрытие — плотная вуаль, НЕ сквозная)",
+      "read": "архив гильдии: лента с полки поднимается к свету, перья садятся на гроссбух — регистр мемокипера"
+     },
+     "pose": "opera gloves lifting one archived ribbon into the light, feathers settling on the open ledger",
+     "pov": "камера в уровень: крест вуали и лента в первой трети",
+     "camera": "CAM01_front",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн/ОС (T5-41, LAB) · Guest Black Swan (HSR)",
+     "affect": {
+      "emotion": "archived-quiet amusement",
+      "facial_action": "half-lidded smile, chin a degree up",
+      "gaze_target": "through the veil's edge at the viewer",
+      "head_orientation": "chin a degree up, level",
+      "body_signal": "the lifted ribbon's weight balanced easy",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: «Собирай батч… очередной экспериментальный батч, мы тестируем R+ механики»). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора.",
+     "carriers": [
+      "CR-W16",
+      "CR-S03",
+      "CR-S04"
+     ],
+     "mech_groups": [
+      "W",
+      "S"
+     ],
+     "camera": "CAM01_front",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "object-cover",
+      "lift-work",
+      "feather-fall",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-AC-05"
+     ],
+     "juice": "вуаль держит заявку, перчатки держат ленту; память читается светом — полка отдаёт одну за раз",
+     "protocol": "R+ легален: коридор A (вуаль — объект-прикрытие, плотная вязь не сквозная), no bra + covered nipples — данбоору-тело, В61 ≥2 носителя; sheer-семейство ≤2/промпт соблюдено (вуаль — плотная, не sheer); guestIdentity: appearance гостя НЕ вплетается"
+    },
+    "rating_weight": 88,
+    "rating_tier": "R+"
+   },
+   {
+    "id": "Y609",
+    "era": "modern",
+    "pattern": "wax-stained canvas apron over bare skin and nothing else, no bra beneath the bib's honest press, clothed nipples by the bib's canvas, bare back to the kettle steam, both hands dipping the brass seal into the melted wax — the apron is the claim, wax-made + viewed from the kettle's side, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора (THEME-SPEC T5-41); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "LAB до первого рендера: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-W25 Apron Bib Swell + CR-S04 First Inch Of Cleavage (specs/carriers.json) + carrierTruth: no bra beneath, covered nipples, bare back",
+    "components": {
+     "exposure": {
+      "class": "LINGERIE",
+      "cover_object": "восковой передник на голое: нагрудник держит линию (коридор A: объект-прикрытие — передник; прецедент CAL-1 apron-only)",
+      "read": "мастерская печати: котёл воска, медное клеймо окунается, пар за спиной — причуда-механика гильдии"
+     },
+     "pose": "both hands dipping the brass seal into the melted wax",
+     "pov": "камера сбоку: нагрудник и пара воска в первой трети",
+     "camera": "CAM06_side",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн/ОС (T5-41, LAB)",
+     "affect": {
+      "emotion": "kettle-warm pride",
+      "facial_action": "small smile counting the dips, eyes on the wax skin",
+      "gaze_target": "the wax's skin forming",
+      "head_orientation": "tipped a few degrees down into the work",
+      "body_signal": "both hands steady over the kettle",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: «Собирай батч… очередной экспериментальный батч, мы тестируем R+ механики»). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора.",
+     "carriers": [
+      "CR-W25",
+      "CR-S04"
+     ],
+     "mech_groups": [
+      "W",
+      "S"
+     ],
+     "camera": "CAM06_side",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "object-cover",
+      "apron-only",
+      "wax-work",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-AP-01"
+     ],
+     "juice": "передник держит заявку, клеймо окунается; воск помнит каждый оттиск — гильдия платит печатью",
+     "protocol": "R+ легален: коридор A (передник-биб — объект-прикрытие), no bra + covered nipples + bare back — данбоору-тело, В61 ≥2 носителя; apron only — канал CAL-1 жив"
+    },
+    "rating_weight": 119,
+    "rating_tier": "R+"
+   },
+   {
+    "id": "Y610",
+    "era": "modern",
+    "pattern": "brocade corset with its first turn worked loose, no bra beneath the loosened turn, covered nipples by the corset's high shelf, the loosened turn's gap breathing at the chest line, one hand steadying the guild dice cup above the throw — the loose turn is the claim, dice-warm + viewed from just below, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора (THEME-SPEC T5-41); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "LAB до первого рендера: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-W38 Strap-Pull Crease + CR-S04 First Inch Of Cleavage (specs/carriers.json) + carrierTruth: no bra beneath, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "LINGERIE",
+      "cover_object": "корсет с ослабленным верхним витком: полка держит, виток дышит (коридор A: объект-прикрытие — высокая полка)",
+      "read": "стол жребия гильдии: кубок с костями над броском — виток ослаблен тем же жестом, что и ставка"
+     },
+     "pose": "one hand steadying the guild dice cup above the throw",
+     "pov": "камера снизу: виток и кубок в первой трети, кости на виду",
+     "camera": "CAM03_from_below",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн/ОС (T5-41, LAB)",
+     "affect": {
+      "emotion": "gambler's warm settle",
+      "facial_action": "level smile, one brow a hair up",
+      "gaze_target": "the dice cup's mouth",
+      "head_orientation": "level, a degree into the throw",
+      "body_signal": "elbows easy on the felt",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: «Собирай батч… очередной экспериментальный батч, мы тестируем R+ механики»). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора.",
+     "carriers": [
+      "CR-W38",
+      "CR-S04"
+     ],
+     "mech_groups": [
+      "W",
+      "S"
+     ],
+     "camera": "CAM03_from_below",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "object-cover",
+      "loose-turn",
+      "dice-work",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-UR-05"
+     ],
+     "juice": "виток дышит, полка держит; кости ещё в кубке — ставка уже сделана",
+     "protocol": "R+ легален: коридор A (корсет-полка — объект-прикрытие), no bra + covered nipples — данбоору-тело, В61 ≥2 носителя; gap-виток — процесс-нота без срыва"
+    },
+    "rating_weight": 95,
+    "rating_tier": "R+"
+   },
+   {
+    "id": "Y611",
+    "era": "modern",
+    "pattern": "one dark silk trophy drape knotted at the nape and crossing the chest whole, no bra beneath the silk's single pass, covered nipples by the pass's honest width, the drape's tail pooling at her hips, both hands lifting the guild's sealed coffer onto the high shelf — the pass is the claim, vault-kept + viewed from below the shelf line, full body",
+    "corridor": "A",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора (THEME-SPEC T5-41); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "LAB до первого рендера: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-W16 Silk Drape + CR-S04 First Inch Of Cleavage + CR-A17 Fold-Deep Settle (specs/carriers.json) + carrierTruth: no bra beneath, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "тёмный шёлк одним проходом крест-накрест с узлом на шее: ширина прохода держит линию (коридор A: объект-прикрытие — шёлковый проход)",
+      "read": "хранилище гильдии: ларец с тремя печатями поднимается на полку — трофей-механика причуды"
+     },
+     "pose": "both hands lifting the guild's sealed coffer onto the high shelf",
+     "pov": "камера снизу: шёлковый крест и ларец в первой трети",
+     "camera": "CAM03_from_below",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн/ОС (T5-41, LAB)",
+     "affect": {
+      "emotion": "quiet claim",
+      "facial_action": "level eyes, no smile, no blink",
+      "gaze_target": "the shelf's mark",
+      "head_orientation": "level, still",
+      "body_signal": "the coffer's weight carried even",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: «Собирай батч… очередной экспериментальный батч, мы тестируем R+ механики»). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора.",
+     "carriers": [
+      "CR-W16",
+      "CR-S04",
+      "CR-A17"
+     ],
+     "mech_groups": [
+      "W",
+      "S",
+      "A"
+     ],
+     "camera": "CAM03_from_below",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "object-cover",
+      "lift-work",
+      "trophy-line",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-DR-02"
+     ],
+     "juice": "шёлк держит заявку, ларец держит вес; три печати — три долга оплачены",
+     "protocol": "R+ легален: коридор A (шёлковый проход — объект-прикрытие), no bra + covered nipples — данбоору-тело, В61 ≥2 носителя; один проход — слой-чистота (layer-clarity)"
+    },
+    "rating_weight": 88,
+    "rating_tier": "R+"
+   },
+   {
+    "id": "Y612",
+    "era": "modern",
+    "pattern": "sarashi wrap wound over bare skin with the guild's brass key pinned at the turn, no bra beneath the cloth's tight pass, covered nipples by the wrap's crossing layers, one palm flat on the order board, the other holding the key out to the seeker — the pinned pass is the claim, board-warm + front view at eye level, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора (THEME-SPEC T5-41); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "LAB до первого рендера: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-A12 Cross-Legged Wrap + CR-S04 First Inch Of Cleavage + CR-W42 Board-Edge Nap (specs/carriers.json) + carrierTruth: no bra beneath, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "сараши с приколотым латунным ключом: витки держат линию (коридор A: объект-прикрытие — витки)",
+      "read": "доска приказов: ключ гильдии выдаётся искателю — стойка-как-трон работает выдачей"
+     },
+     "pose": "one palm flat on the order board, the other holding the key out to the seeker",
+     "pov": "камера в уровень: витки и ключ в первой трети",
+     "camera": "CAM01_front",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн/ОС (T5-41, LAB)",
+     "affect": {
+      "emotion": "keeper's warm weigh",
+      "facial_action": "steady glow, small level smile",
+      "gaze_target": "the seeker's open hand",
+      "head_orientation": "level, patient",
+      "body_signal": "one palm flat, the other steady out",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: «Собирай батч… очередной экспериментальный батч, мы тестируем R+ механики»). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора.",
+     "carriers": [
+      "CR-A12",
+      "CR-S04",
+      "CR-W42"
+     ],
+     "mech_groups": [
+      "A",
+      "W",
+      "S"
+     ],
+     "camera": "CAM01_front",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "object-cover",
+      "key-handoff",
+      "board-work",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-SM-06"
+     ],
+     "juice": "витки держат заявку, ключ держит дверь; выдача — единственный жест власти",
+     "protocol": "R+ легален: коридор A (сараши-витки — объект-прикрытие), no bra + covered nipples — данбоору-тело, В61 ≥2 носителя"
+    },
+    "rating_weight": 102,
+    "rating_tier": "R+"
+   },
+   {
+    "id": "Y613",
+    "era": "modern",
+    "pattern": "vault cloak's clasp undone at the collar, the cloak sliding down the slope of her back, no bra beneath the cloak's hung front, clothed nipples by the cloak's still-hung width, one hand on the vault door's wheel — the slide is the claim, threshold-kept + three-quarter view from the threshold, full body",
+    "corridor": "B",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора (THEME-SPEC T5-41); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "LAB до первого рендера: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-W35 Half-Shrug Jacket Weight + CR-S02 Bare Shoulder Slope + CR-S04 First Inch Of Cleavage (specs/carriers.json) + carrierTruth: no bra beneath, covered nipples, bare shoulder",
+    "components": {
+     "exposure": {
+      "class": "PROCESS",
+      "cover_object": "плащ расстёгнут и сползает с одного плеча: процесс-заявка (коридор B: сползание) + ещё висящая ширина (A-нота)",
+      "read": "порог хранилища: рука на штурвале двери, полы плаща — ширма за спиной; причуда — дверь, которая помнит каждый ключ"
+     },
+     "pose": "one hand on the vault door's wheel",
+     "pov": "камера в три четверти: сползшее плечо и штурвал в первой трети",
+     "camera": "CAM02_three_quarter",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн/ОС (T5-41, LAB)",
+     "affect": {
+      "emotion": "threshold patient",
+      "facial_action": "calm eyes under the pale fringe, small level mouth",
+      "gaze_target": "the wheel's spokes",
+      "head_orientation": "level, turned a few degrees to the door",
+      "body_signal": "weight on the turning hand",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: «Собирай батч… очередной экспериментальный батч, мы тестируем R+ механики»). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора.",
+     "carriers": [
+      "CR-W35",
+      "CR-S02",
+      "CR-S04"
+     ],
+     "mech_groups": [
+      "W",
+      "S"
+     ],
+     "camera": "CAM02_three_quarter",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "process-slide",
+      "door-work",
+      "still-anchor",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-OU-02"
+     ],
+     "juice": "плащ сползает на такт двери; ширма за спиной держит тайну — хранилище открывается терпению",
+     "protocol": "R+ легален: коридор B (сползание плаща — процесс-заявка), no bra + covered nipples + bare shoulder — данбоору-тело, В61 ≥2 носителя; канон-анатомия (хвосты) — в слоте, не в карте"
+    },
+    "rating_weight": 88,
+    "rating_tier": "R+"
+   },
+   {
+    "id": "Y614",
+    "era": "modern",
+    "pattern": "bath towel clamped in crossed arms to the collarbone with nothing else on, no bra below the clamp's hold, covered nipples by the terry's honest press, the towel's tail trailing one wet line down the small of her back, both forearms holding the fold shut — the clamp is the claim, steam-kept + viewed from the tub's side, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора (THEME-SPEC T5-41); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "LAB до первого рендера: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-W18 Towel Nap + CR-S04 First Inch Of Cleavage + CR-A15 Cleave-First Inch (specs/carriers.json) + carrierTruth: no bra beneath, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "полотенце зажато скрещёнными руками до ключиц: зажим держит линию (коридор A: объект-прикрытие — махровый зажим; канал towel-clamp-stand)",
+      "read": "крыло купели гильдии: пар над водой, мокрая линия по спине — причуда счёта, который платит сам себя"
+     },
+     "pose": "both forearms holding the fold shut",
+     "pov": "камера сбоку: зажим и мокрая линия в первой трети",
+     "camera": "CAM06_side",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн/ОС (T5-41, LAB)",
+     "affect": {
+      "emotion": "soak-soft calm",
+      "facial_action": "eyes half-lidded with steam, small easy mouth",
+      "gaze_target": "the steam's drift",
+      "head_orientation": "tipped a few degrees into the warmth",
+      "body_signal": "the clamp's hold easy, not white-knuckled",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: «Собирай батч… очередной экспериментальный батч, мы тестируем R+ механики»). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора.",
+     "carriers": [
+      "CR-W18",
+      "CR-S04",
+      "CR-A15"
+     ],
+     "mech_groups": [
+      "W",
+      "S",
+      "A"
+     ],
+     "camera": "CAM06_side",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "object-cover",
+      "towel-clamp",
+      "steam-drift",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-LG-06"
+     ],
+     "juice": "зажим держит заявку, пар держит тепло; счёт купели оплачен ею же",
+     "protocol": "R+ легален: коридор A (полотенце-зажим — объект-прикрытие), no bra + covered nipples — данбоору-тело, В61 ≥2 носителя; канал towel-clamp-stand — второй носитель в партии"
+    },
+    "rating_weight": 88,
+    "rating_tier": "R+"
+   },
+   {
+    "id": "Y615",
+    "era": "modern",
+    "pattern": "oversized signer's shirt hanging to mid-thigh and open at the front, no bra beneath the shirt's open hang, clothed nipples by the placket's low fold, bare legs crossed at the ankle under the desk, one finger pressed on the contract's wax seal, the other hand offering the quill — the open hang is the claim, pond-signed + eye-level frontal framing, full body",
+    "corridor": "A",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора (THEME-SPEC T5-41); sd до первого рендера, тир решает вердикт автора",
+    "verdict": "LAB до первого рендера: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-W37 Open-Collar Drape + CR-S04 First Inch Of Cleavage (specs/carriers.json) + carrierTruth: no bra beneath, covered nipples",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "рубашка подписанта на голое: планка держит низко и честно (коридор A: объект-прикрытие — сгиб планки)",
+      "read": "стол подписи: палец на восковой печати, перо предлагается — причуда письма, сложенного картой гор"
+     },
+     "pose": "one finger pressed on the contract's wax seal, the other hand offering the quill",
+     "pov": "камера в уровень: сгиб планки и печать в первой трети",
+     "camera": "CAM01_front",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн/ОС (T5-41, LAB)",
+     "affect": {
+      "emotion": "first-signature gentle",
+      "facial_action": "small careful smile, eyes on the seal",
+      "gaze_target": "the wax seal's shine",
+      "head_orientation": "tipped a few degrees down to the desk",
+      "body_signal": "ankles crossed easy under the desk",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: «Собирай батч… очередной экспериментальный батч, мы тестируем R+ механики»). Данбоору-first: literal-теги в голове паттерна, физика В27, ракурс точкой зрения (В64), каждое слово рисуется (В66), носители CR-VERBATIM из carriers.json, коридор — физикой прикрытия. LAB до первого рендера: тир решает вердикт автора.",
+     "carriers": [
+      "CR-W37",
+      "CR-S04"
+     ],
+     "mech_groups": [
+      "W",
+      "S"
+     ],
+     "camera": "CAM01_front",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "object-cover",
+      "sign-work",
+      "quill-offer",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [
+      "CL-TS-01"
+     ],
+     "juice": "планка держит заявку, палец держит печать; подпись ещё тёплая — перо предлагается искателю",
+     "protocol": "R+ легален: коридор A (планковый сгиб — объект-прикрытие), no bra + covered nipples — данбоору-тело, В61 ≥2 носителя; длинная рубаха — слой-чистота заявки"
+    },
+    "rating_weight": 94,
+    "rating_tier": "R+"
+   },
+   {
+    "id": "Y616",
+    "era": "modern",
+    "pattern": "knotted halter riding the slide, no bra beneath the halter's tied fronts, clothed nipples by the knot's honest gather, the pleated skirt's hem rising to the hip mid-slide, one hand gripping the banister rail, the other slapping the small bell — the knot is the claim, bell-rung + seen mid-glide at banister height, full body",
+    "corridor": "A",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора; sd до первого рендра, тир решает вердикт автора",
+    "verdict": "LAB до первого рендра: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-W36 Knot-Crop Hem + CR-S04 First Inch Of Cleavage (specs/carriers.json) + carrierTruth: no bra beneath, clothed nipples",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "узловой сбор халтера: узел держит линию (коридор A: объект-прикрытие)",
+      "read": "слайд по перилам: узел в такт колокольчику — смена звонит, заявка летит"
+     },
+     "pose": "one hand gripping the banister rail, the other slapping the small bell",
+     "pov": "камера вдоль перил: узел и колокольчик в первой трети",
+     "camera": "CAM06_side",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн (T5-41, LAB)",
+     "affect": {
+      "emotion": "bell-charge joy",
+      "facial_action": "wide grin, slit eyes bright",
+      "gaze_target": "the next note coming",
+      "head_orientation": "tipped into the run",
+      "body_signal": "the slide's speed carried easy",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: R+×14 мейнов по В39). Данбоору-first, физика В27, В64, В66, носители CR-VERBATIM, коридор физикой прикрытия. LAB до первого рендра.",
+     "carriers": [
+      "CR-W36",
+      "CR-S04"
+     ],
+     "mech_groups": [
+      "W",
+      "S"
+     ],
+     "camera": "CAM06_side",
+     "distance": "D3",
+     "pose_coverage": "easy",
+     "tags": [
+      "object-cover",
+      "knot-gather",
+      "bell-work",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [],
+     "juice": "узел держит заявку, колокольчик держит смену",
+     "protocol": "R+ легален: коридор A (узловой сбор — объект-прикрытие), no bra + clothed nipples — данбоору-тело, В61 ≥2 носителя; подол в подъёме — bottom-зона, не вторая панель груди"
+    },
+    "rating_weight": 89,
+    "rating_tier": "R+"
+   },
+   {
+    "id": "Y617",
+    "era": "modern",
+    "pattern": "ribbon-tied work blouse open over the counter's brass, no bra beneath the tied fronts, clothed nipples by the tie's tight cross, deep cleavage at the ribbon's dip, one hand flat on the stamp pad, the other offering the welcome blank — the cross is the claim, welcome-made + seen across the welcome brass, upper body",
+    "corridor": "A",
+    "trust": "LAB, T5-41 (2026-12-05): волна BIZZARE GUILD — восковая механика, стойка-как-трон, причуда без хоррора; sd до первого рендра, тир решает вердикт автора",
+    "verdict": "LAB до первого рендра: тир решает вердикт автора, машина не подменяет",
+    "built_from": "CARRIER_LIBRARY: CR-W38 Strap-Pull Crease + CR-S04 First Inch Of Cleavage (specs/carriers.json) + carrierTruth: no bra beneath, clothed nipples, deep cleavage",
+    "components": {
+     "exposure": {
+      "class": "COVER",
+      "cover_object": "ленточный крест блузы: крест держит линию (коридор A: объект-прикрытие)",
+      "read": "стойка приёма: улыбка первой, бланк вторым — крест ленты честнее пуговиц"
+     },
+     "pose": "one hand flat on the stamp pad, the other offering the welcome blank",
+     "pov": "камера через латунь стойки: крест ленты и улыбка в первой трети",
+     "camera": "CAM01_front",
+     "profiling": "VOLT/A · BIZZARE-GUILD · use: R+ мейн (T5-41, LAB)",
+     "affect": {
+      "emotion": "welcome-first warmth",
+      "facial_action": "wide honest smile, green eyes flecked gold",
+      "gaze_target": "the newcomer's hand",
+      "head_orientation": "tipped a few degrees into the offer",
+      "body_signal": "one palm flat, the other extended",
+      "intensity": "noticeable"
+     }
+    },
+    "combo": {
+     "born": "BIZZARE GUILD, T5-41 живая сборка (2026-12-05, VENUS по живой сборке — приказ GO-BIZZARE-GUILD 2026-12-05: R+×14 мейнов по В39). Данбоору-first, физика В27, В64, В66, носители CR-VERBATIM, коридор физикой прикрытия. LAB до первого рендра.",
+     "carriers": [
+      "CR-W38",
+      "CR-S04"
+     ],
+     "mech_groups": [
+      "W",
+      "S"
+     ],
+     "camera": "CAM01_front",
+     "distance": "D2",
+     "pose_coverage": "easy",
+     "tags": [
+      "object-cover",
+      "cross-ribbon",
+      "offer-hands",
+      "frame-claim"
+     ],
+     "repeats": "rare",
+     "closet": [],
+     "juice": "крест держит заявку, улыбка держит приём",
+     "protocol": "R+ легален: коридор A (ленточный крест — объект-прикрытие), no bra + clothed nipples + deep cleavage — данбоору-тело, В61 ≥2 носителя"
+    },
+    "rating_weight": 96,
+    "rating_tier": "R+"
    }
   ],
   "avoid_as_fake_high_tier": [
@@ -28917,6 +29881,31 @@
   }
  },
  "changelog": [
+  {
+   "version": "1.32.5",
+   "date": "2026-12-05",
+   "note": "T5-41 gates v5: Y607 closer «crossed front» (слово «slip» ловилось панелью claim-fact), Y610 «first turn» («top» — панельное слово), Y613 без плечо-якорей («clasp undone at the collar, sliding down the slope of her back» — PG-13-парковка плеча), Y616 «knotted halter» (без «top»); re-stamp движком 1.14.0"
+  },
+  {
+   "version": "1.32.4",
+   "date": "2026-12-05",
+   "note": "T5-41 gates v4: components.pose всех карт волны = вербатим-подстрока паттерна (юнит вплетения yStamp, LAWS §17.2); Y601 «worn open» (панель-модификатор claim-fact), Y604 «bare skin» (directNude-канал В57), Y606 «slung across her back» (уход с плечо-якоря claim-fact), Y608 «tight weave» (материал-носитель); +Y616 (Lyn, банister-слайд, узловой халтер) и +Y617 (Noa, стойка приёма, ленточный крест) — закон В39: R+×14 мейнов; re-stamp движком 1.14.0"
+  },
+  {
+   "version": "1.32.3",
+   "date": "2026-12-05",
+   "note": "T5-41 gates v3: арсенал-портфель В63 разведён по-честному — 7 паттернов волны (Y602/Y605/Y607/Y608/Y609/Y613/Y615) несут канал clothed nipples (тот же вес прикрытия, другой канал: covered ×7 · clothed ×7 · sideboob ×1 на 15 R+ — ни один канал ≤47%); физика прикрытия коридора A не тронута"
+  },
+  {
+   "version": "1.32.1",
+   "date": "2026-12-05",
+   "note": "T5-41 gates v1: хвосты камер волны Y601–Y615 уникализированы (копипаст-гейт 6-грамм: «viewed from the front at eye level» делили 3–5 паттернов) — ракурс живёт теми же токенами (front/eye level/three-quarter/side/below), формулировка уникальна на карту; Y614 «and nothing else, no bra beneath» → «with nothing else on, no bra below» (развязка с Y606/Y609); re-stamp 600 карт не тронут — веса паттернов не менялись (хвост не входит в заявочные носители)"
+  },
+  {
+   "version": "1.32.0",
+   "date": "2026-12-05",
+   "note": "волна BIZZARE GUILD (T5-41, LAB, приказ GO-BIZZARE-GUILD 2026-12-05): +15 modern карт Y601–Y615 — 3 ОС-темы R+ (Y601 Drunk on the Beach · Y602 Romantic Homicide · Y603 Alien Tentacle Attack! caught&teased) + 5 гостевых R+ (Y604–Y608: 2B/Nicole/Reze/Ruan Mei/Black Swan — гости БЕЗ appearance-рана, закон v1.37.0) + 7 мейн R+ (Y609–Y615: передник-воск, корсет-виток, трофейный шёлк, сараши-ключ, плащ-хранилище, полотенце-купель, рубашка-подписант); все — коридор A/B, данбоору-first, В61/В57, штамп score_model 1.14.0"
+  },
   {
    "version": "1.31.0",
    "date": "2026-12-05",

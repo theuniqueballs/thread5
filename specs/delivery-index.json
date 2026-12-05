@@ -352,6 +352,16 @@
    "gate_verdict": "PASS",
    "slots": 33,
    "assembled": "2026-12-03"
+  },
+  {
+   "batch": "T5-41",
+   "status": "ready",
+   "mode": "LAB",
+   "note": "BIZZARE GUILD · ровно 33 слота по приказу GO-BIZZARE-GUILD 2026-12-05 («Собирай батч… Это будет очередной экспериментальный батч, мы тестируем R+ механики») · 3 ОС-канон-темы R+ (Luvv Drunk on the Beach · Noir Romantic Homicide · Dove Alien Tentacle Attack! caught&teased + канон 2.18.0: розовые очки + серьги-сердечки VERBATIM) + 21 мейн (ГОСТИ ПЕРВЫМИ СЛОТАМИ P04–P09: 2B · Nicole · Reze · Orihime (R, взрослый фрейм эпилога) · Ruan Mei · Black Swan — appearance_run НЕ вплетается, имя последней строкой, франшиза-триггер ранним тегом, закон guestIdentity v1.37.0; 15 ОС-мейнов: R+×9 · R×6) + 9 EXP (screening: ресерч тегов Тсубаки 2 + кандидаты Vela/Fenn/Lyre/Rame/Brume/Odile/Senna/Isla/Umbra — на взгляд автора, в oc-candidates.json по вердикту; H-23 клетка 5 — прямой приказ P29 вердикта T5-39, протокол T5-40 вычищен) · спред R+×14 · R×7 (закон В39) · волна Y601–Y617 (camera 1.32.5, скор-штамп 1.14.0) · палитры фонда 25+1 (промоция canon 1.22.0) · rplus_matrix машинно во всех R+ THESIS (суммы 8–11) · арсенал В63: covered ×7 · clothed ×9 · sideboob ×1 · GAR-OVERRIDE ×7 с авторской причиной · квитанция PASS 0F/179W — ожидания: ≥10/12 R+ мейнов доезжают, ≥4/5 гостей узнаются без appearance-рана",
+   "receipt": "specs/gate-receipts/2026-12-05-T5-41-v1.json",
+   "gate_verdict": "PASS",
+   "slots": 33,
+   "assembled": "2026-12-05"
   }
  ],
  "modes_note": "поле mode (CLOCK/LAB/SURGERY/SPECIAL) — из брифа партии (Коул §4 «объявление в brief обязательно»); счётчик CLOCK подряд — tools/t5delivery.py status (метрика здоровья §13). Старые партии без mode — история не переписывается; новейшая запись с mode начинает счёт Тикет #8: SO-записи (mode SPECIAL) — заказы с полки special/, окном ротации не считаются (оно читает только batches/T5-*.md), серию CLOCK не рвут; delivered SO-13+ обязан иметь verdicts/SO-NN.json (ретро-строка допустима, тикет #8 рецепт п.4)."

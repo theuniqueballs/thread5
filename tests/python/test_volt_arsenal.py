@@ -69,10 +69,10 @@ class TestVoltArsenalSpec(unittest.TestCase):
         cls.vocab = set(cls.dresser["y_stack"]["combo_book"]["tag_vocab"])
 
     def test_versions(self):
-        self.assertEqual(self.cam["version"], "1.31.0")  # 1.31.0 — rating-stamp (score_model 1.14.0: 600 карт с rating_weight/rating_tier); 1.30.0 — Y SYSTEM RECOVERY: affect-слой Y584–Y600 + affect_protocol + tier_table; 1.29.0 — волна AFTER HOURS
+        self.assertEqual(self.cam["version"], "1.32.5")  # 1.32.5 — волна BIZZARE GUILD Y601–Y617 (T5-41, +17) + правки гейтов; 1.31.0 — rating-stamp (score_model 1.14.0: 600 карт с rating_weight/rating_tier); 1.30.0 — Y SYSTEM RECOVERY: affect-слой Y584–Y600 + affect_protocol + tier_table; 1.29.0 — волна AFTER HOURS
         self.assertIn("1.28.0", self.cam["y_cards"]["law"])  # 1.28.0 — В66 паттерн-закон
-        self.assertIn("1.29.0", json.dumps(self.cam["changelog"][0]))  # 1.29.0 — волна AFTER HOURS (голова changelog = текущая версия; 1.28.0 — В66 строкой ниже)
-        self.assertEqual(len(self.cam["y_cards"]["cards"]), 600)  # 559 + волна VOLT-АРСЕНАЛ 24 (Y560–Y583) + волна AFTER HOURS 17 (Y584–Y600, 1.29.0)
+        self.assertIn("1.32.5", json.dumps(self.cam["changelog"][0]))  # 1.29.0 — волна AFTER HOURS (голова changelog = текущая версия; 1.28.0 — В66 строкой ниже)
+        self.assertEqual(len(self.cam["y_cards"]["cards"]), 617)  # 559 + волна VOLT-АРСЕНАЛ 24 (Y560–Y583) + волна AFTER HOURS 17 (Y584–Y600, 1.29.0)
 
     def test_wave_exists_and_lab(self):
         for yid in WAVE:

@@ -47,12 +47,12 @@ class TestOldYCombo(unittest.TestCase):
         cls.old = {f"Y{i}": cls.cards[f"Y{i}"] for i in range(1, 513)}
 
     def test_versions(self):
-        self.assertEqual(self.cam["version"], "1.31.0")  # 1.31.0 — rating-stamp (score_model 1.14.0: 600 карт с rating_weight/rating_tier); 1.30.0 — Y SYSTEM RECOVERY: affect-слой Y584–Y600 + affect_protocol + tier_table; 1.29.0 — волна AFTER HOURS
+        self.assertEqual(self.cam["version"], "1.32.5")  # 1.32.5 — волна BIZZARE GUILD Y601–Y617 (T5-41, +17) + правки гейтов; 1.31.0 — rating-stamp (score_model 1.14.0: 600 карт с rating_weight/rating_tier); 1.30.0 — Y SYSTEM RECOVERY: affect-слой Y584–Y600 + affect_protocol + tier_table; 1.29.0 — волна AFTER HOURS
         self.assertIn("1.22.0", self.cam["y_cards"]["law"])
         self.assertIn("1.28.0", self.cam["y_cards"]["law"])  # 1.28.0 — В66 паттерн-закон (живёт в law навсегда); 1.23.0 — era-сплит (В52)
         notes = " ".join(str(e) for e in self.cam.get("changelog", []))
         self.assertIn("1.22.0", notes)
-        self.assertIn("1.29.0", json.dumps(self.cam["changelog"][0]))  # 1.29.0 — волна AFTER HOURS (голова changelog = текущая версия)
+        self.assertIn("1.32.5", json.dumps(self.cam["changelog"][0]))  # 1.29.0 — волна AFTER HOURS (голова changelog = текущая версия)
 
     def test_all_512_have_combo(self):
         """Каждая старая карта разобрана на составляющие — не выборочно."""
@@ -149,7 +149,7 @@ class TestGraniXWave(unittest.TestCase):
                        for c in lst}
 
     def test_wave_anatomy(self):
-        self.assertEqual(len(self.cam["y_cards"]["cards"]), 600)  # + волна VOLT-АРСЕНАЛ 1.27.0 + волна AFTER HOURS 1.29.0
+        self.assertEqual(len(self.cam["y_cards"]["cards"]), 617)  # + волна VOLT-АРСЕНАЛ 1.27.0 + волна AFTER HOURS 1.29.0
         for y in ("Y555", "Y556", "Y557", "Y558", "Y559"):
             card = self.cards[y]
             self.assertIn(card["corridor"], ("A", "B", "A+B"))

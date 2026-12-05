@@ -1,7 +1,7 @@
 {
  "id": "guest-roster",
  "name": "Guest Roster — гостевые персонажи ОСНОВНЫХ слотов THREAD5 (НЕ SO-ростер)",
- "version": "1.1.0",
+ "version": "1.2.0",
  "born": "2026-12-03, заказ AFTER HOURS (сеанс подготовки T5-40, вербатим): «Я хочу внедрить систему гостевых персонажей в основные слоты. Это НЕ существующий Guest Roster для SO. Это отдельная механика THREAD5»",
  "born_from": "Механика Guest System спроектирована по этому заказу: Guest — отдельный тип происхождения персонажа для мейн-слотов батча. Источник Appearance — канон стороннего произведения. Существующий specs/special-roster.json (гости Special Orders) — ДРУГАЯ система: он обслуживает SO-заказы (имя в POS не входит, узнаваемость дескрипторами) и остаётся нетронутым. Настоящий ростер обслуживает только батчевые слоты T5-NN и работает по ОБРАТНОМУ правилу имени: имя персонажа — последняя отдельная строка POS.",
  "purpose": "Единственный реестр гостевых персонажей для Guest-слотов батчей: канонический Appearance, подтверждённый взрослый статус, история использования. Повторное использование персонажа не требует повторного исследования — запись уже несёт Appearance-ран, уникальные признаки и известные исправления. Писец берёт отсюда ран для POS; автор запрашивает персонажа по имени или алиасу.",
@@ -134,6 +134,12 @@
      "slot": "P22",
      "date": "2026-12-03",
      "mode": "random"
+    },
+    {
+     "batch": "T5-41",
+     "slot": "P06",
+     "date": "2026-12-05",
+     "mode": "requested"
     }
    ],
    "research": {
@@ -242,6 +248,12 @@
      "slot": "P04",
      "date": "2026-12-03",
      "mode": "random"
+    },
+    {
+     "batch": "T5-41",
+     "slot": "P05",
+     "date": "2026-12-05",
+     "mode": "requested"
     }
    ],
    "research": {
@@ -279,6 +291,149 @@
     "source": "канон Zenless Zone Zero: серебристо-белый боб, янтарные глаза — общедоступные референсы"
    },
    "notes": "Сестра-по-фамилии Nicole (группа Cunning Hares), НЕ родство канона — просто кодовое имя команды."
+  },
+  {
+   "id": "G08",
+   "canonical_name": "2B",
+   "pos_name": "2b_(nier:automata)",
+   "aliases": [
+    "2B",
+    "YoRHa No.2 Type B"
+   ],
+   "franchise": "NieR:Automata",
+   "gender": "female",
+   "adult": {
+    "status": "confirmed",
+    "basis": "канон-профиль: взрослая боевая модель YoRHa (взрослая женская проекция андроида) + прямой заказ автора 2026-12-05 («Гости на сегодняшний пул: 2B, …»)"
+   },
+   "random_pool": true,
+   "appearance_run": "short silver-white hair in a blunt bob with straight bangs, pale blue-grey eyes, fair skin, slender athletic adult build",
+   "unique_traits": [
+    "чёрная повязка на глазах — опция Дрессера по сцене (кадр решает снимать/держать)",
+    "gothic dress силуэта канона — одежда-опция Дрессера",
+    "Pod-спутник — опция сцены (объект-компаньон, кадр решает)"
+   ],
+   "appearance_fixes": [],
+   "usage": [
+    {
+     "batch": "T5-41",
+     "slot": "P04",
+     "date": "2026-12-05",
+     "mode": "requested"
+    }
+   ],
+   "research": {
+    "by": "писец T5-41 prep",
+    "date": "2026-12-05",
+    "source": "канон NieR:Automata: серебристо-белый боб с прямой чёлкой, голубо-серые глаза, чёрная повязка — общедоступные референсы"
+   },
+   "notes": "Автор назвал её примером формата: «в начале - ты пишешь персонажа. К примеру - 2b (Nier:Automata)» (заказ 2026-12-05); пример «мы уже их делали в одном из батчей давно, но сделали неправильно» расследован: 2B в репо не встречалась ни разу (поиск 2026-12-05) — ошибка T5-40 была в Appearance-инъекции гостей (guestIdentity v1.37.0), 2B впервые здесь"
+  },
+  {
+   "id": "G09",
+   "canonical_name": "Inoue Orihime",
+   "pos_name": "inoue_orihime",
+   "aliases": [
+    "Orihime",
+    "Orihime Bleach"
+   ],
+   "franchise": "Bleach",
+   "gender": "female",
+   "adult": {
+    "status": "confirmed",
+    "basis": "канон-эпилог Bleach: взрослая (пост-таймскип ~10 лет, замужем) + прямой заказ автора 2026-12-05; ростер-политика: канон-основная эра школьная — взрослый фрейм обязателен, R+ для неё не назначается без прямого приказа, T5-41 ставит её на R-этаж"
+   },
+   "random_pool": false,
+   "appearance_run": "long burnt-orange hair with blunt bangs framing her face, grey-blue eyes, fair skin, adult full-figured build (post-epilogue frame)",
+   "unique_traits": [
+    "цветочные заколки в волосах — канон-опция Дрессера",
+    "тёплый регистр заботы — мимика «всё живое можно починить»"
+   ],
+   "appearance_fixes": [],
+   "usage": [
+    {
+     "batch": "T5-41",
+     "slot": "P07",
+     "date": "2026-12-05",
+     "mode": "requested"
+    }
+   ],
+   "research": {
+    "by": "писец T5-41 prep",
+    "date": "2026-12-05",
+    "source": "канон Bleach: жжёно-оранжевые волосы, серо-голубые глаза, цветочные заколки; взрослый фрейм — эпилог-таймскип"
+   },
+   "notes": "R-этаж T5-41 — взрослая рамка канона; random_pool закрыт (школьная основная эра — только прямой заказ со взрослым фреймом)"
+  },
+  {
+   "id": "G10",
+   "canonical_name": "Ruan Mei",
+   "pos_name": "ruan_mei",
+   "aliases": [
+    "Ruan Mei HSR"
+   ],
+   "franchise": "Honkai: Star Rail",
+   "gender": "female",
+   "adult": {
+    "status": "confirmed",
+    "basis": "канон-профиль: взрослая женщина-учёный (Genius Society) + прямой заказ автора 2026-12-05"
+   },
+   "random_pool": true,
+   "appearance_run": "very long dark brown hair in a low loose tie with ornate hairpins, soft teal-grey eyes, fair skin, adult gentle build",
+   "unique_traits": [
+    "нарядный ханьфу-стиль гардероба канона — опция Дрессера",
+    "мягкий терпеливый регистр исследователя"
+   ],
+   "appearance_fixes": [],
+   "usage": [
+    {
+     "batch": "T5-41",
+     "slot": "P08",
+     "date": "2026-12-05",
+     "mode": "requested"
+    }
+   ],
+   "research": {
+    "by": "писец T5-41 prep",
+    "date": "2026-12-05",
+    "source": "канон Honkai: Star Rail: длинные тёмные волосы с заколками, ханьфу-стиль — общедоступные референсы"
+   },
+   "notes": ""
+  },
+  {
+   "id": "G11",
+   "canonical_name": "Black Swan",
+   "pos_name": "black_swan_(honkai:_star_rail)",
+   "aliases": [
+    "Black Swan HSR"
+   ],
+   "franchise": "Honkai: Star Rail",
+   "gender": "female",
+   "adult": {
+    "status": "confirmed",
+    "basis": "канон-профиль: взрослая женщина, Мемокипер (Garden of Recollection) + прямой заказ автора 2026-12-05"
+   },
+   "random_pool": true,
+   "appearance_run": "long dark violet hair styled in an elegant swept updo, violet eyes, pale skin, tall adult build",
+   "unique_traits": [
+    "перо-заколка и вуаль-мотивы канона — опция Дрессера",
+    "регистр архивариуса памяти: полуприкрытые глаза, лёгкая усмешка"
+   ],
+   "appearance_fixes": [],
+   "usage": [
+    {
+     "batch": "T5-41",
+     "slot": "P09",
+     "date": "2026-12-05",
+     "mode": "requested"
+    }
+   ],
+   "research": {
+    "by": "писец T5-41 prep",
+    "date": "2026-12-05",
+    "source": "канон Honkai: Star Rail: тёмно-фиолетовые волосы, фиолетовые глаза, перо/вуаль — общедоступные референсы"
+   },
+   "notes": ""
   }
  ],
  "changelog": [

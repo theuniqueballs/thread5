@@ -194,7 +194,7 @@ class TestCoherence(unittest.TestCase):
         self.assertEqual(len(DR["y_stack"]["carrier_matrix"]), 16)  # born+law+14 классов
         self.assertIn("yuri_quota", DR["y_stack"])              # В49 цела
         self.assertIn("carrier_first", DR["y_stack"])           # В45 цела
-        self.assertEqual(len(CAM["y_cards"]["cards"]), 600)     # camera.json: 559 + волна VOLT-АРСЕНАЛ Y560–Y583 + волна AFTER HOURS Y584–Y600 (1.29.0)
+        self.assertEqual(len(CAM["y_cards"]["cards"]), 617)     # camera.json: 559 + волна VOLT-АРСЕНАЛ Y560–Y583 + волна AFTER HOURS Y584–Y600 (1.29.0)
 
     def test_anti_patterns_complete(self):
         for p in ANTI:
