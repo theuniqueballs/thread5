@@ -257,6 +257,16 @@ T5-37 сдана до закона, история не бьётся (AGENTS №
 tight over the breasts / tight fabric on chest). Писец-слой: raw-plus.json
 3.0.0 (закон языка + примеры «было/стало»), LAWS §31, EARTH §1 +
 чеклисты, bans.json (Tsubaki-банк). Тест tests/python/test_metaphor_floor.py.
+
+v1.38.0 (приказ автора 2026-12-05, вербатим: «ну я же говорил, никакого
+описания глаз, волос и других каких-то appearance в слотах с гостями
+давай-ка убирай, потом выясним какого лешего они там появились»):
+guestIdentity — НОЛЬ appearance в слоте гостя: лексикон zeroAppearance
+(cfg) сканит всё тело слота (POS/IE/Gar/Body/HS), любой хит = FAIL
+эры 41 (парафраз ловится, не только дословный ран ростера — T5-41
+пронёс полные appearance-строки под порогом ≥2 стемов); порог дословных
+стемов ≥2 → ≥1. charSpec «ВЕЗДЕ ВСЁ» освобождает Guest-слоты: идентичность
+гостя = имя-тег + франшиза-триггер; gaze/мимика — выражение, не внешность.
 """
 
 import hashlib
@@ -4199,7 +4209,19 @@ def check_guest_identity(slots, warns, fails, batch_no=-1, retro=False):
     портит идентичность — имя и обученные триггеры модели первичны. Гейт:
     (1) appearance_run-стемы ростера НЕ вплетены в POS гостя (FAIL);
     (2) имя живёт ровно один раз, последней строкой; (3) франшиза-триггер
-    разрешён (глобальный IP-бан отменён автором 2026-12-03)."""
+    разрешён (глобальный IP-бан отменён автором 2026-12-03).
+
+    v1.38.0 (приказ автора 2026-12-05, вербатим: «ну я же говорил, никакого
+    описания глаз, волос и других каких-то appearance в слотах с гостями
+    давай-ка убирай, потом выясним какого лешего они там появились»):
+    НОЛЬ appearance в слоте гостя — не только дословный ран ростера.
+    T5-41 пронёс ПОЛНЫЕ appearance-строки парафразом (hair/eyes/skin/
+    build/bust — «dark-brown hair in waves with a side part, amber eyes,
+    fair skin, curvy slim build, full bust») под порогом ≥2 дословных
+    стемов — гейт молчал, слоты несли инъекцию. Теперь: (1) лексикон
+    cfg.zeroAppearance сканит ВСЁ тело слота (POS/IE/Gar/Body/HS) и
+    валит на любом слове; (2) порог дословных стемов ≥1. gaze/мимика/
+    smile — выражение, не описание внешности: лексиконом не тронуты."""
     cfg = GATES.get("guestIdentity")
     zero = {"mode": "silent", "guests": 0, "identity_clean": 0,
             "injected": [], "franchise_triggers": []}
@@ -4210,6 +4232,11 @@ def check_guest_identity(slots, warns, fails, batch_no=-1, retro=False):
     hard_era = (not retro) and batch_no >= int(cfg.get("failFrom", 10 ** 9))
     zero["mode"] = "FAIL" if hard_era else ("WARN" if not retro else "RETRO-WARN")
     st = dict(zero)
+    zcfg = cfg.get("zeroAppearance") or {}
+    zwords = [str(w).lower() for w in zcfg.get("lexicon", [])]
+    zwords += [str(w).lower() for w in zcfg.get("skinPatterns", [])]
+    zres = [re.compile(r"(?<![\w-])" + re.escape(w) + r"(?![\w-])")
+            for w in zwords]
     roster = load_guest_roster()
     index = {}
     for g in roster.get("guests", []):
@@ -4234,6 +4261,29 @@ def check_guest_identity(slots, warns, fails, batch_no=-1, retro=False):
         pos_name = str(entry.get("pos_name", "")).strip()
         run = str(entry.get("appearance_run", "") or "").lower()
         pos_l = (s.pos or "").lower()
+        # франшиза-триггер разрешён
+        franchise = str(entry.get("franchise", "")).lower()
+        if franchise and franchise in pos_l:
+            st["franchise_triggers"].append(s.sid)
+        # ── v1.38.0 zero-tolerance: лексикон appearance по ВСЕМУ телу слота
+        # (POS/IE/Gar/Body/HS) — приказ 2026-12-05 «никакого описания глаз,
+        # волос и других каких-то appearance в слотах с гостями»; парафраз
+        # ловится так же, как дословный ран (T5-41-дыра закрыта)
+        slot_l = "\n".join(s.body_lines).lower()
+        zero_hits = [w for w, rx in zip(zwords, zres) if rx.search(slot_l)]
+        if zero_hits:
+            st["injected"].append(s.sid)
+            entry_msg = (
+                s.sid, "guest-identity",
+                f"Guest «{entry.get('canonical_name')}» несёт appearance в "
+                f"слоте ({', '.join(zero_hits[:6])}) — НОЛЬ-tolerance "
+                "(приказ 2026-12-05: «никакого описания глаз, волос и "
+                "других каких-то appearance в слотах с гостями»): "
+                "идентичность несут имя (последняя строка POS) и "
+                "франшиза-триггер; gaze/мимика — выражение, не внешность "
+                "(guestIdentity v1.38.0)")
+            (fails if hard_era else warns).append(entry_msg)
+            continue
         # appearance_run-стемы (короткие значимые слова) НЕ должны
         # вплетаться в POS: цвет волос/глаз/кожа/тело — injecting портит
         # узнаваемость (Nicole-тест автора)
@@ -4242,18 +4292,16 @@ def check_guest_identity(slots, warns, fails, batch_no=-1, retro=False):
         run_stems = {w for w in re.findall(r"[a-z][a-z\-]{5,}", run)
                      if w not in stop}
         injected = {w for w in run_stems if w in pos_l}
-        # франшиза-триггер разрешён
-        franchise = str(entry.get("franchise", "")).lower()
-        if franchise and franchise in pos_l:
-            st["franchise_triggers"].append(s.sid)
-        if injected and len(injected) >= 2:
+        if injected and len(injected) >= 1:
             st["injected"].append(s.sid)
             entry_msg = (
                 s.sid, "guest-identity",
                 f"Guest «{entry.get('canonical_name')}» несёт "
-                f"{len(injected)} стемов appearance_run в POS "
-                f"({', '.join(sorted(injected)[:5])}) — Guest по умолчанию "
-                "НЕ получает Appearance Injection: имя (последняя строка) "
+                f"{len(injected)} стем(ов) appearance_run в POS "
+                f"({', '.join(sorted(injected)[:5])}) — v1.38.0: порог "
+                "стемов ≥1 (T5-41 пронёс полный ран парафразом под "
+                "порогом ≥2 — дыра закрыта); Guest по умолчанию НЕ "
+                "получает Appearance Injection: имя (последняя строка) "
                 "и франшиза-триггер первичны, полный Appearance-ранOC-"
                 "механикой портит узнаваемость (авторский тест Nicole "
                 "Demara: без Appearance узнаваемее; IP-франшизы в POS "
@@ -4564,6 +4612,15 @@ def check_char_spec(slots, fails, warns, batch_no=-1):
         else f"WARN-эра: FAIL с T5-{cfg.get('applyFrom', '?'):02d}"
     )
     for s in slots:
+        # v1.38.0 (приказ 2026-12-05): Guest-слоты освобождены от charSpec
+        # «ВЕЗДЕ ВСЁ» — идентичность гостя несут имя-тег (последняя строка
+        # POS) + франшиза-триггер (guestIdentity era 41); appearance в
+        # гостевом слоте запрещён нулевой толерантностью: «никакого
+        # описания глаз, волос и других каких-то appearance в слотах с
+        # гостями». Требование hair/eye/skin/body вернуло бы инъекцию —
+        # закон OC/human-слотов, не гостей.
+        if re.search(r"[Gg]uest:\s*\S", s.paren):
+            continue
         low = s.pos.lower()
         missing = []
         if "hairColor" in require and not (
@@ -5058,7 +5115,7 @@ def main():
         print(__doc__)
         sys.exit(0 if argv else 2)
     if argv[0] in ("-v", "--version"):
-        print(f"tools/gates.py v1.36.0 · specs/gates.json v{GATES.get('version', '?')}")
+        print(f"tools/gates.py v1.38.0 · specs/gates.json v{GATES.get('version', '?')}")
         sys.exit(0)
 
     # 2026-11-21: отчёт ИЗ квитанции — MD не перегоняет батч заново (это

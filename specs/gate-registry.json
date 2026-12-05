@@ -54,7 +54,7 @@
    "receiptField": null,
    "test": null,
    "owner": "MERCURY",
-   "note": "идентичность явно в POS: волосы/глаза/кожа/тело (posFullSpec)"
+   "note": "идентичность явно в POS: волосы/глаза/кожа/тело (posFullSpec) · v1.38.0 (2026-12-05): Guest-слоты (скобки «Guest: Имя») освобождены — идентичность гостя несут имя-тег + франшиза-триггер (guestIdentity era 41, zero-appearance); требование hair/eye/skin/body вернуло бы инъекцию (приказ 2026-12-05)"
   },
   {
    "section": "pos",
@@ -553,7 +553,7 @@
    "receiptField": "guest_identity",
    "test": "tests/python/test_system_repair_t540.py",
    "owner": "MERCURY",
-   "note": "SYSTEM REPAIR T5-40 PHASE 4 (applyFrom 41): Guest по умолчанию НЕ получает Appearance Injection (Nicole-тест: с полным Appearance менее узнаваема); имя+франшиза-триггер первичны; IP-названия в POS Guest разрешены (глобальный бан отменён автором 2026-12-03)"
+   "note": "SYSTEM REPAIR T5-40 PHASE 4 (applyFrom 41): Guest по умолчанию НЕ получает Appearance Injection (Nicole-тест: с полным Appearance менее узнаваема); имя+франшиза-триггер первичны; IP-названия в POS Guest разрешены (глобальный бан отменён автором 2026-12-03) · v1.38.0 (2026-12-05, приказ автора, вербатим: «ну я же говорил, никакого описания глаз, волос и других каких-то appearance в слотах с гостями давай-ка убирай, потом выясним какого лешего они там появились»): НОЛЬ appearance в слоте гостя — лексикон zeroAppearance (gates.json) сканит всё тело слота (POS/IE/Gar/Body/HS), любой хит = FAIL эры 41 (парафраз ловится, не только дословный ран — T5-41 пронёс полные appearance-строки под порогом ≥2 стемов); порог дословных стемов ≥1. gaze/мимика/smile — выражение, не внешность. Проверка №18 валидатора ростер не трогает (appearance_run — реестровое поле, в POS не пишется)"
   },
   {
    "section": "styleDrift",

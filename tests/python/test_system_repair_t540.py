@@ -900,3 +900,143 @@ class TestYCoverCalibration(unittest.TestCase):
         # для полных вещей) — НЕ промахи
         self.assertNotIn("P04", st["geometry_miss"])
         self.assertNotIn("P11", st["geometry_miss"])
+
+
+class TestGuestIdentityZeroAppearance(unittest.TestCase):
+    """v1.38.0 (приказ 2026-12-05, вербатим: «ну я же говорил, никакого
+    описания глаз, волос и других каких-то appearance в слотах с гостями
+    давай-ка убирай, потом выясним какого лешего они там появились»):
+    НОЛЬ appearance в слоте гостя — парафраз ловится, не только дословный
+    ран; T5-41 пронёс полные appearance-строки под порогом ≥2 стемов."""
+
+    def _guest_slot(self, pos_lines, sid="05"):
+        return _slot(sid=sid,
+                     paren="(VOLT · Guest: Nicole Demara · R+ · Y605 · "
+                           "P102_X)",
+                     pos_lines=pos_lines, neg_lines=list(BASE_NEG))
+
+    def test_paraphrased_appearance_flagged(self):
+        # живой случай T5-41 P05: 1 дословный стем, полный appearance
+        # парафразом — v1.37.0 молчал (порог ≥2), v1.38.0 валит лексиконом
+        s = self._guest_slot([
+            "Extremely detailed, absurdres, 1girl, solo,",
+            "  zenless zone zero,",
+            "  dark-brown hair in waves with a side part, amber eyes, "
+            "fair skin, curvy slim build, full bust,",
+            "open white work shirt as the only layer, the placket is the "
+            "claim, take-made,",
+            "stylized 2D anime face, gaze deal-level, small nose, "
+            "small mouth",
+            "Nicole_Demara"])
+        warns, fails = [], []
+        st = gates.check_guest_identity([s], warns, fails, batch_no=41)
+        self.assertIn("P05", st["injected"])
+        self.assertTrue(any(f[1] == "guest-identity" for f in fails))
+        self.assertIn("hair", fails[0][2])  # лексикон назван в сообщении
+
+    def test_single_verbatim_stem_flagged(self):
+        # порог ≥2 → ≥1: единственный дословный стем ростера тоже валит
+        s = self._guest_slot([
+            "1girl, solo, oversized blazer with nothing underneath, "
+            "generous bust, the lapels are the claim,",
+            "stylized 2D anime face,",
+            "Nicole_Demara"])
+        warns, fails = [], []
+        st = gates.check_guest_identity([s], warns, fails, batch_no=41)
+        self.assertIn("P05", st["injected"])
+        self.assertTrue(any(f[1] == "guest-identity" for f in fails))
+
+    def test_appearance_in_meta_flagged(self):
+        # лексикон сканит ВСЁ тело слота: Body:/HS:/IE — не только POS
+        s = self._guest_slot([
+            "1girl, solo, oversized blazer, the lapels are the claim,",
+            "stylized 2D anime face,",
+            "Nicole_Demara"])
+        s.body_lines = [
+            "(VOLT · Guest: Nicole Demara · R+ · Y605 · P102_X)",
+            "Body: канон ростера — curvy slim build, generous bust",
+            "· HS: канон ростера — dark-brown waves with a side part",
+            "IE: \"amber eyes on the count\"",
+        ] + s.pos_lines
+        warns, fails = [], []
+        st = gates.check_guest_identity([s], warns, fails, batch_no=41)
+        self.assertIn("P05", st["injected"])
+
+    def test_gaze_and_mimicry_not_flagged(self):
+        # gaze/мимика — выражение, не внешность: не флагаются
+        s = self._guest_slot([
+            "1girl, solo,",
+            "  zenless zone zero,",
+            "oversized blazer with nothing underneath, the lapels are "
+            "the claim, close-made,",
+            "stylized 2D anime face, gaze deal-level, small nose, "
+            "small mouth, a small confident smile at the count",
+            "Nicole_Demara"])
+        warns, fails = [], []
+        st = gates.check_guest_identity([s], warns, fails, batch_no=41)
+        self.assertEqual(st["injected"], [])
+        self.assertEqual(st["identity_clean"], 1)
+        self.assertEqual(fails, [])
+        # франшиза-триггер — легален и посчитан
+        self.assertEqual(st["franchise_triggers"], ["P05"])
+
+    def test_one_eye_closed_is_action_not_appearance(self):
+        # «one eye closed» — прищур-действие (единственное число), не
+        # описание глаз — лексикон флагает только «eyes» (мн.)
+        s = self._guest_slot([
+            "1girl, solo, chainsaw man, cafe shirt, the knot is the claim,",
+            "one eye closed to the spark",
+            "Reze"])
+        s.paren = "(VOLT · Guest: Reze · R+ · Y606 · P102_X)"
+        s.body_lines = [s.paren] + s.pos_lines
+        warns, fails = [], []
+        st = gates.check_guest_identity([s], warns, fails, batch_no=41)
+        self.assertEqual(st["injected"], [])
+        self.assertEqual(fails, [])
+
+    def test_retro_is_warn(self):
+        s = self._guest_slot([
+            "1girl, solo, dark-brown hair in waves, amber eyes, "
+            "fair skin, curvy slim build,",
+            "Nicole_Demara"])
+        warns, fails = [], []
+        st = gates.check_guest_identity([s], warns, fails, batch_no=40,
+                                         retro=True)
+        self.assertIn("P05", st["injected"])
+        self.assertTrue(any(w[1] == "guest-identity" for w in warns))
+        self.assertEqual(fails, [], "ретро: история не переписывается")
+
+
+class TestCharSpecGuestExempt(unittest.TestCase):
+    """v1.38.0: charSpec «ВЕЗДЕ ВСЁ» (директива 2026-11-01) освобождает
+    Guest-слоты — идентичность гостя несут имя-тег + франшиза-триггер;
+    требование hair/eye/skin/body вернуло бы appearance-инъекцию."""
+
+    def test_guest_without_identity_passes(self):
+        s = _slot(paren="(VOLT · Guest: Nicole Demara · R+ · Y605 · P102_X)",
+                  pos_lines=[
+                      "1girl, solo,",
+                      "  zenless zone zero,",
+                      "oversized blazer with nothing underneath, "
+                      "the lapels are the claim, close-made,",
+                      "stylized 2D anime face, gaze deal-level, "
+                      "small nose, small mouth",
+                      "Nicole_Demara"],
+                  neg_lines=list(BASE_NEG))
+        warns, fails = [], []
+        gates.check_char_spec([s], fails, warns, batch_no=41)
+        self.assertEqual(fails, [])
+        self.assertEqual(warns, [])
+
+    def test_human_without_identity_still_flagged(self):
+        # обычные слоты закон не отпускает: «ВЕЗДЕ ВСЁ» живёт для
+        # OC/human/kin — Guest исключение, не отмена закона
+        s = _slot(paren="(VOLT · human · R+ · Y605 · P102_X)",
+                  pos_lines=[
+                      "1girl, solo, blazer, the lapels are the claim,",
+                      "stylized 2D anime face"],
+                  neg_lines=list(BASE_NEG))
+        warns, fails = [], []
+        gates.check_char_spec([s], fails, warns, batch_no=41)
+        self.assertEqual(len(fails), 1)
+        self.assertEqual(fails[0][1], "char-spec")

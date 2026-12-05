@@ -115,7 +115,7 @@ class TestCalibrationRegistryPins(unittest.TestCase):
     def test_versions(self):
         self.assertEqual(self.rt["version"], "1.12.0")  # 1.10.0 — arsenal_law (В63/В64/В65, вердикт T5-36); 1.9.0 — carrier_tokens В61
         self.assertEqual(self.dr["version"], "1.11.0")  # 1.11.0 — niche_volt (T5.2)
-        self.assertEqual(self.gt["version"], "1.37.0")  # 1.36.0 — SYSTEM REPAIR T5-40 (роли carrierTruth + ySync/yCover/abPair/guestIdentity/styleDrift/rplusMatrix/affect); 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)  # 1.29.0 — nudeTruth (вердикт T5-35); 1.30.0 — carrierTruth (тикет #7/В61); 1.31.0 — specialCharter (тикеты #8/#9)
+        self.assertEqual(self.gt["version"], "1.38.0")  # 1.38.0 — zero-appearance гостей (guestIdentity лексикон + порог стемов ≥1; charSpec освобождает Guest; приказ 2026-12-05 «никакого описания глаз, волос и других каких-то appearance в слотах с гостями»); 1.37.0 — SYSTEM REPAIR T5-40; 1.36.0 — SYSTEM REPAIR T5-40 (роли carrierTruth + ySync/yCover/abPair/guestIdentity/styleDrift/rplusMatrix/affect); 1.32.0 — арсенал-портфель + metaWords (вердикт T5-36, В63/В64)  # 1.29.0 — nudeTruth (вердикт T5-35); 1.30.0 — carrierTruth (тикет #7/В61); 1.31.0 — specialCharter (тикеты #8/#9)
 
     def test_hard_carriers_present(self):
         hc = self.rt["sum_rules"]["hard_carriers"]
