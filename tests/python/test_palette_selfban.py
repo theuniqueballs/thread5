@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 Юнит-тесты №17 «палитра не запрещает собственную суть» (тикет #3,
-palettes.json 1.21.1).
+palettes.json 1.22.0).
 
 Решение автора 2026-11-27 (вербатим из тикета): «неон не виноват — тему
 хуёво раскрыл писец». Наказание словаря = лечение не того органа:
@@ -30,7 +30,7 @@ class TestSelfbanClass(unittest.TestCase):
         """Живое дерево: 0 самозапретов — 30 правок тикета #3 реальны."""
         import json
         pal = json.loads((REPO / "specs" / "palettes.json").read_text(encoding="utf-8"))
-        self.assertEqual(pal.get("version"), "1.21.1")
+        self.assertEqual(pal.get("version"), "1.22.0")  # 1.22.0 — промоция №16: 48 trial → canon (приказ 2026-12-05); 1.21.1 — тикет #3: самозапрет neon снят
         bans = validate.palette_selfbans(pal.get("palettes"))
         self.assertEqual(bans, [], f"самозапреты вернулись: {bans[:3]}")
 
