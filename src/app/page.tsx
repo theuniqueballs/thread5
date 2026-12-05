@@ -14,6 +14,7 @@ import { InboxView } from '@/components/t5/inbox-view';
 import { OraclePanel } from '@/components/t5/oracle-panel';
 import { QuizView } from '@/components/t5/quiz-view';
 import { SokView } from '@/components/t5/sok-view';
+import { Garland, MiniTree } from '@/components/t5/festive';
 import { FartBadge, GoldenThread, LongPressable, SoundToggle, burstConfetti, fartAt, startDisco, useKonami } from '@/components/t5/juice';
 import type { BatchListItem, ForgeBot, T5DocMeta } from '@/lib/t5/types';
 import { FORGE_BOT_SLUG_RE, T5_DOCS } from '@/lib/t5/types';
@@ -735,6 +736,10 @@ export default function Home() {
               <span className="ml-2 hidden font-mono text-[10px] tracking-[0.3em] text-white/[0.18] lg:inline" aria-hidden>
                 スレッド・ファイブ
               </span>
+              {/* новогодняя ёлочка треда (приказ 2026-12-05) */}
+              <span className="ml-1 inline-flex items-end" aria-hidden>
+                <MiniTree className="h-7 w-6 opacity-90" />
+              </span>
             </button>
 
             <div className="ml-auto flex items-center gap-2 sm:gap-3">
@@ -788,6 +793,9 @@ export default function Home() {
               'linear-gradient(90deg, color-mix(in srgb, var(--t5-accent) 40%, transparent), color-mix(in srgb, var(--t5-rose) 25%, transparent) 33%, color-mix(in srgb, var(--t5-mint) 40%, transparent) 66%, color-mix(in srgb, var(--t5-oracle) 40%, transparent))',
           }}
         />
+        {/* новогодняя гирлянда треда (приказ 2026-12-05): нить мерцающих
+            лампочек в четырёх фирменных цветах, провисает под кромкой шапки */}
+        <Garland />
       </header>
 
       {/* содержимое */}
