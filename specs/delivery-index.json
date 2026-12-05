@@ -177,9 +177,9 @@
   },
   {
    "batch": "T5-37",
-   "status": "ready",
+   "status": "delivered",
    "mode": "LAB",
-   "note": "BLASPHEMY · 33 слота (3 ОС + 21 мейн + 9 EXP) · первый рендер волны VOLT-АРСЕНАЛ: 20 из 24 карт Y560–Y583 (2 ОС + 9 мейнов + 9 EXP) по приказу автора «попробуй на всём новеньком»; жребий дефолтный seed 3724842645 + задокументированный переброс R+-массы на волну; EXP = 5 кандидатов-кинов (R39/R18/R57/R49/R22) + 4 клетки грязи; юри: мейн 1 + EXP 1 (В49, по заказу «грязь в Y позах» + санкция арсенала «юри и прочее»)"
+   "note": "BLASPHEMY · 33 слота (3 ОС + 21 мейн + 9 EXP) · первый рендер волны VOLT-АРСЕНАЛ: 20 из 24 карт Y560–Y583 (2 ОС + 9 мейнов + 9 EXP) по приказу автора «попробуй на всём новеньком»; жребий дефолтный seed 3724842645 + задокументированный переброс R+-массы на волну; EXP = 5 кандидатов-кинов (R39/R18/R57/R49/R22) + 4 клетки грязи; юри: мейн 1 + EXP 1 (В49, по заказу «грязь в Y позах» + санкция арсенала «юри и прочее») | delivered 2026-12-05 по приказу автора: вердикт был в чате, до репозитория не дошёл (двойной ре-клон) — закрыт как вердиктный без реконструкции содержания (verdicts/T5-37.json, приказ: «Не найдёшь - просто закрой как то, что вердикты были»)"
   },
   {
    "batch": "SO-01",
@@ -339,15 +339,15 @@
   },
   {
    "batch": "T5-39",
-   "status": "ready",
+   "status": "delivered",
    "mode": "CLOCK",
-   "note": "CYBERPUNK PACK · ровно 33 слота по приказу (21 мейн + 3 OC Luvv/Sue/Ana + 9 EXP H-19…H-27) · QUIZ·100 прочитан (решения — batches/T5-39/T5-39-author-decisions.md; файл ответов в Git не публикуется) · квалити-пул OPENER v3.2.0 (extremely/absurdly detailed; masterpiece/best quality изъяты, Q22) · gates.json 1.35.0 (strip квалити-пула) · ocCanonGate FAIL-эра: имена в каноне · каст 10/21 (окно В40, policy 1.12.1) · палитры 33 уникальных фонда · гейты PASS 0F/74W · квитанция 2026-12-02-T5-39-v1.json sha 8de89e0d30669a96 · даты: сборка 2026-12-02, вердикт автора отдельно (quiz Q96)"
+   "note": "CYBERPUNK PACK · ровно 33 слота по приказу (21 мейн + 3 OC Luvv/Sue/Ana + 9 EXP H-19…H-27) · QUIZ·100 прочитан (решения — batches/T5-39/T5-39-author-decisions.md; файл ответов в Git не публикуется) · квалити-пул OPENER v3.2.0 (extremely/absurdly detailed; masterpiece/best quality изъяты, Q22) · gates.json 1.35.0 (strip квалити-пула) · ocCanonGate FAIL-эра: имена в каноне · каст 10/21 (окно В40, policy 1.12.1) · палитры 33 уникальных фонда · гейты PASS 0F/74W · квитанция 2026-12-02-T5-39-v1.json sha 8de89e0d30669a96 · даты: сборка 2026-12-02, вердикт автора отдельно (quiz Q96) | delivered 2026-12-05: вердикт автора 2026-12-02 — verdicts/T5-39.json (записан 2026-12-02 ещё до формализации; поле date добавлено 2026-12-05 — страж призраков не видел вердикта без него); закрепление за батчом задержалось прошлым чатом, по приказу автора 2026-12-05 закрыто"
   },
   {
    "batch": "T5-40",
-   "status": "ready",
+   "status": "delivered",
    "mode": "CLOCK",
-   "note": "AFTER HOURS · 33 POS = 3 ОС (жребий ULTIMATE DICE сид 404040: Meine/Miyu/Hana — вне OC-окна) + 21 мейн (R+×14 · R×7; VOLT×14 · EXQ×2 · NICHE×5; направления A/B/C ×7) + 9 EXP (A/B-пары H-23 приказ/H-28/H-29/H-25-ретест + скрининг H-30 watercolor; EXP-PLAN-T5-39) · Guest ×6 random (Unohana/Nicole/Reze/Lisa/Nami/Mona; имена последней строкой POS; Anby — резерв) · 17 Y-карт волны Y584–Y600 (camera 1.29.0) · rplus_matrix в THESIS всех R+ · квалити-пул v3.2.0 · ST/Motion/IE в каждом слоте (ST-01/ST-02 + ЗАГЛАВНИК; финальный переход-эксперимент на P02/P20) · ГЕЙТЫ (квитанция specs/gate-receipts/2026-12-03-T5-40-v1.json): PASS 0F/53W",
+   "note": "AFTER HOURS · 33 POS = 3 ОС (жребий ULTIMATE DICE сид 404040: Meine/Miyu/Hana — вне OC-окна) + 21 мейн (R+×14 · R×7; VOLT×14 · EXQ×2 · NICHE×5; направления A/B/C ×7) + 9 EXP (A/B-пары H-23 приказ/H-28/H-29/H-25-ретест + скрининг H-30 watercolor; EXP-PLAN-T5-39) · Guest ×6 random (Unohana/Nicole/Reze/Lisa/Nami/Mona; имена последней строкой POS; Anby — резерв) · 17 Y-карт волны Y584–Y600 (camera 1.29.0) · rplus_matrix в THESIS всех R+ · квалити-пул v3.2.0 · ST/Motion/IE в каждом слоте (ST-01/ST-02 + ЗАГЛАВНИК; финальный переход-эксперимент на P02/P20) · ГЕЙТЫ (квитанция specs/gate-receipts/2026-12-03-T5-40-v1.json): PASS 0F/53W | delivered 2026-12-05: визуальный вердикт автора 2026-12-03 (заказ SYSTEM REPAIR): R+ не доставлен практически нигде, P03 — единственный подтверждённый R+; EXP: H-23/H-25 rejected, H-28 invalid, H-29 invalid pending, H-30 weak positive — формализовано verdicts/T5-40.json; уроки потреблены gates 1.37.0 в день вердикта",
    "receipt": "specs/gate-receipts/2026-12-03-T5-40-v1.json",
    "gate_verdict": "PASS",
    "slots": 33,
