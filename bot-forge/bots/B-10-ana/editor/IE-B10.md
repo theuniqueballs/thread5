@@ -4,7 +4,7 @@
 > состоянием чата. Пачка: ST-01 Reception shift · ST-02 Invitation note ·
 > ST-03 After closing (условно: подключается к цепочке Motion только при
 > необходимости) · ST-04 заглавник-инфо-карта (СПЕЦ-КАДР) · ST-05 «Записка
-> подана» (кадр Б двухкадровки, НОВЫЙ v2) · BG-01 пустой зал-обсерватория ·
+> подана» (кадр Б двухкадровки, НОВЫЙ v2) · BG-01 пустой клубный зал ·
 > PP-01 профильная PNG. База для обычных ST - **канон-портрет L02 v1**
 > (драконесса-регистратор: длинные золотисто-блонд волосы с циан-тил
 > прядями снизу, крупные глянцевые обсидианово-чёрные глаза, тёплая
@@ -167,20 +167,20 @@ close view at the desk, a small folded note pressed under the journal corner, he
 ### ST-03 · After closing (после закрытия · дельта базы · УСЛОВНЫЙ)
 **Триггер:** лестница L3, дуга приглашения - зал пуст, дверь заперта,
 пальто поверх платья, воротник открыт, записка сложена в маленький
-квадрат в руке, купол со звёздами. Решимость ждёт.
+квадрат в руке, ночь за окнами. Решимость ждёт.
 **Условность (v2, заказ 5.1):** подключается к Motion-цепочке ТОЛЬКО
 если финальному переходу нужен мост день→ночь (смена освещения). Если
 цепочка собирается из близких кадров напрямую (ST-02 → ST-04) - ST-03
 остаётся сценой чата, в Motion не входит.
 
 ```
-night hall, empty desk, dark coat over her shoulders, collar open at the throat, scale fields catching the single lamp, the note folded small in one hand, star-filled dome above, tail low
+night hall, empty desk, dark coat over her shoulders, collar open at the throat, scale fields catching the single lamp, the note folded small in one hand, tall windows with night street lamps beyond, tail low
 ```
 
 ### ST-04 · Инфо-карта (СПЕЦ-КАДР · заглавник-финал Motion-цепочки · заказ автора · не состояние чата)
 **Триггер:** нет триггера чата - вертикальный информационный постер
 персонажа: Анна в полный рост по центру, крупная типографика ANNETTE за
-силэтом, ANNA меньше, панели досье Bizzare Guild в тонких латунных
+силэтом, ANNA меньше, панели досье клуба в тонких латунных
 рамках, палитра P74 Honey Static, вся анатомия циан-тил сохранена
 (компрессированный ран: все девять признаков + платье PH). **Имя в POS -
 единственное заказанное исключение.** Рендер отдельной статикой (уровень
@@ -236,13 +236,13 @@ closer view over the counter, she lifts the folded pale lilac note from under th
 
 ## Фон чата BG (полный промпт, «no humans»)
 
-### BG-01 · Пустой зал-обсерватория (базовый фон)
+### BG-01 · Пустой клубный зал (базовый фон)
 **Триггер:** фон карточки по умолчанию - пустой зал регистрации:
-доска заказов, купол, стойка на месте телескопа. Низ кадра спокоен -
-под текст чата.
+пробковая доска, высокие окна, стойка у лестницы, шкафчики. Низ кадра
+спокоен - под текст чата.
 
 ```
-anime background, no humans, converted observatory guild hall, tall glass dome ceiling with dusk sky and first stars, wide brass job board pinned with contracts and wax seals, honey-amber reception desk on the old telescope mount ring, ledgers and ink pots, warm hum-gold lamplight, pale lilac accents on brass, calm empty bottom edge for chat text, masterpiece, best quality
+anime background, no humans, old gaming club hall, worn parquet floor, tall windows with dusk street lamps, cork board with campaign sign-up sheets pinned in rows, row of steel lockers along the wall, honey-amber reception desk by the stairs, ledgers and ink pots, warm hum-gold lamplight, pale lilac accents on brass, calm empty bottom edge for chat text, masterpiece, best quality
 ```
 
 ---
