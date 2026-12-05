@@ -64,7 +64,7 @@ class TestEraSplitSpec(unittest.TestCase):
         cls.cards = {c["id"]: c for c in cls.cam["y_cards"]["cards"]}
 
     def test_versions_and_law(self):
-        self.assertEqual(self.cam["version"], "1.30.0")  # 1.30.0 — Y SYSTEM RECOVERY: affect-слой Y584–Y600 + affect_protocol + tier_table; 1.29.0 — волна AFTER HOURS
+        self.assertEqual(self.cam["version"], "1.31.0")  # 1.31.0 — rating-stamp (score_model 1.14.0: 600 карт с rating_weight/rating_tier); 1.30.0 — Y SYSTEM RECOVERY: affect-слой Y584–Y600 + affect_protocol + tier_table; 1.29.0 — волна AFTER HOURS
         self.assertIn("1.27.0", self.cam["y_cards"]["law"])
         self.assertIn("ERA-СПЛИТ", self.cam["y_cards"]["law"])
         self.assertIn("В52", self.cam["y_cards"]["law"])

@@ -69,7 +69,7 @@ class TestCarrierWave(unittest.TestCase):
 
     # ------------------------------------------------------------ версии
     def test_versions(self):
-        self.assertEqual(self.cam["version"], "1.30.0")  # 1.30.0 — Y SYSTEM RECOVERY: affect-слой Y584–Y600 + affect_protocol + tier_table; 1.29.0 — волна AFTER HOURS (T5-40); 1.27.0 — волна VOLT-АРСЕНАЛ; 1.23.0 — era-сплит (В52); 1.28.0 — В66/Prose PLUS v3
+        self.assertEqual(self.cam["version"], "1.31.0")  # 1.31.0 — rating-stamp (score_model 1.14.0: 600 карт с rating_weight/rating_tier); 1.30.0 — Y SYSTEM RECOVERY: affect-слой Y584–Y600 + affect_protocol + tier_table; 1.29.0 — волна AFTER HOURS (T5-40); 1.27.0 — волна VOLT-АРСЕНАЛ; 1.23.0 — era-сплит (В52); 1.28.0 — В66/Prose PLUS v3
         self.assertEqual(self.dr["version"], "1.11.0")  # 1.11.0 — niche_volt (ПЛАН 5.5 T5.2); 1.10.0 — two_carrier (В52/В53)
 
     def test_registry_size_and_law_note(self):
