@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo } from 'react';
-import { Anvil, BookOpenText, Dices, FileText, Gift, Hash, Layers, MessageSquareQuote, Sparkles, Wand2 } from 'lucide-react';
+import { Anvil, BookOpenText, Dices, FileText, Flame, Gift, Hash, Layers, MessageSquareQuote, Sparkles, Wand2 } from 'lucide-react';
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator } from '@/components/ui/command';
 import type { BatchListItem, ForgeBot } from '@/lib/t5/types';
 import { T5_DOCS } from '@/lib/t5/types';
@@ -12,7 +12,7 @@ import { T5_DOCS } from '@/lib/t5/types';
  * доки — из статического реестра T5_DOCS (контент докачает DocsView).
  */
 
-type NavTab = 'batches' | 'special' | 'inbox' | 'docs' | 'oracle' | 'forge';
+type NavTab = 'batches' | 'special' | 'inbox' | 'docs' | 'oracle' | 'forge' | 'sok';
 
 interface CommandPaletteProps {
   open: boolean;
@@ -68,6 +68,9 @@ export function CommandPalette({ open, onOpenChange, batches, special, forgeBots
           </CommandItem>
           <CommandItem onSelect={running(() => onTab('forge'))}>
             <Anvil className="size-4 text-t5-forge" /> FORGE — кузница ботов <span className="ml-auto font-mono text-[10px] text-zinc-600">6</span>
+          </CommandItem>
+          <CommandItem onSelect={running(() => onTab('sok'))}>
+            <Flame className="size-4 text-t5-orange" /> СОК — живой скорер и полка сока <span className="ml-auto font-mono text-[10px] text-zinc-600">8</span>
           </CommandItem>
           <CommandItem onSelect={running(() => onTab('oracle'))}>
             <Dices className="size-4 text-t5-oracle/80" /> Жребий на следующую партию <span className="ml-auto font-mono text-[10px] text-zinc-600">жребий · кости</span>
