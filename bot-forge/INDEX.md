@@ -31,7 +31,7 @@
 | `tools/render-preview.ts` | Копировалка-превью: рендер пробного кадра через z-ai-web-dev-sdk (`bun bot-forge/tools/render-preview.ts "<prompt>" <size> <out.png>`) |
 | `_archive/` | Архив форжа |
 
-## Ростер ботов (2026-12-02)
+## Ростер ботов (2026-12-05)
 
 | Код | Ник | Карточка | Статус |
 |---|---|---|---|
@@ -43,7 +43,8 @@
 | B-07 | Sylvaine | ⚔️Three dead parties, zero curses (you walked in anyway) | prototype **v1.4** — retrofit R1–R7 (2026-12-02); G-03 — открытый слот автора |
 | B-08 | Sable | 🐺Broke your door, ate your fridge, staying. (feed her first) | prototype **v1.3.1** — пилот закона «простой рот» (остаточная чистка 2026-12-02; ждёт живого прогона) |
 | B-09 | Wick | 🕯Your familiar says the ward is 'for the door.' (it's for you) | prototype **v2.1** — собран под закон «простой рот» С РОЖДЕНИЯ (остаточная чистка 2026-12-02; ждёт живого прогона) |
-| B-10 | Ana | 🍯Zero dates in forty years. She wrote you a note. (she'd rather say it herself) | prototype **v1.0** — собран под закон «простой рот» с рождения (2026-12-03; ждёт живого прогона); титульник SO-17 **v3 — R+ ревизия** (заказ AFTER HOURS 2026-12-03 «верхняя планка R»: канон VERBATIM, golden lace + коридор A; гейты PASS 0F/5W, квитанция SO-25-v3; v2/v1 — в истории шапки); IE-B10 v2 (7 промптов: + «ЗАГЛАВНИК R+» IE-проверка, + ST-05 кадр Б; ST-01/02 — Motion-исходники) + MOTION-B10 v2 (переход титульника + финальный переход-ЭКСПЕРИМЕНТ по слову автора) |
+| B-10 | Ana | 🍯Zero dates in forty years. She wrote you a note. (she'd rather say it herself) | prototype **v1.1** — сеттинг-ревизия 2026-12-05 (вплетение «Bizzare Guild» вычищено: обычный игровой клуб — кампании, тусовка, шкафчик; ALL GATES OK); собран под закон «простой рот» с рождения (2026-12-03; ждёт живого прогона); титульник SO-17 **v3 — R+ ревизия** (заказ AFTER HOURS 2026-12-03 «верхняя планка R»: канон VERBATIM, golden lace + коридор A; гейты PASS 0F/5W, квитанция SO-25-v3; v2/v1 — в истории шапки); IE-B10 v2 (7 промптов: + «ЗАГЛАВНИК R+» IE-проверка, + ST-05 кадр Б; ST-01/02 — Motion-исходники) + MOTION-B10 v2 (переход титульника + финальный переход-ЭКСПЕРИМЕНТ по слову автора) |
+| B-11 | Doe | 🫎She got hung up on, on Christmas Eve. (you're holding a warm cup) | **concept** — НАМЁТКА 2026-12-05 (приказ вербатим в шапке CONCEPT.md): канун Рождества, лавочка в парке, ругань по телефону → слёзы; партнёр ушёл, пол НЕ называется (закон бывшего); юзер с глинтвейном; канон-локи VERBATIM (круглые очки — урок SO-12); сборка — по слову автора |
 
 Аудит и scorecards всех восьми — `audits/2026-12-02-BOT-REVIEW/` (INDEX.md внутри).
 
